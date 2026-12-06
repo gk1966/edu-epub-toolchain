@@ -46,8 +46,13 @@ const APP_SHELL = [
   "./shared/tts.js",
   "./shared/wizard.js"
 ];
-self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate', event => {event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('edu-epub-creator-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
+// Review preview: when this worker replaces an older version, reload the open app windows once,
+// so that a returning visitor never runs an old page with new files.
+const RELOAD_MARK = './__reload-after-update__';
+self.addEventListener('install', event => {const upgrading=!!self.registration.active;event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL).then(()=>upgrading?cache.put(RELOAD_MARK,new Response('1')):undefined)).then(()=>self.skipWaiting()));});
+self.addEventListener('activate', event => {const done=caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('edu-epub-creator-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()).then(()=>caches.open(CACHE_NAME)).then(cache=>cache.delete(RELOAD_MARK));event.waitUntil(done);
+  // The reload must not be awaited inside waitUntil: the reloaded page's request waits for activation to finish.
+  done.then(reload=>{if(reload)self.clients.matchAll({type:'window'}).then(windows=>windows.filter(c=>c.frameType==='top-level').forEach(c=>c.navigate(c.url).catch(()=>undefined)));});});
 self.addEventListener('fetch', event => {
   if(event.request.method!=='GET')return;
   const url=new URL(event.request.url);
