@@ -1,0 +1,27 @@
+﻿[
+    {
+        "step":  "install",
+        "seconds":  1.759,
+        "exit":  0
+    },
+    {
+        "step":  "check-shared",
+        "seconds":  0.396,
+        "exit":  0
+    },
+    {
+        "step":  "pack-sp",
+        "seconds":  4.274,
+        "exit":  0
+    },
+    {
+        "step":  "tests",
+        "seconds":  25.205,
+        "exit":  0
+    },
+    {
+        "step":  "lint-a11y",
+        "seconds":  8.591,
+        "exit":  0
+    }
+]

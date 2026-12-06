@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this learning module, please cite it as below."
+title: "sp Hybridization in Ethyne: Interactive Chemistry EPUB 3 Demonstration"
+abstract: >-
+  An interactive EPUB 3 learning module on sp hybridization and bonding in
+  ethyne, with four embedded 3D (GLB/Babylon.js) molecular and orbital
+  viewers, two videos and a self-check quiz. Version 1.1.0 adds a "How to use
+  this book" chapter, landmarks, keyboard-focused model controls with a
+  shortcut opt-out, motion pause and reduced-motion support, equivalent text
+  versions with data tables and schematic diagrams, accessible quiz semantics,
+  English/Greek controls, and schema.org accessibility metadata (EPUB
+  Accessibility 1.1) without a premature conformance claim.
+type: dataset
+authors:
+  - family-names: Korakakis
+    given-names: Georgios
+    orcid: "https://orcid.org/0009-0005-0042-6348"
+    affiliation: "Department of Graphic Design and Visual Communication, School of Applied Arts and Culture, University of West Attica"
+version: "1.1.0"
+date-released: "2026-12-06"
+doi: "10.5281/zenodo.24889427"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24889427"
+    description: "Version DOI of this learning module 1.1.0"
+  - type: doi
+    value: "10.5281/zenodo.21322984"
+    description: "Concept DOI (all versions)"
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/gk1966/edu-epub-toolchain"
+keywords:
+  - EPUB 3
+  - chemistry education
+  - sp hybridization
+  - interactive 3D learning
+  - open educational resources
+  - accessibility
+  - EPUB Accessibility 1.1
+  - WCAG 2.2
+  - long description
+references:
+  - type: data
+    title: "sp Hybridization in Ethyne: Interactive Chemistry EPUB 3 Demonstration"
+    version: "1.0.2"
+    date-released: "2026-07-19"
+    authors:
+      - family-names: Korakakis
+        given-names: Georgios
+        orcid: "https://orcid.org/0009-0005-0042-6348"
+    doi: "10.5281/zenodo.21442977"
+    notes: "Previous version; this release is a new version of it."
+  - type: software
+    title: "Edu Ebook Reader"
+    version: "1.2.0"
+    authors:
+      - family-names: Korakakis
+        given-names: Georgios
+        orcid: "https://orcid.org/0009-0005-0042-6348"
+    doi: "10.5281/zenodo.24889426"
+    notes: "Recommended reading system; bundles this EPUB."

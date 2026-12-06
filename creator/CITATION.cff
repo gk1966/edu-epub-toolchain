@@ -1,15 +1,36 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Edu EPUB Creator"
-abstract: "A local-first authoring tool for interactive, accessibility-oriented educational EPUB 3 books."
+abstract: >-
+  A local-first, browser-based authoring tool for accessible, interactive
+  educational EPUB 3 books. It runs by double-clicking index.html (file://),
+  with no installation and no server; an optional local Node.js server adds
+  PWA installation and a proxy for some AI providers. Version 0.6.0 adds a step-by-step beginner guide,
+  accessibility settings (contrast themes, OpenDyslexic font with Greek
+  letters, text and paragraph spacing, reduced motion), read-aloud with sentence highlighting, mandatory image
+  alternatives, EPUB Accessibility 1.1 discovery metadata with an
+  author-attested conformance claim, and optional, consent-based AI
+  suggestions with user-supplied keys (Google Gemini, OpenRouter, Groq,
+  Mistral AI) or a local model (Ollama). Keys are stored on the user's device and sent only to the selected
+  provider for authentication. Only approved text is submitted to AI; an
+  online read-aloud voice, if the user chooses one, also sends the spoken text
+  to its speech service.
 type: software
 authors:
   - family-names: Korakakis
     given-names: Georgios
     orcid: "https://orcid.org/0009-0005-0042-6348"
     affiliation: "Department of Graphic Design and Visual Communication, School of Applied Arts and Culture, University of West Attica"
-version: "0.5.4"
-date-released: "2026-07-19"
+version: "0.6.0"
+date-released: "2026-12-06"
+doi: "10.5281/zenodo.24889397"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24889397"
+    description: "Version DOI of Edu EPUB Creator 0.6.0"
+  - type: doi
+    value: "10.5281/zenodo.21322781"
+    description: "Concept DOI (all versions)"
 license: MIT
 repository-code: "https://github.com/gk1966/edu-epub-toolchain"
 url: "https://github.com/gk1966/edu-epub-toolchain"
@@ -18,4 +39,31 @@ keywords:
   - authoring tool
   - open educational resources
   - accessibility
+  - WCAG 2.2
+  - EPUB Accessibility 1.1
   - interactive learning
+  - text-to-speech
+  - dyslexia
+  - generative AI
+  - bring your own key
+  - privacy by design
+references:
+  - type: software
+    title: "Edu EPUB Creator"
+    version: "0.5.4"
+    date-released: "2026-07-19"
+    authors:
+      - family-names: Korakakis
+        given-names: Georgios
+        orcid: "https://orcid.org/0009-0005-0042-6348"
+    doi: "10.5281/zenodo.21442687"
+    notes: "Previous version; this release is a new version of it."
+  - type: software
+    title: "Edu Ebook Reader"
+    version: "1.2.0"
+    authors:
+      - family-names: Korakakis
+        given-names: Georgios
+        orcid: "https://orcid.org/0009-0005-0042-6348"
+    doi: "10.5281/zenodo.24889426"
+    notes: "Companion reading application released in the same round."

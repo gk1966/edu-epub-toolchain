@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-05",
+  "providers": {
+    "gemini": {
+      "id": "gemini",
+      "label": "Google Gemini API (Google AI Studio)",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "keyUrl": "https://aistudio.google.com/apikey",
+      "defaultModel": "gemini-3.8-flash",
+      "fallbackModels": [
+        "gemini-3.5-flash-lite",
+        "gemini-4-hydrogen",
+        "gemini-3.1-flash-lite"
+      ],
+      "openaiCompatible": false,
+      "browserCors": "conditional",
+      "notes": "Free Tier available without credit card, with dynamic per-project limits in AI Studio (HTTP 429 on breach). Uses the native /v1beta API directly from the browser with x-goog-api-key. Only read-only GET model-list requests fall back to the local proxy on network/CORS failure. POST generateContent is never retried automatically: the provider may already have processed it. Free Tier data may be used for training globally; Paid Services are required by Terms when serving EEA/UK/Switzerland users. Strictly 18+ (prohibited for apps directed at minors). Refresh models dynamically via GET /models.",
+      "api": "gemini-native",
+      "requiresKey": true,
+      "maxInputChars": 30000,
+      "trainsOnFreeTier": true,
+      "privacyNote": {
+        "en": "Your text goes to Google (USA). On the free tier Google may use prompts and answers to improve its products, and human reviewers may read them. Google's terms require paid services for apps that serve users in the EEA, UK or Switzerland. 18+ only; not for apps aimed at minors.",
+        "el": "Το κείμενό σας πηγαίνει στη Google (ΗΠΑ). Στη δωρεάν βαθμίδα η Google μπορεί να χρησιμοποιεί ερωτήματα και απαντήσεις για να βελτιώσει τα προϊόντα της και ενδέχεται να τα διαβάσουν άνθρωποι. Οι όροι της Google απαιτούν πληρωμένες υπηρεσίες για εφαρμογές προς χρήστες ΕΟΧ, ΗΒ ή Ελβετίας. Μόνο 18+· όχι για εφαρμογές που απευθύνονται σε ανηλίκους."
+      },
+      "keySteps": {
+        "en": [
+          "Open Google AI Studio and sign in (18+).",
+          "Create an API key in a project. Check current regional terms and quotas. Paid services are required for EEA-facing clients.",
+          "Copy the key into this app. Never publish it."
+        ],
+        "el": [
+          "Ανοίξτε το Google AI Studio και συνδεθείτε (18+).",
+          "Δημιουργήστε κλειδί API σε ένα project. Ελέγξτε τους ισχύοντες γεωγραφικούς όρους και τα όρια. Για εφαρμογές προς χρήστες ΕΟΧ απαιτούνται Paid Services.",
+          "Αντιγράψτε εδώ το κλειδί. Μην το δημοσιεύσετε."
+        ]
+      },
+      "docsUrl": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    "openrouter": {
+      "id": "openrouter",
+      "label": "OpenRouter (Free Models)",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "keyUrl": "https://openrouter.ai/settings/keys",
+      "defaultModel": "openrouter/free",
+      "fallbackModels": [
+        "google/gemma-4-31b-it:free",
+        "meta-llama/llama-3.2-3b-instruct:free",
+        "nvidia/nemotron-3-ultra:free"
+      ],
+      "openaiCompatible": true,
+      "browserCors": "yes",
+      "notes": "Works directly from browser (send optional HTTP-Referer and X-Title headers). Free tier: 20 RPM, 50 RPD (<$10 lifetime credits) or 1,000 RPD (>=$10 credits), resets 00:00 UTC; no credit card or phone verification required. Individual :free model IDs rotate frequently—use openrouter/free or filter GET /api/v1/models by ':free'. Optional EU routing via https://eu.openrouter.ai/api/v1. Underlying free hosts may train on prompts unless filtered in Privacy settings. 18+ only.",
+      "api": "openai",
+      "requiresKey": true,
+      "maxInputChars": 30000,
+      "trainsOnFreeTier": true,
+      "privacyNote": {
+        "en": "Your text goes to OpenRouter (USA), which forwards it to the host of the chosen model. Hosts of free models may log your text and train on it unless you restrict this in OpenRouter's Privacy settings. 18+ only.",
+        "el": "Το κείμενό σας πηγαίνει στο OpenRouter (ΗΠΑ), που το προωθεί στον πάροχο του μοντέλου. Οι πάροχοι των δωρεάν μοντέλων μπορεί να το καταγράφουν και να εκπαιδεύονται με αυτό, εκτός αν το περιορίσετε στις ρυθμίσεις Privacy του OpenRouter. Μόνο 18+."
+      },
+      "keySteps": {
+        "en": [
+          "Create an adult OpenRouter account.",
+          "Open Settings → Keys → Create API Key. Set a spending limit.",
+          "Check Privacy settings: upstream free hosts may train on your text. Copy your key."
+        ],
+        "el": [
+          "Δημιουργήστε λογαριασμό OpenRouter ως ενήλικος.",
+          "Ανοίξτε Settings → Keys → Create API Key. Ορίστε όριο δαπάνης.",
+          "Ελέγξτε το Privacy: οι δωρεάν πάροχοι μπορεί να εκπαιδεύονται με το κείμενό σας. Αντιγράψτε το κλειδί."
+        ]
+      },
+      "docsUrl": "https://openrouter.ai/docs/api-reference/limits"
+    },
+    "groq": {
+      "id": "groq",
+      "label": "Groq",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "keyUrl": "https://console.groq.com/keys",
+      "defaultModel": "openai/gpt-oss-120b",
+      "fallbackModels": [
+        "openai/gpt-oss-20b",
+        "llama-3.1-8b-instant",
+        "llama-3.3-70b-versatile"
+      ],
+      "openaiCompatible": true,
+      "browserCors": "no",
+      "notes": "Free Tier requires no credit card or phone verification. Baseline Free limits for gpt-oss-120b/20b: 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD (check live org caps at console.groq.com/settings/limits). Direct browser calls are blocked by CORS; use the local proxy. Does not train on API data by default (up to 30-day abuse logging). 18+ required under Groq Services Agreement.",
+      "api": "openai",
+      "requiresKey": true,
+      "maxInputChars": 12000,
+      "trainsOnFreeTier": false,
+      "privacyNote": {
+        "en": "Your text goes to Groq (USA). Groq states that it does not train on API data by default but may keep logs for up to 30 days for abuse monitoring. 18+ only.",
+        "el": "Το κείμενό σας πηγαίνει στη Groq (ΗΠΑ). Η Groq δηλώνει ότι από προεπιλογή δεν εκπαιδεύεται με δεδομένα του API, αλλά μπορεί να κρατά αρχεία καταγραφής έως 30 ημέρες για έλεγχο κατάχρησης. Μόνο 18+."
+      },
+      "keySteps": {
+        "en": [
+          "Create an adult Groq account.",
+          "Open API Keys → Create API Key.",
+          "Copy the key. Check your organisation limits before use."
+        ],
+        "el": [
+          "Δημιουργήστε λογαριασμό Groq ως ενήλικος.",
+          "Ανοίξτε API Keys → Create API Key.",
+          "Αντιγράψτε το κλειδί και ελέγξτε τα όρια του οργανισμού σας."
+        ]
+      },
+      "docsUrl": "https://console.groq.com/docs/models"
+    },
+    "mistral": {
+      "id": "mistral",
+      "label": "Mistral AI (La Plateforme / Studio)",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "keyUrl": "https://console.mistral.ai/api-keys",
+      "defaultModel": "mistral-small-latest",
+      "fallbackModels": [
+        "ministral-8b-latest",
+        "ministral-3b-latest",
+        "mistral-large-latest"
+      ],
+      "openaiCompatible": true,
+      "browserCors": "no",
+      "notes": "BREAKING CHANGE (Dec 2026): New Free Mode accounts return HTTP 402 (code 2314) on API calls until prepaid pay-as-you-go credits or a paid/Education plan are added; SMS phone verification may be required. Direct browser calls are blocked by CORS; use the local proxy. EU-headquartered (France) with dedicated EU data-residency endpoint https://api.eu.mistral.ai/v1 (+10% cost). Opt out of training in Admin Panel -> Privacy. Minimum age 13+ (parental consent for minors).",
+      "api": "openai",
+      "requiresKey": true,
+      "maxInputChars": 30000,
+      "trainsOnFreeTier": true,
+      "privacyNote": {
+        "en": "Your text goes to Mistral AI (France, EU). Mistral may use data from some plans for training unless you opt out under Admin → Privacy. API calls need prepaid credits or a paid plan (otherwise HTTP 402).",
+        "el": "Το κείμενό σας πηγαίνει στη Mistral AI (Γαλλία, ΕΕ). Η Mistral μπορεί να χρησιμοποιεί δεδομένα ορισμένων προγραμμάτων για εκπαίδευση, εκτός αν το απενεργοποιήσετε στο Admin → Privacy. Οι κλήσεις API χρειάζονται προπληρωμένα credits ή συνδρομή (αλλιώς HTTP 402)."
+      },
+      "keySteps": {
+        "en": [
+          "Create a Mistral workspace. Complete account verification if requested.",
+          "Check Billing: Free Mode does not include API calls. Enable credits or a plan with API usage.",
+          "Review Admin → Privacy, then API Keys → Create new key. Copy the key."
+        ],
+        "el": [
+          "Δημιουργήστε workspace στο Mistral. Ολοκληρώστε τυχόν επαλήθευση λογαριασμού.",
+          "Ελέγξτε το Billing: το Free Mode δεν περιλαμβάνει API. Απαιτούνται credits ή πρόγραμμα με API.",
+          "Ελέγξτε Admin → Privacy και μετά API Keys → Create new key. Αντιγράψτε το κλειδί."
+        ]
+      },
+      "docsUrl": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+      "usageLimitsUrl": "https://docs.mistral.ai/admin/billing-usage/usage-limits"
+    },
+    "ollama": {
+      "id": "ollama",
+      "label": "Ollama (local models)",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "keyUrl": "https://ollama.com/download",
+      "defaultModel": "llama3.2:3b",
+      "fallbackModels": [
+        "gemma4:e4b",
+        "gemma4:e2b",
+        "qwen3:1.7b",
+        "gemma3:1b"
+      ],
+      "openaiCompatible": true,
+      "browserCors": "conditional",
+      "notes": "Runs installed models on the loopback endpoint without an API key. Model downloads require the internet. This app rejects model IDs containing cloud and filters remote models; the user must also configure the local Ollama service to disable cloud features. Privacy depends on the local service, installed models and system settings; local execution alone does not establish GDPR compliance or school suitability. Use the localhost launcher; if CORS fails, use the bundled local proxy. Never set OLLAMA_ORIGINS to a wildcard.",
+      "api": "openai",
+      "requiresKey": false,
+      "maxInputChars": 30000,
+      "trainsOnFreeTier": false,
+      "privacyNote": {
+        "en": "Your text stays on this computer and goes only to the Ollama service at 127.0.0.1:11434. Privacy depends on how Ollama is configured; keep its cloud features turned off.",
+        "el": "Το κείμενό σας μένει σε αυτόν τον υπολογιστή και πηγαίνει μόνο στην υπηρεσία Ollama στο 127.0.0.1:11434. Το απόρρητο εξαρτάται από τις ρυθμίσεις του Ollama· κρατήστε απενεργοποιημένες τις λειτουργίες cloud."
+      },
+      "keySteps": {
+        "en": [
+          "Install Ollama for Windows.",
+          "Run: ollama pull llama3.2:3b",
+          "Disable Ollama cloud features (OLLAMA_NO_CLOUD=1), restart Ollama and open this app through start-windows.cmd. No key is required. Use only installed local models."
+        ],
+        "el": [
+          "Εγκαταστήστε το Ollama για Windows.",
+          "Εκτελέστε: ollama pull llama3.2:3b",
+          "Απενεργοποιήστε τις υπηρεσίες cloud του Ollama (OLLAMA_NO_CLOUD=1), επανεκκινήστε το και ανοίξτε την εφαρμογή με start-windows.cmd. Δεν χρειάζεται κλειδί. Επιλέξτε μόνο εγκατεστημένα τοπικά μοντέλα."
+        ]
+      },
+      "docsUrl": "https://docs.ollama.com/faq"
+    }
+  }
+}

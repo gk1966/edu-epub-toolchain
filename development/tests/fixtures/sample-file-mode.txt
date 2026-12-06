@@ -1,0 +1,2 @@
+Hello file mode TXT fixture.
+Γεια σας από το αρχείο TXT σε λειτουργία file://.

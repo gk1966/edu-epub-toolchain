@@ -29,8 +29,10 @@
       installedStatus: "You can open Edu Ebook Reader from the device icon.",
       iosButton: "iPhone / iPad instructions",
       iosStatus: "Safari: Share → Add to Home Screen. Then it opens like an app from the home screen.",
-      fileButton: "Open from online link",
-      fileStatus: "Installation requires a secure web origin: HTTPS, or localhost during development. It does not work from a local file or ordinary insecure HTTP.",
+      fileButton: "Requires local server",
+      fileStatus: "Installing as an app requires the optional local server. Double-click start-windows.cmd (requires Node.js 22 or newer), then choose Install. You can already read books from index.html.",
+      insecureButton: "Use local server or HTTPS",
+      insecureStatus: "Installation requires a secure origin (http://127.0.0.1 via start-windows.cmd, or HTTPS). It does not work over ordinary insecure HTTP.",
       defaultStatus: "Press the install button. If no prompt appears, use the instructions for your device.",
       promptReadyButton: "Install application",
       promptReadyStatus: "The app is ready to install on this device.",
@@ -39,7 +41,8 @@
       acceptedStatus: "Installation started.",
       dismissedStatus: "Installation cancelled.",
       iosClickStatus: "On iPhone/iPad: tap Share, then Add to Home Screen.",
-      fileClickStatus: "Open the app from its HTTPS link (or localhost during development), then press install again.",
+      fileClickStatus: "Start the optional local server with start-windows.cmd (Node.js 22 or newer), then open Install again. You can already use index.html without installing.",
+      insecureClickStatus: "Open the app from start-windows.cmd (127.0.0.1) or HTTPS, then press install again.",
       fallbackStatus: "Android/Chrome: menu → Add to Home screen. Desktop/Chrome or Edge: menu → Install app."
     },
     el: {
@@ -68,8 +71,10 @@
       installedStatus: "Μπορείς να ανοίγεις το Edu Ebook Reader από το εικονίδιο της συσκευής.",
       iosButton: "Οδηγίες για iPhone / iPad",
       iosStatus: "Safari: Share → Add to Home Screen. Μετά ανοίγει σαν εφαρμογή από την αρχική οθόνη.",
-      fileButton: "Άνοιγμα από online link",
-      fileStatus: "Η εγκατάσταση απαιτεί ασφαλή προέλευση ιστού: HTTPS ή localhost κατά την ανάπτυξη. Δεν λειτουργεί από τοπικό αρχείο ή από απλό μη ασφαλές HTTP.",
+      fileButton: "Απαιτεί τοπικό διακομιστή",
+      fileStatus: "Η εγκατάσταση ως εφαρμογή απαιτεί τον προαιρετικό τοπικό διακομιστή. Κάντε διπλό κλικ στο start-windows.cmd (χρειάζεται Node.js 22 ή νεότερο) και επιλέξτε Εγκατάσταση. Μπορείτε ήδη να διαβάζετε βιβλία από το index.html.",
+      insecureButton: "Χρήση τοπικού διακομιστή ή HTTPS",
+      insecureStatus: "Η εγκατάσταση απαιτεί ασφαλή προέλευση (http://127.0.0.1 μέσω start-windows.cmd, ή HTTPS). Δεν λειτουργεί από απλό μη ασφαλές HTTP.",
       defaultStatus: "Πάτησε το κουμπί εγκατάστασης. Αν δεν εμφανιστεί παράθυρο, χρησιμοποίησε τις οδηγίες για τη συσκευή σου.",
       promptReadyButton: "Εγκατάσταση εφαρμογής",
       promptReadyStatus: "Η εφαρμογή είναι έτοιμη για εγκατάσταση σε αυτή τη συσκευή.",
@@ -78,7 +83,8 @@
       acceptedStatus: "Η εγκατάσταση ξεκίνησε.",
       dismissedStatus: "Η εγκατάσταση ακυρώθηκε.",
       iosClickStatus: "Σε iPhone/iPad: πάτησε Share και μετά Add to Home Screen.",
-      fileClickStatus: "Άνοιξε την εφαρμογή από τον σύνδεσμο HTTPS (ή από localhost κατά την ανάπτυξη) και ξαναπάτησε εγκατάσταση.",
+      fileClickStatus: "Ξεκινήστε τον προαιρετικό τοπικό διακομιστή με το start-windows.cmd (Node.js 22 ή νεότερο) και ανοίξτε ξανά την Εγκατάσταση. Μπορείτε ήδη να χρησιμοποιείτε το index.html χωρίς εγκατάσταση.",
+      insecureClickStatus: "Άνοιξε την εφαρμογή από το start-windows.cmd (127.0.0.1) ή από HTTPS και ξαναπάτησε εγκατάσταση.",
       fallbackStatus: "Android/Chrome: μενού → Add to Home screen. Υπολογιστής/Chrome ή Edge: μενού → Install app."
     }
   };
@@ -92,7 +98,18 @@
 
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const isInstallContext = window.isSecureContext && location.protocol !== "file:";
+  if (location.protocol !== 'file:') { const link=document.createElement('link'); link.rel='manifest'; link.href='./manifest.webmanifest'; document.head.append(link); }
+  const isFileMode = location.protocol === "file:";
+  const isInstallContext = window.isSecureContext && !isFileMode;
+  if (location.protocol === 'file:') {
+    const note = document.createElement('div'); note.setAttribute('role', 'note'); note.dataset.fileModeNotice = 'install';
+    const texts = {
+      en: 'Installing as an app needs the optional local server. Double-click start-windows.cmd (requires Node.js 22 or newer), then choose Install. You can already read books from index.html.',
+      el: 'Η εγκατάσταση ως εφαρμογή χρειάζεται τον προαιρετικό τοπικό διακομιστή. Κάντε διπλό κλικ στο start-windows.cmd (χρειάζεται Node.js 22 ή νεότερο) και επιλέξτε Εγκατάσταση. Μπορείτε ήδη να διαβάζετε βιβλία από το index.html.'
+    };
+    for (const lang of ['en', 'el']) { const p = document.createElement('p'); p.lang = lang; p.textContent = texts[lang]; note.append(p); }
+    document.body.prepend(note);
+  }
 
   languageSelect.addEventListener("change", () => {
     language = languageSelect.value === "el" ? "el" : "en";
@@ -140,8 +157,13 @@
       return;
     }
 
-    if (!isInstallContext) {
+    if (isFileMode) {
       setStatus(t("fileClickStatus"));
+      return;
+    }
+
+    if (!isInstallContext) {
+      setStatus(t("insecureClickStatus"));
       return;
     }
 
@@ -157,10 +179,14 @@
       installButton.textContent = t("iosButton");
       installButton.disabled = false;
       setStatus(t("iosStatus"));
-    } else if (!isInstallContext) {
+    } else if (isFileMode) {
       installButton.textContent = t("fileButton");
-      installButton.disabled = false;
+      installButton.disabled = true;
       setStatus(t("fileStatus"));
+    } else if (!isInstallContext) {
+      installButton.textContent = t("insecureButton");
+      installButton.disabled = false;
+      setStatus(t("insecureStatus"));
     } else {
       installButton.textContent = t("installButton");
       installButton.disabled = false;

@@ -1,0 +1,38 @@
+/* GENERATED COPY — edit app/shared/ and run npm run sync-shared */
+@font-face{font-family:OpenDyslexic;src:url('./fonts/OpenDyslexic-Regular.otf') format('opentype');font-style:normal;font-weight:400;font-display:swap}
+:root{--edu-size:100%;--edu-line:1.65;--edu-letter:0em;--edu-word:0em;--topbar-height:8rem;scroll-padding-top:var(--topbar-height)}
+[data-paragraph-spacing=true] :is(#editor,.visual-editor,.reader-content,#textViewer,#pdfText) :is(p,li,dd,blockquote){margin-block:var(--edu-paragraph)!important}
+html{font-size:var(--edu-size)}
+body,input,select,textarea,button{line-height:var(--edu-line);letter-spacing:var(--edu-letter);word-spacing:var(--edu-word)}
+.visual-editor,.source-editor,.visual-editor :is(p,li,h1,h2,h3,h4,h5,h6,td,th){line-height:var(--edu-line)!important;letter-spacing:var(--edu-letter)!important;word-spacing:var(--edu-word)!important}
+[data-dyslexia=true] body,[data-dyslexia=true] body :is(p,li,h1,h2,h3,h4,h5,h6,td,th,input,select,textarea,button){font-family:OpenDyslexic,Verdana,sans-serif!important}
+button,[role=button],input[type=checkbox],input[type=radio],a.file-button,summary{min-width:24px;min-height:24px}
+button,select,input,textarea{font:inherit}
+:focus-visible{outline:3px solid #005fcc!important;outline-offset:3px!important}
+.edu-dialog{max-width:min(48rem,90vw);max-height:85vh;overflow:auto;padding:1.5rem;color:#17211f;background:#fff;border:2px solid #17211f;border-radius:.5rem}
+.edu-dialog::backdrop{background:#0009}
+.edu-dialog label{display:block;margin:.75rem 0}
+.edu-dialog input:not([type=checkbox]),.edu-dialog textarea,.edu-dialog select{display:block;width:100%;max-width:100%;box-sizing:border-box}
+.edu-dialog input[type=checkbox]{vertical-align:middle;margin-right:.5rem}
+.edu-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.edu-actions button,.edu-dialog button{padding:.5rem 1rem;margin:.25rem}
+.edu-dialog [role=alert]{color:#a11616;font-weight:bold}
+.edu-highlight{background:#fff28a;color:#111;outline:2px solid #765600}
+.edu-toast{pointer-events:none;position:static}
+.skip-link{position:absolute;left:1rem;top:-10rem;background:#fff;color:#111;padding:1rem;z-index:1000}.skip-link:focus{top:0}
+[data-theme=contrast] body,[data-theme=contrast] body *:not(img):not(video):not(canvas){background-color:#000!important;color:#fff!important;border-color:#fff!important}
+[data-theme=contrast] a{color:#ffeb3b!important}[data-theme=contrast] :focus-visible{outline-color:#ffeb3b!important}
+/* The TTS highlight must stay visible in high contrast: yellow on black text (19.6:1). */
+[data-theme=contrast] .edu-highlight,[data-theme=contrast] .edu-highlight *{background-color:#ffeb3b!important;color:#000!important;outline:2px solid #fff!important}
+[data-theme=contrast] .edu-dialog [role=alert]{color:#ffeb3b!important}
+[data-theme=dark] body,[data-theme=dark] main,[data-theme=dark] section,[data-theme=dark] aside,[data-theme=dark] header,[data-theme=dark] .edu-dialog,[data-theme=dark] input,[data-theme=dark] textarea,[data-theme=dark] select{background:#17211f!important;color:#fff!important}
+/* Dark theme: focus ring #8ab4ff on #17211f ≈ 7.9:1 (WCAG 1.4.11 needs 3:1); errors #ff9e9e ≈ 8.4:1 (1.4.3 needs 4.5:1). */
+[data-theme=dark] :focus-visible{outline-color:#8ab4ff!important}
+[data-theme=dark] .edu-dialog [role=alert],[data-theme=dark] [role=alert]{color:#ff9e9e!important}
+[data-theme=dark] a{color:#8ab4ff}
+/* Reduced motion stops animation and transitions only; transforms used for layout are kept. */
+[data-reduced-motion=true] *,[data-reduced-motion=true] *::before,[data-reduced-motion=true] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important}button,input,select,textarea{border:1px solid ButtonText}}
+@media(prefers-contrast:more){button,input,select,textarea{border-width:2px}.hint{color:inherit}}
+@media(max-width:700px){.topbar{position:static}.app-layout{display:block}.edu-dialog{padding:1rem}.sidebar,.assets-panel{max-height:none}}

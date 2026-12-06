@@ -1,0 +1,9 @@
+{
+  "name": "DOMPurify",
+  "version": "3.5.1",
+  "source": "https://www.npmjs.com/package/dompurify/v/3.5.1",
+  "file": "purify.es.mjs",
+  "license": "Apache-2.0 OR MPL-2.0",
+  "licenseFile": "DOMPurify-LICENSE.txt",
+  "sha256": "28fc777156fb3fcd565e6cd6521743b8928191517ea795c8a86913bfd1c8b8d7"
+}

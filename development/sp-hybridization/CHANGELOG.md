@@ -1,0 +1,61 @@
+# Changelog
+
+All notable changes to the EPUB "sp Hybridization in Ethyne" are documented in this file.
+
+The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) (a minor version adds content and accessibility features without removing existing content).
+
+## [Unreleased]
+
+## [1.1.0] - 2026-12-06
+
+Accessibility modernisation of the Babylon.js edition. Previous version: 1.0.2 (Zenodo DOI: 10.5281/zenodo.21442977).
+
+### Added
+- Chapter **How to use this book** after the title page.
+- Landmarks navigation (`epub:type="landmarks"`) and links to the text versions.
+- For each of the four 3D models: an XHTML text version with a long description, a captioned geometry/bonding data table and two labelled SVG schematic diagrams (not to scale); a short Greek introduction.
+- Model controls: focusable named canvas, model description, keyboard rotation/zoom/views/reset only while the canvas has focus, a checkbox to turn model shortcuts off, **Pause motion** button, automatic pause under reduced motion (system or reading-system setting), English/Greek control language.
+- Videos: accessible names and linked instructional descriptions (explicitly not transcripts).
+- Quiz: `fieldset`/`legend` per question, announced feedback, score and reset; English/Greek controls and feedback.
+- schema.org accessibility discovery metadata: `accessMode`, `accessModeSufficient`, `accessibilityFeature`, `accessibilityHazard`, `accessibilitySummary`.
+- Documentation: `ACCESSIBILITY.md`, `PRIVACY.md`, `AI_DISCLAIMER.md`, `LEGAL_NOTE.md`, `THIRD_PARTY_LICENSES.md`, `MANUAL_TEST_CHECKLIST.md`.
+- Reproducible build (`npm run pack:sp`) from the unchanged published 1.0.2 EPUB kept in `legacy/` (checksum-verified), and automated EPUB tests in `npm test`, including axe-core on the four viewers.
+
+### Changed
+- Inline event-handler attributes in the viewers were replaced by event listeners (compatible with strict reading-system CSP).
+- `dcterms:modified` updated; package prefixes for `schema:` and `a11y:` declared.
+- Accessibility summary now states exactly what is and is not verified.
+
+### Fixed
+- Removed the navigation document's self-referencing landmark: all landmarks now target spine items (EPUBCheck RSC-011).
+- EPUBCheck findings: removed the invalid `scripted` property from foreign `text/html` resources, corrected navigation attributes, and declared the four linked text alternatives as non-linear spine items. Added OPF `xml:lang` and the matching `doc-toc` role; synchronized NCX with the beginner guide.
+- Global single-character keyboard shortcuts in the viewers (WCAG 2.1.4); toggle buttons without `aria-pressed`; canvases without accessible names in two viewers.
+- Text fallbacks of the interactive pages were not equivalent (two short paragraphs only).
+- Error messages in the viewers (start-up and model loading) were written with `innerHTML`; they are now plain text.
+- Orbital-group switches (models 04 and 07) could not be reached or operated with the keyboard; orbital-group and symmetry rows are now checkboxes (`role="checkbox"`, `aria-checked`, named by their visible label) operated with Space or Enter (WCAG 2.1.1, 4.1.2).
+- Colour-only background buttons had no accessible name in three viewers (WCAG 4.1.2); the ☰ panel button now exposes `aria-controls`/`aria-expanded`; unassociated slider labels are now associated.
+- Legacy model shortcuts captured browser chords such as Ctrl+R, and the A/C/S/F/P/Escape keys were undocumented; chords are ignored and all keys are documented in each model and in "How to use this book".
+- The 3D canvas is exposed as an application region ("3D model") with guidance for screen-reader focus mode; the viewer no longer makes a status announcement on page load.
+- Landmarks now include the table of contents; `accessibilityFeature` declares `ARIA`.
+- **Licence metadata:** `.zenodo.json` of 1.0.2 said `cc-by-4.0`; corrected to `cc-by-nc-4.0`, matching `LICENSE`, `CITATION.cff` and the OPF `dc:rights` (CC BY-NC 4.0).
+- `README.md` linked to `../reader/` and `../creator/` folders that do not exist in the Zenodo archive.
+
+### Security — final review (before release)
+- No inline event-handler attributes and no network access are needed by the book. Its four Babylon.js viewers were checked in headless Chrome inside Edu Ebook Reader 1.2.0's new opaque sandbox frame (`sandbox="allow-scripts"` without `allow-same-origin`, `script-src-attr 'none'`, `connect-src 'none'`): all four created real WebGL scenes with no runtime errors.
+
+### Accessibility — final review (before release)
+- Read in Edu Ebook Reader 1.2.0, the book now receives the Reader's paragraph-spacing setting and the OpenDyslexic dyslexia font (which covers Greek), and the reading position is kept when a setting changes. These are Reader features; apart from the keyboard help text (see "Fixed — final review"), the EPUB content itself was not changed in this review.
+
+### Fixed — final review (before release)
+- `dist/demo-sp-hybridization-v1.1.0.epub` and the Reader copy are rebuilt with `npm run pack:sp` from the current builder, so that they match the reproducible build checked by `npm test`.
+- Documentation: Node.js 22 LTS or newer is stated everywhere; the README states that model shortcuts are on by default (only while a model has focus) and can be switched off; new `INSTALL.md`.
+- The keyboard help text inside the EPUB (English and Greek, `KEYS_EN`/`KEYS_EL` in `tools/build-sp-epub.mjs` and the viewer strings in `tools/sp-viewer-a11y.js`) now says that P (save PNG image) may not work inside reading systems that block downloads, such as Edu Ebook Reader.
+
+### Known limitations
+- Saving a PNG image of a model (P key / save-image control) does not work inside Edu Ebook Reader 1.2.0, because its sandboxed book frame does not allow downloads; documented in `README.md`, `ACCESSIBILITY.md` and in the keyboard help text inside the EPUB. Behaviour in other reading systems was not tested.
+- Video audio, captions/transcripts and flashing are not yet verified; hazards are declared as `unknownFlashingHazard` and `unknownSoundHazard`. No `dcterms:conformsTo` claim.
+- EPUBCheck and Ace by DAISY results for the final build are recorded in `RELEASE_VALIDATION.md`. An earlier build gave EPUBCheck 5.4.0 0 errors / 0 warnings, and Ace 1.4.6 one reading-order finding caused by its omission of the foreign HTML viewers; manual assistive-technology testing is pending.
+
+## [1.0.2] - 2026-07-19
+
+Original Zenodo edition: 11 spine items (7 XHTML chapters and 4 Babylon.js 3D viewers with XHTML fallbacks), two MP4 videos, an 8-question quiz and NCX. See the archived 1.0.2 record.

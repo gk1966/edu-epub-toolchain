@@ -1,209 +1,12 @@
-const APP_VERSION = "0.5.4";
+import { renderSandbox, acceptSandboxReady, updateSandboxSettings } from './shared/frame-client.js';
+import { loadDictionaries, setLanguage, t as uiT } from './shared/i18n.js';
+import { sanitizeHTML, safeUrl, sanitizePublicationHTML } from './shared/sanitize.js';
+import { confirmDialog, promptDialog } from './shared/dialog.js';
+import { initialiseShared, setupCreator } from './creator-ui.js';
 
-const text = {
-  en: {
-    subtitle: "Create EPUB 3 learning books for Edu Ebook Reader",
-    uiLanguage: "Language",
-    newProject: "New",
-    saveProject: "Save JSON",
-    openProject: "Open JSON",
-    checkEpub: "Check EPUB",
-    exportEpub: "Export EPUB",
-    chapters: "Chapters",
-    addChapter: "Add chapter",
-    importMenu: "Import…",
-    importHtml: "Import HTML chapter",
-    importWord: "Import Word",
-    wordImporting: "Importing Word document…",
-    wordImported: "Word document imported.",
-    mammothMissing: "Word import library is missing.",
-    importDoc: "Import text/Markdown",
-    importEpub: "Import EPUB",
-    mdImported: "Markdown imported.",
-    txtImported: "Text imported.",
-    epubImporting: "Importing EPUB…",
-    epubImported: "EPUB chapters imported.",
-    noEpubChapters: "No readable chapters found in this EPUB.",
-    markedMissing: "Markdown library is missing.",
-    drmBlockedImport: "This EPUB appears to use DRM or encryption and cannot be imported.",
-    importHtmlPackage: "Import HTML package",
-    moveUp: "Up",
-    moveDown: "Down",
-    deleteChapter: "Delete",
-    assets: "Assets",
-    assetHint: "Use Insert asset to add a new file into the chapter. Double-click an existing asset here to insert it again.",
-    title: "Title",
-    creator: "Author",
-    language: "Book language",
-    license: "License",
-    chapterTitle: "Chapter title",
-    description: "Book description",
-    visual: "Visual",
-    source: "XHTML",
-    preview: "Preview",
-    alignLeft: "Align left",
-    alignCenter: "Center",
-    alignRight: "Align right",
-    alignJustify: "Justify",
-    note: "Note",
-    quiz: "Quiz",
-    columnSplit: "Left %",
-    twoColumns: "2 Columns",
-    leftColumn: "Left column",
-    rightColumn: "Right column",
-    twoColumnsInserted: "Two-column layout inserted.",
-    insertAsset: "Insert asset",
-    status: "Status",
-    ready: "Ready.",
-    exported: "EPUB exported.",
-    validationPassed: "EPUB check passed. Ready to export.",
-    validationIssues: "The EPUB check found {count} item(s). Review them before export.",
-    validationClean: "No issues found. The EPUB is ready to export.",
-    validationExport: "Export anyway",
-    saved: "Project JSON saved.",
-    loaded: "Project loaded.",
-    assetAdded: "Assets added.",
-    assetInserted: "Asset inserted.",
-    sourceFormatted: "XHTML updated.",
-    libraryTitle: "Code library",
-    libraryHint: "Insert ready EPUB-safe learning blocks into the current chapter.",
-    librarySearch: "Search blocks",
-    libraryCategory: "Category",
-    allSnippets: "All",
-    insertSnippet: "Insert",
-    snippetInserted: "Library block inserted.",
-    chooseAssetFile: "Choose a file to insert into the chapter.",
-    htmlAdded: "HTML chapter imported.",
-    htmlPackageAdded: "HTML package imported.",
-    noHtmlInPackage: "No HTML file found in the selected package.",
-    noChapter: "No chapter selected.",
-    selectAsset: "Select an asset first.",
-    visualOnly: "This tool can be used only in XHTML chapters.",
-    jszipMissing: "JSZip is missing. Check that vendor/jszip.min.js exists.",
-    confirmNew: "Start a new project and discard unsaved changes?",
-    confirmDelete: "Delete this chapter?",
-    cover: "Cover",
-    chooseCover: "Choose image",
-    removeCover: "Remove",
-    coverSet: "Cover image set.",
-    coverRemoved: "Cover image removed.",
-    coverInvalid: "Please choose an image file for the cover.",
-    loadError: "Could not open this project file.",
-    importError: "Could not import this file.",
-    linkButton: "Link",
-    altButton: "Alt text",
-    deleteAsset: "Delete asset",
-    confirmDeleteAsset: "Remove this asset from the book?",
-    assetDeleted: "Asset removed.",
-    linkPrompt: "Enter the link URL:",
-    altPrompt: "Describe the image (alt text):",
-    altSet: "Image description updated.",
-    noImageSelected: "Click an image in the editor first.",
-    restorePrompt: "Restore your unsaved project from the last session?",
-  },
-  el: {
-    subtitle: "Δημιουργία EPUB 3 εκπαιδευτικών βιβλίων για τον Edu Ebook Reader",
-    uiLanguage: "Γλώσσα",
-    newProject: "Νέο",
-    saveProject: "Αποθήκευση JSON",
-    openProject: "Άνοιγμα JSON",
-    exportEpub: "Εξαγωγή EPUB",
-    chapters: "Κεφάλαια",
-    addChapter: "Προσθήκη κεφαλαίου",
-    importMenu: "Εισαγωγή…",
-    importHtml: "Εισαγωγή HTML κεφαλαίου",
-    importWord: "Εισαγωγή Word",
-    wordImporting: "Εισαγωγή εγγράφου Word…",
-    wordImported: "Το έγγραφο Word εισήχθη.",
-    mammothMissing: "Λείπει η βιβλιοθήκη εισαγωγής Word.",
-    importDoc: "Εισαγωγή κειμένου/Markdown",
-    importEpub: "Εισαγωγή EPUB",
-    mdImported: "Το Markdown εισήχθη.",
-    txtImported: "Το κείμενο εισήχθη.",
-    epubImporting: "Εισαγωγή EPUB…",
-    epubImported: "Τα κεφάλαια του EPUB εισήχθησαν.",
-    noEpubChapters: "Δεν βρέθηκαν αναγνώσιμα κεφάλαια στο EPUB.",
-    markedMissing: "Λείπει η βιβλιοθήκη Markdown.",
-    drmBlockedImport: "Αυτό το EPUB φαίνεται να έχει DRM/κρυπτογράφηση και δεν μπορεί να εισαχθεί.",
-    importHtmlPackage: "Εισαγωγή HTML πακέτου",
-    moveUp: "Πάνω",
-    moveDown: "Κάτω",
-    deleteChapter: "Διαγραφή",
-    assets: "Αρχεία",
-    assetHint: "Το Insert asset προσθέτει νέο αρχείο στο κεφάλαιο. Με διπλό κλικ σε υπάρχον asset το εισάγεις ξανά.",
-    title: "Τίτλος",
-    creator: "Συγγραφέας",
-    language: "Γλώσσα βιβλίου",
-    license: "Άδεια",
-    chapterTitle: "Τίτλος κεφαλαίου",
-    description: "Περιγραφή βιβλίου",
-    visual: "Οπτική επεξεργασία",
-    source: "XHTML",
-    preview: "Προεπισκόπηση",
-    alignLeft: "Στοίχιση αριστερά",
-    alignCenter: "Κεντράρισμα",
-    alignRight: "Στοίχιση δεξιά",
-    alignJustify: "Πλήρης στοίχιση",
-    note: "Σημείωση",
-    quiz: "Ερώτηση",
-    columnSplit: "Αριστερή %",
-    twoColumns: "2 στήλες",
-    leftColumn: "Αριστερή στήλη",
-    rightColumn: "Δεξιά στήλη",
-    twoColumnsInserted: "Η δίστηλη διάταξη εισήχθη.",
-    insertAsset: "Εισαγωγή αρχείου",
-    status: "Κατάσταση",
-    ready: "Έτοιμο.",
-    exported: "Το EPUB εξήχθη.",
-    saved: "Το project JSON αποθηκεύτηκε.",
-    loaded: "Το project φορτώθηκε.",
-    assetAdded: "Τα αρχεία προστέθηκαν.",
-    assetInserted: "Το αρχείο εισήχθη στο κεφάλαιο.",
-    chooseAssetFile: "Επίλεξε αρχείο για να εισαχθεί στο κεφάλαιο.",
-    htmlAdded: "Το HTML κεφάλαιο εισήχθη.",
-    htmlPackageAdded: "Το HTML πακέτο εισήχθη.",
-    noHtmlInPackage: "Δεν βρέθηκε HTML αρχείο στο επιλεγμένο πακέτο.",
-    noChapter: "Δεν έχει επιλεγεί κεφάλαιο.",
-    selectAsset: "Επίλεξε πρώτα ένα αρχείο.",
-    visualOnly: "Αυτό το εργαλείο χρησιμοποιείται μόνο σε XHTML κεφάλαια.",
-    jszipMissing: "Λείπει το JSZip. Έλεγξε ότι υπάρχει το vendor/jszip.min.js.",
-    confirmNew: "Να ξεκινήσει νέο project και να χαθούν οι μη αποθηκευμένες αλλαγές;",
-    confirmDelete: "Να διαγραφεί αυτό το κεφάλαιο;",
-    cover: "Εξώφυλλο",
-    chooseCover: "Επιλογή εικόνας",
-    removeCover: "Αφαίρεση",
-    coverSet: "Το εξώφυλλο ορίστηκε.",
-    coverRemoved: "Το εξώφυλλο αφαιρέθηκε.",
-    coverInvalid: "Επίλεξε αρχείο εικόνας για το εξώφυλλο.",
-    loadError: "Δεν ήταν δυνατό το άνοιγμα του αρχείου project.",
-    importError: "Δεν ήταν δυνατή η εισαγωγή του αρχείου.",
-    linkButton: "Σύνδεσμος",
-    altButton: "Εναλλ. κείμενο",
-    deleteAsset: "Διαγραφή αρχείου",
-    confirmDeleteAsset: "Να αφαιρεθεί αυτό το αρχείο από το βιβλίο;",
-    assetDeleted: "Το αρχείο αφαιρέθηκε.",
-    linkPrompt: "Δώσε τη διεύθυνση του συνδέσμου:",
-    altPrompt: "Περιγραφή εικόνας (alt):",
-    altSet: "Η περιγραφή της εικόνας ενημερώθηκε.",
-    noImageSelected: "Κάνε πρώτα κλικ σε μια εικόνα στον επεξεργαστή.",
-    restorePrompt: "Να επαναφερθεί το μη αποθηκευμένο project από την προηγούμενη συνεδρία;",
-  },
-};
+const APP_VERSION = "0.6.0";
 
-Object.assign(text.el, {
-  libraryTitle: "\u0392\u03b9\u03b2\u03bb\u03b9\u03bf\u03b8\u03ae\u03ba\u03b7 \u03ba\u03ce\u03b4\u03b9\u03ba\u03b1",
-  libraryHint: "\u0395\u03b9\u03c3\u03ac\u03b3\u03b5\u03b9 \u03ad\u03c4\u03bf\u03b9\u03bc\u03b1 EPUB-safe \u03b5\u03ba\u03c0\u03b1\u03b9\u03b4\u03b5\u03c5\u03c4\u03b9\u03ba\u03ac blocks \u03c3\u03c4\u03bf \u03c4\u03c1\u03ad\u03c7\u03bf\u03bd \u03ba\u03b5\u03c6\u03ac\u03bb\u03b1\u03b9\u03bf.",
-  librarySearch: "\u0391\u03bd\u03b1\u03b6\u03ae\u03c4\u03b7\u03c3\u03b7 blocks",
-  libraryCategory: "\u039a\u03b1\u03c4\u03b7\u03b3\u03bf\u03c1\u03af\u03b1",
-  allSnippets: "\u038c\u03bb\u03b1",
-  insertSnippet: "\u0395\u03b9\u03c3\u03b1\u03b3\u03c9\u03b3\u03ae",
-  snippetInserted: "\u03a4\u03bf block \u03c4\u03b7\u03c2 \u03b2\u03b9\u03b2\u03bb\u03b9\u03bf\u03b8\u03ae\u03ba\u03b7\u03c2 \u03b5\u03b9\u03c3\u03ae\u03c7\u03b8\u03b7.",
-  checkEpub: "\u0388\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 EPUB",
-  validationPassed: "\u039f \u03ad\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 EPUB \u03bf\u03bb\u03bf\u03ba\u03bb\u03b7\u03c1\u03ce\u03b8\u03b7\u03ba\u03b5. \u0388\u03c4\u03bf\u03b9\u03bc\u03bf \u03b3\u03b9\u03b1 \u03b5\u03be\u03b1\u03b3\u03c9\u03b3\u03ae.",
-  validationIssues: "\u039f \u03ad\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 EPUB \u03b2\u03c1\u03ae\u03ba\u03b5 {count} \u03b8\u03ad\u03bc\u03b1(\u03c4\u03b1). \u0394\u03b5\u03c2 \u03c4\u03b1 \u03c0\u03c1\u03b9\u03bd \u03c4\u03b7\u03bd \u03b5\u03be\u03b1\u03b3\u03c9\u03b3\u03ae.",
-  validationClean: "\u0394\u03b5\u03bd \u03b2\u03c1\u03ad\u03b8\u03b7\u03ba\u03b1\u03bd \u03c0\u03c1\u03bf\u03b2\u03bb\u03ae\u03bc\u03b1\u03c4\u03b1. \u03a4\u03bf EPUB \u03b5\u03af\u03bd\u03b1\u03b9 \u03ad\u03c4\u03bf\u03b9\u03bc\u03bf \u03b3\u03b9\u03b1 \u03b5\u03be\u03b1\u03b3\u03c9\u03b3\u03ae.",
-  validationExport: "\u0395\u03be\u03b1\u03b3\u03c9\u03b3\u03ae \u03bf\u03cd\u03c4\u03c9\u03c2 \u03ae \u03ac\u03bb\u03bb\u03c9\u03c2"
-});
+const text = await loadDictionaries(new URL('./i18n/', import.meta.url));
 
 const state = {
   uiLanguage: "en",
@@ -212,7 +15,7 @@ const state = {
   activeMode: "visual",
   meta: {
     title: "Interactive Learning Book",
-    creator: "Georgios Korakakis",
+    creator: "",
     language: "en",
     license: "CC BY 4.0",
     description: "An educational EPUB created with Edu EPUB Creator.",
@@ -235,6 +38,8 @@ let pendingValidatedExport = false;
 const AUTOSAVE_KEY = "eduEpubCreator:autosave";
 
 const els = {};
+// Declared before the top-level await so that early editor loads can record it (see syncEditorToChapter).
+let editorSnapshot = null;
 
 const codeLibrarySnippets = [
   {
@@ -729,14 +534,16 @@ const codeLibrarySnippets = [
   }
 ];
 
-document.addEventListener("DOMContentLoaded", () => {
+await initialiseShared();
+{
   bindElements();
   bindEvents();
   createInitialProject();
-  restoreLocalIfAvailable();
+  await restoreLocalIfAvailable();
   applyLanguage();
   renderAll();
-});
+  setupCreator({state, els, syncEditorToChapter, syncMetaFromForm, renderAll, renderMeta, markDirty, setStatus, validateProject, performExportEpub, saveProjectJson, createInitialProject, clearAutosaveTimer: () => { clearTimeout(autosaveTimer); autosaveTimer = null; }, addChapter, currentChapter, assetPath, loadCurrentChapterIntoEditor, legacyT:t});
+}
 
 function bindElements() {
   [
@@ -800,6 +607,7 @@ function bindElements() {
     "columnSplitLabel",
     "columnLeftInput",
     "insertColumnsButton",
+    "listButton",
     "insertLinkButton",
     "setAltButton",
     "alignLeftButton",
@@ -827,13 +635,18 @@ function bindElements() {
 }
 
 function bindEvents() {
+  for(const [button,input]of [[els.openProjectButton,els.openProjectInput],[els.coverButton,els.coverInput],[document.getElementById('addAssetsButton'),els.assetInput]])button.addEventListener('click',()=>input.click());
+  els.visualEditor.addEventListener('paste',event=>{event.preventDefault();const html=event.clipboardData?.getData('text/html');const plain=event.clipboardData?.getData('text/plain')||'';insertHtml(html||'<p>'+escapeHtml(plain)+'</p>');});
+  els.visualEditor.addEventListener('drop',event=>event.preventDefault());
+  els.visualEditor.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.localName==='img'){lastSelectedImage=event.target;setImageAltText();}});
+
   els.languageSelect.addEventListener("change", () => {
     state.uiLanguage = els.languageSelect.value;
     applyLanguage();
   });
 
-  els.newProjectButton.addEventListener("click", () => {
-    if (confirm(t("confirmNew"))) {
+  els.newProjectButton.addEventListener("click", async () => {
+    if (await confirmDialog(t("confirmNew"))) {
       createInitialProject();
       clearLocal();
       renderAll();
@@ -948,6 +761,7 @@ function bindEvents() {
   els.visualEditor.addEventListener("blur", captureEditorSelection);
 
   document.addEventListener("keydown", (event) => {
+    if(document.querySelector('dialog[open]'))return;
     if (!(event.ctrlKey || event.metaKey)) return;
     const key = event.key.toLowerCase();
     if (key === "s") {
@@ -970,7 +784,7 @@ function bindEvents() {
 function createInitialProject() {
   state.meta = {
     title: "Interactive Learning Book",
-    creator: "Georgios Korakakis",
+    creator: "",
     language: "en",
     license: "CC BY 4.0",
     description: "An educational EPUB created with Edu EPUB Creator.",
@@ -998,6 +812,7 @@ function createInitialProject() {
 }
 
 function applyLanguage() {
+  setLanguage(state.uiLanguage);
   els.languageSelect.value = state.uiLanguage;
   els.appSubtitle.textContent = t("subtitle");
   els.uiLanguageLabel.textContent = t("uiLanguage");
@@ -1037,6 +852,7 @@ function applyLanguage() {
   els.insertQuizButton.textContent = t("quiz");
   els.columnSplitLabel.textContent = t("columnSplit");
   els.insertColumnsButton.textContent = t("twoColumns");
+  els.listButton.textContent = t("listButton");
   els.insertLinkButton.textContent = t("linkButton");
   els.setAltButton.textContent = t("altButton");
   els.alignLeftButton.title = t("alignLeft");
@@ -1057,8 +873,8 @@ function applyLanguage() {
   renderSnippetLibrary();
 }
 
-function t(key) {
-  return (text[state.uiLanguage] && text[state.uiLanguage][key]) || text.en[key] || key;
+function t(key, params = {}) {
+  return String((text[state.uiLanguage] && text[state.uiLanguage][key]) || text.en[key] || key).replace(/\{(\w+)\}/g,(match,id)=>params[id]??match);
 }
 
 function renderAll() {
@@ -1081,12 +897,8 @@ function renderMeta() {
 }
 
 function syncMetaFromForm() {
-  state.meta.title = els.bookTitle.value.trim() || "Untitled EPUB";
-  state.meta.creator = els.bookCreator.value.trim() || "Unknown author";
-  state.meta.language = els.bookLanguage.value;
-  state.meta.license = els.bookLicense.value;
-  state.meta.description = els.bookDescription.value.trim();
-  markDirty();
+  const next={title:els.bookTitle.value.trim(),creator:els.bookCreator.value.trim(),language:els.bookLanguage.value,license:els.bookLicense.value,description:els.bookDescription.value.trim()};
+  if(Object.keys(next).some(key=>state.meta[key]!==next[key])){Object.assign(state.meta,next);markDirty();}
 }
 
 function renderChapters() {
@@ -1094,15 +906,14 @@ function renderChapters() {
   state.chapters.forEach((chapter, index) => {
     const item = document.createElement("li");
     item.className = "chapter-item" + (chapter.id === state.selectedChapterId ? " active" : "");
-    item.tabIndex = 0;
-    item.innerHTML = `<strong>${escapeHtml(index + 1 + ". " + chapter.title)}</strong><span>${chapter.kind.toUpperCase()}</span>`;
-    item.addEventListener("click", () => selectChapter(chapter.id));
-    item.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        selectChapter(chapter.id);
-      }
-    });
+    const row = item;
+    const control = document.createElement("button");
+    control.type = "button";
+    control.setAttribute("aria-current", chapter.id === state.selectedChapterId ? "true" : "false");
+    row.append(control);
+    control.innerHTML = `<strong>${escapeHtml(index + 1 + ". " + chapter.title)}</strong><span>${escapeHtml(chapter.kind.toUpperCase())}</span>`;
+    control.addEventListener("click", () => selectChapter(chapter.id));
+
     els.chapterList.appendChild(item);
   });
 }
@@ -1112,7 +923,7 @@ function renderSnippetLibrary() {
   const categories = [...new Set(codeLibrarySnippets.map((snippet) => snippet.category))];
   els.snippetCategory.innerHTML = [
     `<option value="all">${escapeHtml(t("allSnippets"))}</option>`,
-    ...categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`),
+    ...categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(t('category.'+category))}</option>`),
   ].join("");
   els.snippetCategory.value = categories.includes(previousCategory) ? previousCategory : "all";
 
@@ -1120,7 +931,7 @@ function renderSnippetLibrary() {
   const selectedCategory = els.snippetCategory.value;
   const snippets = codeLibrarySnippets.filter((snippet) => {
     const inCategory = selectedCategory === "all" || snippet.category === selectedCategory;
-    const searchable = normalizeSearchText(`${snippet.title} ${snippet.description} ${snippet.category} ${librarySnippetCode(snippet)}`);
+    const searchable = normalizeSearchText(`${snippet.title} ${t('snippet.'+snippet.id+'.title')} ${t('snippet.'+snippet.id+'.description')} ${snippet.category} ${librarySnippetCode(snippet)}`);
     return inCategory && (!query || searchable.includes(query));
   });
 
@@ -1130,9 +941,9 @@ function renderSnippetLibrary() {
     item.className = "snippet-item";
     item.innerHTML = [
       `<div class="snippet-meta">`,
-      `  <span class="snippet-category">${escapeHtml(snippet.category)}</span>`,
-      `  <strong>${escapeHtml(snippet.title)}</strong>`,
-      `  <p>${escapeHtml(snippet.description)}</p>`,
+      `  <span class="snippet-category">${escapeHtml(t('category.'+snippet.category))}</span>`,
+      `  <strong>${escapeHtml(t('snippet.'+snippet.id+'.title'))}</strong>`,
+      `  <p>${escapeHtml(t('snippet.'+snippet.id+'.description'))}</p>`,
       `</div>`,
       `<button type="button">${escapeHtml(t("insertSnippet"))}</button>`,
     ].join("");
@@ -1143,7 +954,7 @@ function renderSnippetLibrary() {
   if (!snippets.length) {
     const empty = document.createElement("p");
     empty.className = "snippet-empty";
-    empty.textContent = "No matching blocks.";
+    empty.textContent = t('noBlocks');
     els.snippetList.appendChild(empty);
   }
 }
@@ -1169,62 +980,56 @@ function renderAssets() {
   if (!state.assets.length) {
     const empty = document.createElement("li");
     empty.className = "asset-empty";
-    empty.textContent = state.uiLanguage === "el" ? "Δεν έχουν προστεθεί αρχεία." : "No assets added yet.";
+    empty.textContent = t('noAssets');
     els.assetList.appendChild(empty);
     return;
   }
   state.assets.forEach((asset) => {
+    // Each entry has two real buttons (WCAG 4.1.2): "insert into chapter" and "delete".
+    // No focusable container wraps another focusable control.
     const item = document.createElement("li");
     item.className = "asset-item" + (asset.id === state.selectedAssetId ? " active" : "");
-    item.tabIndex = 0;
-    item.title = asset.name;
-    item.innerHTML = [
+    const insertButton = document.createElement("button");
+    insertButton.type = "button";
+    insertButton.className = "asset-insert";
+    insertButton.title = asset.name;
+    // The action is a visually hidden prefix, so the accessible name still contains the
+    // visible text (WCAG 2.5.3 Label in Name) and screen readers hear what the button does.
+    insertButton.innerHTML = [
+      `<span class="sr-only">${escapeHtml(t("insertAsset"))}: </span>`,
       `<strong>${escapeHtml(asset.name)}</strong>`,
       `<span>${escapeHtml(assetLabel(asset))}</span>`,
       `<small>OEBPS/assets/${escapeHtml(assetPath(asset))}</small>`,
     ].join("");
-    item.addEventListener("click", () => {
+    if (asset.id === state.selectedAssetId) insertButton.setAttribute("aria-current", "true");
+    insertButton.addEventListener("click", () => {
       state.selectedAssetId = asset.id;
-      renderAssets();
-    });
-    item.addEventListener("dblclick", () => {
-      state.selectedAssetId = asset.id;
-      renderAssets();
       insertAssetIntoChapter(asset);
-    });
-    item.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        state.selectedAssetId = asset.id;
-        renderAssets();
-        insertAssetIntoChapter(asset);
-      }
-      if (event.key === " ") {
-        event.preventDefault();
-        state.selectedAssetId = asset.id;
-        renderAssets();
-      }
+      renderAssets();
+      els.assetList.querySelector(".asset-insert[aria-current='true']")?.focus();
     });
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "asset-delete";
     deleteButton.textContent = "×";
     deleteButton.title = t("deleteAsset");
-    deleteButton.setAttribute("aria-label", t("deleteAsset"));
+    deleteButton.setAttribute("aria-label", `${t("deleteAsset")}: ${asset.name}`);
     deleteButton.addEventListener("click", (event) => {
       event.stopPropagation();
       removeAsset(asset.id);
     });
-    item.appendChild(deleteButton);
+    item.append(insertButton, deleteButton);
     els.assetList.appendChild(item);
   });
 }
 
 function selectChapter(id) {
+  const keepFocus = els.chapterList.contains(document.activeElement);
   syncEditorToChapter();
   state.selectedChapterId = id;
   loadCurrentChapterIntoEditor();
   renderChapters();
+  if(keepFocus)els.chapterList.querySelector('[aria-current="true"]')?.focus();
 }
 
 function loadCurrentChapterIntoEditor() {
@@ -1238,31 +1043,45 @@ function loadCurrentChapterIntoEditor() {
   els.chapterTitleInput.value = chapter.title;
   els.chapterKindBadge.textContent = chapter.kind.toUpperCase();
   if (chapter.kind === "xhtml") {
-    els.visualEditor.innerHTML = hydrateEditorAssetUrls(chapter.content);
+    els.visualEditor.innerHTML = hydrateEditorAssetUrls(sanitizeHTML(chapter.content));
+    els.visualEditor.querySelectorAll('img').forEach(image=>image.tabIndex=0);
     els.sourceEditor.value = chapter.content;
   } else {
-    els.visualEditor.innerHTML = "<p>This is a raw HTML interactive chapter. Use XHTML/source or preview mode.</p>";
+    els.visualEditor.textContent = uiT("rawChapter");
     els.sourceEditor.value = chapter.content;
   }
+  rememberEditorSnapshot(chapter);
+}
+
+// What the editors showed right after the current chapter was loaded. If the user has not
+// touched either editor since, the stored chapter is already authoritative: copying the
+// editor back would only round-trip it through the DOM and could overwrite changes that
+// other panels (e.g. the beginner guide) made to the chapter data in the meantime.
+function rememberEditorSnapshot(chapter) {
+  editorSnapshot = chapter ? { id: chapter.id, visual: els.visualEditor.innerHTML, source: els.sourceEditor.value } : null;
 }
 
 function syncEditorToChapter() {
   const chapter = currentChapter();
   if (!chapter) return;
+  if (editorSnapshot && editorSnapshot.id === chapter.id && editorSnapshot.visual === els.visualEditor.innerHTML && editorSnapshot.source === els.sourceEditor.value) return;
   if (state.activeMode === "source") {
-    chapter.content = els.sourceEditor.value;
+    chapter.content = chapter.kind === "xhtml" ? cleanChapterHtml(els.sourceEditor.value) : els.sourceEditor.value;
   } else if (state.activeMode === "visual" && chapter.kind === "xhtml") {
     chapter.content = dehydrateEditorAssetUrls(els.visualEditor.innerHTML);
   }
+  rememberEditorSnapshot(chapter);
 }
 
 function currentChapter() {
   return state.chapters.find((chapter) => chapter.id === state.selectedChapterId) || null;
 }
 
-function addChapter(title = "New chapter", content = "<h1>New chapter</h1><p>Write your content here.</p>", kind = "xhtml") {
+function addChapter(title = t("newChapterTitle"), content = null, kind = "xhtml") {
+  if (content === null) content = `<h1>${escapeXml(title)}</h1><p>${escapeXml(t("newChapterBody"))}</p>`;
   syncEditorToChapter();
-  const chapter = { id: makeId("chapter"), title, kind, content };
+  // XHTML chapters are rendered in the main document, so untrusted markup is cleaned on entry.
+  const chapter = { id: makeId("chapter"), title, kind, content: kind === "xhtml" ? cleanChapterHtml(content) : String(content) };
   state.chapters.push(chapter);
   state.selectedChapterId = chapter.id;
   state.activeMode = kind === "html" ? "source" : "visual";
@@ -1282,10 +1101,10 @@ function moveChapter(direction) {
   renderChapters();
 }
 
-function deleteSelectedChapter() {
+async function deleteSelectedChapter() {
   if (state.chapters.length <= 1) return;
   const index = state.chapters.findIndex((chapter) => chapter.id === state.selectedChapterId);
-  if (index < 0 || !confirm(t("confirmDelete"))) return;
+  if (index < 0 || !await confirmDialog(t("confirmDelete"))) return;
   state.chapters.splice(index, 1);
   state.selectedChapterId = state.chapters[Math.max(0, index - 1)].id;
   markDirty();
@@ -1487,6 +1306,7 @@ function insertAssetIntoChapter(asset) {
 }
 
 function insertHtmlIntoVisualEditor(html) {
+  html = sanitizeHTML(html);
   const selection = window.getSelection();
   let range = selection && selection.rangeCount ? selection.getRangeAt(0) : null;
   let canUseSelection = range && els.visualEditor.contains(range.commonAncestorContainer);
@@ -1641,6 +1461,8 @@ function setMode(mode) {
   els.visualTab.setAttribute("aria-selected", String(mode === "visual"));
   els.sourceTab.setAttribute("aria-selected", String(mode === "source"));
   els.previewTab.setAttribute("aria-selected", String(mode === "preview"));
+  for(const tab of [els.visualTab,els.sourceTab,els.previewTab])tab.tabIndex=tab.getAttribute("aria-selected")==="true"?0:-1;
+  for(const name of ['visual','source','preview'])document.getElementById(name+'Panel').hidden=mode!==name;
   els.visualEditor.style.display = mode === "visual" ? "block" : "none";
   els.sourceEditor.style.display = mode === "source" ? "block" : "none";
   els.previewFrame.style.display = mode === "preview" ? "block" : "none";
@@ -1648,7 +1470,8 @@ function setMode(mode) {
   const chapter = currentChapter();
   if (!chapter) return;
   if (mode === "visual" && chapter.kind === "xhtml") {
-    els.visualEditor.innerHTML = hydrateEditorAssetUrls(chapter.content);
+    els.visualEditor.innerHTML = hydrateEditorAssetUrls(sanitizeHTML(chapter.content));
+    els.visualEditor.querySelectorAll('img').forEach(image=>image.tabIndex=0);
     savedEditorRange = null;
   }
   if (mode === "source") {
@@ -1665,7 +1488,7 @@ function renderPreview() {
   const content = chapter.kind === "html"
     ? resolvePreviewAssetUrls(chapter.content)
     : makePreviewHtml(chapter.content);
-  els.previewFrame.srcdoc = applyPreviewSecurityPolicy(content);
+  renderSandbox(els.previewFrame, applyPreviewSecurityPolicy(content));
 }
 
 function makePreviewHtml(content) {
@@ -1673,28 +1496,10 @@ function makePreviewHtml(content) {
 }
 
 function applyPreviewSecurityPolicy(html) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll("base, meta[http-equiv='Content-Security-Policy' i]").forEach((node) => node.remove());
-
-  const policy = [
-    "default-src 'none'",
-    "img-src data: blob:",
-    "media-src data: blob:",
-    "font-src data:",
-    "style-src 'unsafe-inline' data: blob:",
-    "script-src 'unsafe-inline' data: blob:",
-    "connect-src blob:",
-    "worker-src blob:",
-    "frame-src 'none'",
-    "form-action 'none'",
-    "base-uri 'none'"
-  ].join("; ");
-  const meta = doc.createElement("meta");
-  meta.setAttribute("http-equiv", "Content-Security-Policy");
-  meta.setAttribute("content", policy);
-  doc.head.prepend(meta);
-  return "<!doctype html>\n" + doc.documentElement.outerHTML;
+  return sanitizePublicationHTML(html);
 }
+window.addEventListener('message', event => acceptSandboxReady(event, els.previewFrame));
+document.addEventListener('edu-settings',event=>updateSandboxSettings(els.previewFrame,event.detail));
 
 function resolvePreviewAssetUrls(html, seenAssets = new Set()) {
   let output = html;
@@ -1736,12 +1541,35 @@ function isTextPreviewAsset(asset) {
     || /\.(html|htm|xhtml|css|m?js|json|svg)$/i.test(name);
 }
 
+// Parse into an inert <template>: a detached <div> owned by the live document would
+// start loading <img src> and fire inline handlers before any sanitising happens.
+function inertTemplate(html) {
+  const template = document.createElement("template");
+  template.innerHTML = String(html ?? "");
+  return template;
+}
+
+function cleanChapterHtml(html) {
+  return sanitizeHTML(String(html ?? ""));
+}
+
+function sanitizeIncomingChapters(chapters) {
+  return (Array.isArray(chapters) ? chapters : [])
+    .filter((chapter) => chapter && typeof chapter === "object")
+    .map((chapter) => ({
+      ...chapter,
+      kind: chapter.kind === "html" ? "html" : "xhtml",
+      content: chapter.kind === "html" ? String(chapter.content ?? "") : cleanChapterHtml(chapter.content),
+    }));
+}
+
 function hydrateEditorAssetUrls(html) {
-  const wrapper = document.createElement("div");
-  wrapper.innerHTML = html;
-  wrapper.querySelectorAll("img, video, audio, iframe").forEach((node) => {
+  const wrapper = inertTemplate(html);
+  // Same selector as v0.5.4. sanitizeHTML() runs first and already drops <iframe>, so only
+  // media elements are hydrated in practice, and only with data:/blob: asset URLs.
+  wrapper.content.querySelectorAll("img, video, audio, iframe").forEach((node) => {
     const asset = findAssetForElement(node);
-    if (!asset) return;
+    if (!asset || !/^(?:data|blob):/i.test(String(asset.dataUrl || ""))) return;
     node.setAttribute("data-epub-src", `../assets/${assetPath(asset)}`);
     node.setAttribute("src", asset.dataUrl);
   });
@@ -1749,9 +1577,8 @@ function hydrateEditorAssetUrls(html) {
 }
 
 function dehydrateEditorAssetUrls(html) {
-  const wrapper = document.createElement("div");
-  wrapper.innerHTML = html;
-  restoreEpubAssetUrls(wrapper);
+  const wrapper = inertTemplate(html);
+  restoreEpubAssetUrls(wrapper.content);
   return wrapper.innerHTML;
 }
 
@@ -1974,7 +1801,7 @@ async function epubZipHasDrm(zip) {
   const names = Object.keys(zip.files || {}).map((n) => n.toLowerCase());
   if (names.some((n) =>
     n === "meta-inf/rights.xml" || n.endsWith("/rights.xml") ||
-    n.endsWith(".lcpl") || n.endsWith("/license.lcpl"))) {
+    n.endsWith(".lcpl") || n.endsWith("/license.lcpl") || n === "meta-inf/sinf.xml")) {
     return true;
   }
   const enc = zip.file("META-INF/encryption.xml");
@@ -2356,12 +2183,19 @@ function safeDecodeUri(value) {
   }
 }
 
+function projectSnapshot() {
+  const pick=(object,keys)=>Object.fromEntries(keys.filter(key=>object?.[key]!==undefined).map(key=>[key,object[key]]));
+  const meta=pick(state.meta,['title','creator','language','license','description']);
+  if(state.meta.a11y)meta.a11y=pick(state.meta.a11y,['summary','hazard','sufficient','attested']);
+  return {uiLanguage:state.uiLanguage,selectedChapterId:state.selectedChapterId,selectedAssetId:state.selectedAssetId,activeMode:state.activeMode,meta,chapters:state.chapters.map(c=>pick(c,['id','title','kind','content','fallback'])),assets:state.assets.map(a=>pick(a,['id','name','safeName','path','type','dataUrl'])),cover:state.cover?pick(state.cover,['name','type','path','dataUrl','alt']):null};
+}
+
 async function saveProjectJson() {
   syncEditorToChapter();
   syncMetaFromForm();
   downloadBlob(
-    new Blob([JSON.stringify({ version: APP_VERSION, state }, null, 2)], { type: "application/json" }),
-    safeFileBase(state.meta.title) + "-project.json",
+    new Blob([JSON.stringify({ version: APP_VERSION, state: projectSnapshot() }, null, 2)], { type: "application/json" }),
+    downloadFileBase(state.meta.title) + "-project.json",
   );
   projectDirty = false;
   setStatus(t("saved"));
@@ -2378,7 +2212,7 @@ async function loadProjectJson(event) {
     state.selectedAssetId = incoming.selectedAssetId || "";
     state.activeMode = incoming.activeMode || "visual";
     state.meta = incoming.meta || state.meta;
-    state.chapters = incoming.chapters || [];
+    state.chapters = sanitizeIncomingChapters(incoming.chapters);
     state.assets = incoming.assets || [];
     state.cover = incoming.cover || null;
     if (!state.chapters.length) createInitialProject();
@@ -2409,27 +2243,29 @@ function validateProject() {
   const assets = Array.isArray(state.assets) ? state.assets : [];
   const assetPaths = new Set(assets.map((asset) => `assets/${assetPath(asset)}`.replace(/\\/g, "/")));
 
-  if (!chapters.length) report("error", "The book has no chapters.");
-  if (!state.meta.title.trim()) report("warning", "Add a book title to the metadata.");
-  if (!state.meta.creator.trim()) report("warning", "Add an author or rights holder to the metadata.");
-  if (!state.meta.description.trim()) report("warning", "Add a short educational description to the metadata.");
+  if (!chapters.length) report("error", t('checkNoChapters'));
+  if (!state.meta.title.trim()) report("error", uiT("requiredMeta"));
+  if (!state.meta.creator.trim()) report("error", uiT("requiredMeta"));
+  if (!state.meta.description.trim()) report("warning", t('checkDescription'));
 
+  if(state.cover&&!state.cover.alt?.trim()) report("error", uiT("requiredAlt"));
   chapters.forEach((chapter, index) => {
-    const label = `Chapter ${index + 1}`;
+    const label = t('checkChapter',{n:index+1});
     const source = String(chapter.content || "");
+    if(chapter.kind==='html'&&!chapter.fallback?.trim())report('error',`${label}: ${uiT('fallbackRequired')}`);
     const doc = new DOMParser().parseFromString(source, "text/html");
     if (!source.trim() || !doc.body.textContent.trim() && !doc.body.querySelector("img, video, audio, iframe, canvas")) {
-      report("error", `${label} is empty.`);
+      report("error", t('checkEmpty',{chapter:label}));
     }
-    if (!String(chapter.title || "").trim()) report("warning", `${label} has no title.`);
+    if (!String(chapter.title || "").trim()) report("warning", t('checkNoTitle',{chapter:label}));
     doc.querySelectorAll("img").forEach((image) => {
-      if (!image.hasAttribute("alt")) report("warning", `${label} contains an image without alternative text.`);
+      if (!image.getAttribute("alt")?.trim() && image.getAttribute("data-decorative") !== "true") report("error", `${label}: ${uiT("requiredAlt")}`);
     });
     doc.querySelectorAll("iframe").forEach((frame) => {
-      if (!frame.getAttribute("title")) report("warning", `${label} contains an interactive frame without a title.`);
+      if (!frame.getAttribute("title")) report("warning", t('checkFrameTitle',{chapter:label}));
       const lesson = frame.closest(".interactive-lesson");
       if (lesson && !lesson.querySelector(".interactive-fallback")) {
-        report("warning", `${label} has a 3D lesson without a text alternative.`);
+        report("warning", t('checkNoAlternative',{chapter:label}));
       }
     });
     doc.querySelectorAll("[src]").forEach((node) => {
@@ -2437,7 +2273,7 @@ function validateProject() {
       if (!raw || /^(?:https?:|data:|blob:|#)/i.test(raw)) return;
       const normalized = raw.replace(/^\.\.\//, "").replace(/^\.\//, "").replace(/\\/g, "/");
       if (normalized.startsWith("assets/") && !assetPaths.has(normalized)) {
-        report("error", `${label} references a missing local asset: ${raw}`);
+        report("error", t('checkMissingAsset',{chapter:label,path:raw}));
       }
     });
   });
@@ -2446,7 +2282,7 @@ function validateProject() {
     const dataUrl = String(asset.dataUrl || "");
     const approximateBytes = Math.floor(dataUrl.length * 0.75);
     if (approximateBytes > 50 * 1024 * 1024) {
-      report("warning", `Asset “${asset.name || asset.safeName || "file"}” is larger than 50 MB and may be difficult to open on mobile devices.`);
+      report("warning", t('checkLargeAsset',{name:asset.name||asset.safeName||'file'}));
     }
   });
 
@@ -2475,7 +2311,7 @@ function showValidationReport(report, canExport) {
       els.validationList.appendChild(item);
     });
   }
-  els.validationExportButton.hidden = !canExport || !total;
+  els.validationExportButton.hidden = !canExport || !total || report.errors.length > 0;
   if (typeof els.validationDialog.showModal === "function") {
     if (!els.validationDialog.open) els.validationDialog.showModal();
   } else {
@@ -2486,6 +2322,8 @@ function showValidationReport(report, canExport) {
 async function exportEpub() {
   syncEditorToChapter();
   syncMetaFromForm();
+  const hardErrors = validateProject();
+  if(hardErrors.errors.length){showValidationReport(hardErrors,false);return;}
   if (!pendingValidatedExport) {
     const report = validateProject();
     if (report.errors.length || report.warnings.length) {
@@ -2519,9 +2357,8 @@ async function performExportEpub() {
     oebps.file("cover.xhtml", coverXhtml());
   }
 
-  const assetsFolder = oebps.folder("assets");
   for (const asset of state.assets) {
-    assetsFolder.file(assetPath(asset), dataUrlToUint8(asset.dataUrl));
+    oebps.file("assets/" + assetPath(asset), dataUrlToUint8(asset.dataUrl));
   }
 
   const chaptersFolder = oebps.folder("chapters");
@@ -2544,7 +2381,7 @@ async function performExportEpub() {
       item.fallbackHref = `chapters/${String(index + 1).padStart(2, "0")}-${safeFileBase(chapter.title)}-fallback.xhtml`;
       chaptersFolder.file(
         item.fallbackHref.replace("chapters/", ""),
-        interactiveFallbackXhtml(chapter.title, chapter.content),
+        interactiveFallbackXhtml(chapter.title, chapter.content, chapter.fallback),
       );
     }
     return item;
@@ -2560,7 +2397,7 @@ async function performExportEpub() {
     mimeType: "application/epub+zip",
     compression: "DEFLATE",
   });
-  downloadBlob(blob, safeFileBase(state.meta.title) + ".epub");
+  downloadBlob(blob, downloadFileBase(state.meta.title) + ".epub");
   setStatus(t("exported"));
 }
 
@@ -2595,7 +2432,7 @@ function packageOpf(chapterItems, bookId) {
   }).join("\n    ");
   const spine = chapterItems.map((item) => `<itemref idref="${xmlAttr(item.id)}" />`).join("\n    ");
   return `<?xml version="1.0" encoding="utf-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid">
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="${xmlAttr(state.meta.language)}">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="bookid">${escapeXml(bookId)}</dc:identifier>
     <dc:title>${escapeXml(state.meta.title)}</dc:title>
@@ -2638,13 +2475,13 @@ function navXhtml(chapterItems) {
   <meta charset="utf-8" />
 </head>
 <body>
-  <nav epub:type="toc" id="toc">
+  <nav epub:type="toc" role="doc-toc" id="toc">
     <h1>${escapeXml(exportT("toc"))}</h1>
     <ol>
       ${items}
     </ol>
   </nav>
-  <nav epub:type="landmarks" id="landmarks" hidden="hidden">
+  <nav epub:type="landmarks" id="landmarks">
     <h2>${escapeXml(exportT("navTitle"))}</h2>
     <ol>
       ${coverLandmark}${bodyLandmark}
@@ -2657,7 +2494,7 @@ function navXhtml(chapterItems) {
 function xhtmlDocument(title, content) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="${xmlAttr(state.meta.language)}" xml:lang="${xmlAttr(state.meta.language)}">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="${xmlAttr(state.meta.language)}" xml:lang="${xmlAttr(state.meta.language)}">
 <head>
   <title>${escapeXml(title)}</title>
   <meta charset="utf-8" />
@@ -2670,17 +2507,17 @@ ${serializeHtmlAsXhtml(content)}
 }
 
 function serializeHtmlAsXhtml(html) {
-  const wrapper = document.createElement("div");
-  wrapper.innerHTML = html;
-  restoreEpubAssetUrls(wrapper);
-  removeUnsafeNodes(wrapper);
-  return Array.from(wrapper.childNodes)
+  const wrapper = inertTemplate(html);
+  restoreEpubAssetUrls(wrapper.content);
+  removeUnsafeNodes(wrapper.content);
+  return Array.from(wrapper.content.childNodes)
     .map((node) => new XMLSerializer().serializeToString(node))
     .join("\n");
 }
 
 function removeUnsafeNodes(root) {
   root.querySelectorAll("form, object, embed").forEach((node) => node.remove());
+  root.querySelectorAll("*").forEach(node=>{for(const attr of [...node.attributes]){if(/^on/i.test(attr.name)||(["href","src"].includes(attr.name)&&!safeUrl(attr.value,{image:node.localName==="img"})))node.removeAttribute(attr.name);}});
 }
 
 function bookCss() {
@@ -3094,6 +2931,19 @@ function xmlAttr(value) {
   return escapeXml(value);
 }
 
+// Name of a file the user downloads (EPUB, project JSON): keeps letters of any script, so a Greek
+// title gives a Greek file name instead of "untitled". File names inside the EPUB keep safeFileBase().
+function downloadFileBase(value) {
+  return String(value || "")
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/[^\p{L}\p{N}._-]+/gu, "-")
+    .replace(/-+/g, "-")
+    .replace(/^[-.]+|[-.]+$/g, "")
+    .toLowerCase()
+    .slice(0, 80) || "untitled";
+}
+
 function safeFileBase(value) {
   return String(value || "untitled")
     .normalize("NFKD")
@@ -3254,7 +3104,8 @@ function setStatus(message) {
   els.statusMessage.textContent = message;
 }
 
-function markDirty() {
+function markDirty({ preserveAttestation = false } = {}) {
+  if (!preserveAttestation && state.meta.a11y) state.meta.a11y.attested = false;
   projectDirty = true;
   scheduleAutosave();
 }
@@ -3317,7 +3168,7 @@ function coverXhtml() {
 </head>
 <body>
   <section epub:type="cover" class="cover-page" role="doc-cover">
-    <img src="${xmlAttr(state.cover.path)}" alt="${escapeXml(exportT("cover"))}" />
+    <img src="${xmlAttr(state.cover.path)}" alt="${escapeXml(state.cover.alt || state.meta.title)}" />
   </section>
 </body>
 </html>`;
@@ -3344,13 +3195,13 @@ ${navPoints}
 </ncx>`;
 }
 
-function interactiveFallbackXhtml(title, sourceHtml) {
+function interactiveFallbackXhtml(title, sourceHtml, authorFallback = '') {
   const parsed = new DOMParser().parseFromString(sourceHtml || "", "text/html");
   parsed.querySelectorAll("script, style, canvas, template, noscript").forEach((node) => node.remove());
   const extracted = (parsed.body?.textContent || "").replace(/\s+/g, " ").trim();
-  const summary = extracted
-    ? extracted.slice(0, 1800)
-    : "No equivalent text was supplied in the imported interactive chapter.";
+  const summary = authorFallback.trim() || (extracted
+    ? extracted
+    : "No equivalent text was supplied in the imported interactive chapter.");
   return `<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="${xmlAttr(state.meta.language)}" xml:lang="${xmlAttr(state.meta.language)}">
@@ -3371,43 +3222,53 @@ function interactiveFallbackXhtml(title, sourceHtml) {
 }
 
 function accessibilityMeta() {
-  let imageCount = state.cover ? 1 : 0;
-  let imagesWithAlt = state.cover ? 1 : 0;
-  let hasAv = false;
-  let hasInteractiveVisual = false;
-  state.chapters.forEach((chapter) => {
-    const parsed = new DOMParser().parseFromString(chapter.content || "", "text/html");
-    parsed.querySelectorAll("img").forEach((image) => {
-      imageCount += 1;
-      if ((image.getAttribute("alt") || "").trim()) imagesWithAlt += 1;
-    });
-    if (parsed.querySelector("audio, video")) hasAv = true;
-    if (chapter.kind === "html" || parsed.querySelector("canvas, iframe, model-viewer")) {
-      hasInteractiveVisual = true;
-    }
-  });
-  const hasImage = imageCount > 0;
-  const allImagesHaveAlt = hasImage && imageCount === imagesWithAlt;
-  const modes = ["textual"];
-  if (hasImage || hasInteractiveVisual) modes.push("visual");
-  if (hasAv) modes.push("auditory");
-  const features = ["structuralNavigation"];
-  if (allImagesHaveAlt) features.push("alternativeText");
-  const summary = state.meta.language === "el"
-    ? `Εκπαιδευτικό EPUB με δομημένη πλοήγηση. ${allImagesHaveAlt ? "Οι εικόνες που χρησιμοποιούνται περιλαμβάνουν εναλλακτικό κείμενο. " : "Τα μεταδεδομένα προσβασιμότητας πρέπει να ελεγχθούν πριν από τη διανομή. "}Η δήλωση αυτή δεν αποτελεί πιστοποίηση προσβασιμότητας.`
-    : `Educational EPUB with structural navigation. ${allImagesHaveAlt ? "Images in use include text alternatives. " : "Accessibility metadata should be reviewed before distribution. "}This statement is not an accessibility certification.`;
-  const lines = [];
-  modes.forEach((mode) => lines.push(`<meta property="schema:accessMode">${mode}</meta>`));
-  features.forEach((feature) => lines.push(`<meta property="schema:accessibilityFeature">${feature}</meta>`));
-  lines.push(`<meta property="schema:accessibilityHazard">unknown</meta>`);
-  lines.push(`<meta property="schema:accessibilitySummary">${escapeXml(summary)}</meta>`);
-  return lines.map((line) => `    ${line}`).join("\n");
+  const review = state.meta.a11y || {};
+  const modes = new Set(['textual']);
+  let images=Boolean(state.cover), allAlt=true, allHeadings=state.chapters.length>0;
+  for(const chapter of state.chapters){
+    const doc=new DOMParser().parseFromString(chapter.content||'', 'text/html');
+    if(doc.querySelector('img,video,canvas,iframe')||chapter.kind==='html')modes.add('visual');
+    if(doc.querySelector('audio,video'))modes.add('auditory');
+    // structuralNavigation is claimed only when every XHTML chapter carries real headings.
+    if(chapter.kind!=='html'&&!doc.querySelector('h1,h2,h3,h4,h5,h6'))allHeadings=false;
+    for(const image of doc.querySelectorAll('img')){images=true;if(!image.getAttribute('alt')?.trim()&&image.getAttribute('data-decorative')!=='true')allAlt=false;}
+  }
+  if(state.cover){modes.add('visual');if(!state.cover.alt?.trim())allAlt=false;}
+  const lines=[...modes].map(mode=>'<meta property="schema:accessMode">'+mode+'</meta>');
+  // Each sufficient set is its own entry: "textual" alone (only when the author confirmed it)
+  // and the full combination of modes the content actually uses.
+  const sufficientSets=[];
+  if(review.sufficient)sufficientSets.push('textual');
+  const combination=[...modes].join(',');
+  if(!sufficientSets.includes(combination))sufficientSets.push(combination);
+  for(const set of sufficientSets)lines.push('<meta property="schema:accessModeSufficient">'+set+'</meta>');
+  // The generated EPUB always has a nav document (table of contents) and a linear spine.
+  lines.push('<meta property="schema:accessibilityFeature">tableOfContents</meta>');
+  lines.push('<meta property="schema:accessibilityFeature">readingOrder</meta>');
+  if(allHeadings)lines.push('<meta property="schema:accessibilityFeature">structuralNavigation</meta>');
+  if(images&&allAlt)lines.push('<meta property="schema:accessibilityFeature">alternativeText</meta>');
+  const validHazards=new Set(['unknown','none','flashing','motion','sound','flashing-motion','flashing-sound','motion-sound','flashing-motion-sound']);
+  const hazard=validHazards.has(review.hazard)?review.hazard:'unknown';
+  // The author's review covers all three hazards, so any hazard not reported present is declared absent.
+  const hazardNames={flashing:'flashing',motion:'motionSimulation',sound:'sound'};
+  if(hazard==='unknown'||hazard==='none')lines.push('<meta property="schema:accessibilityHazard">'+hazard+'</meta>');
+  else{
+    const present=new Set(hazard.split('-'));
+    for(const [key,name] of Object.entries(hazardNames))lines.push('<meta property="schema:accessibilityHazard">'+(present.has(key)?name:'no'+name[0].toUpperCase()+name.slice(1)+'Hazard')+'</meta>');
+  }
+  const summary=review.summary?.trim() || (state.meta.language==='el'?'Δομημένη πλοήγηση. Η προσβασιμότητα του περιεχομένου δεν έχει αξιολογηθεί πλήρως.':'Structured navigation. Content accessibility has not been fully assessed.');
+  lines.push('<meta property="schema:accessibilitySummary">'+escapeXml(summary)+'</meta>');
+  if(review.attested&&review.sufficient&&hazard!=='unknown'&&review.summary?.trim()&&state.meta.creator.trim()){
+    lines.push('<meta property="dcterms:conformsTo" id="a11y-conformance">EPUB Accessibility 1.1 - WCAG 2.2 Level AA</meta>');
+    lines.push('<meta property="a11y:certifiedBy" refines="#a11y-conformance">'+escapeXml(state.meta.creator)+'</meta>');
+  }
+  return lines.map(line=>'    '+line).join('\n');
 }
 
-function removeAsset(id) {
+async function removeAsset(id) {
   const asset = state.assets.find((item) => item.id === id);
   if (!asset) return;
-  if (!confirm(t("confirmDeleteAsset"))) return;
+  if (!await confirmDialog(t("confirmDeleteAsset"))) return;
   state.assets = state.assets.filter((item) => item.id !== id);
   if (state.selectedAssetId === id) state.selectedAssetId = "";
   markDirty();
@@ -3415,7 +3276,7 @@ function removeAsset(id) {
   setStatus(t("assetDeleted"));
 }
 
-function insertLink() {
+async function insertLink() {
   const chapter = currentChapter();
   if (!chapter || chapter.kind !== "xhtml") {
     setStatus(t("visualOnly"));
@@ -3423,14 +3284,16 @@ function insertLink() {
   }
   setMode("visual");
   els.visualEditor.focus();
-  const url = prompt(t("linkPrompt"), "https://");
+  const url = await promptDialog(t("linkPrompt"), "https://");
   if (!url) return;
+  if (!safeUrl(url) || /^(?:blob:|data:)/i.test(url)) { setStatus(uiT("invalidUrl")); return; }
+  restoreSavedEditorSelection();
   document.execCommand("createLink", false, url);
   chapter.content = dehydrateEditorAssetUrls(els.visualEditor.innerHTML);
   markDirty();
 }
 
-function setImageAltText() {
+async function setImageAltText() {
   const chapter = currentChapter();
   if (!chapter || chapter.kind !== "xhtml") {
     setStatus(t("visualOnly"));
@@ -3445,7 +3308,7 @@ function setImageAltText() {
     setStatus(t("noImageSelected"));
     return;
   }
-  const next = prompt(t("altPrompt"), image.getAttribute("alt") || "");
+  const next = await promptDialog(t("altPrompt"), image.getAttribute("alt") || "");
   if (next === null) return;
   image.setAttribute("alt", next);
   chapter.content = dehydrateEditorAssetUrls(els.visualEditor.innerHTML);
@@ -3461,9 +3324,9 @@ function scheduleAutosave() {
 function saveLocal() {
   try {
     syncEditorToChapter();
-    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({ version: APP_VERSION, savedAt: Date.now(), state }));
+    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({ version: APP_VERSION, savedAt: Date.now(), state: projectSnapshot() }));
   } catch (error) {
-    // storage may be unavailable (for example on some file:// contexts); ignore
+    setStatus(uiT("saveFailed"));
   }
 }
 
@@ -3475,7 +3338,7 @@ function clearLocal() {
   }
 }
 
-function restoreLocalIfAvailable() {
+async function restoreLocalIfAvailable() {
   let raw = null;
   try {
     raw = localStorage.getItem(AUTOSAVE_KEY);
@@ -3491,7 +3354,7 @@ function restoreLocalIfAvailable() {
   }
   const incoming = data && data.state;
   if (!incoming || !Array.isArray(incoming.chapters) || !incoming.chapters.length) return false;
-  if (!confirm(t("restorePrompt"))) {
+  if (!await confirmDialog(t("restorePrompt"))) {
     clearLocal();
     return false;
   }
@@ -3500,9 +3363,10 @@ function restoreLocalIfAvailable() {
   state.selectedAssetId = incoming.selectedAssetId || "";
   state.activeMode = incoming.activeMode || "visual";
   state.meta = incoming.meta || state.meta;
-  state.chapters = incoming.chapters || [];
+  state.chapters = sanitizeIncomingChapters(incoming.chapters);
   state.assets = incoming.assets || [];
   state.cover = incoming.cover || null;
+  if (!state.chapters.length) return false;
   if (!state.selectedChapterId) state.selectedChapterId = state.chapters[0].id;
   return true;
 }

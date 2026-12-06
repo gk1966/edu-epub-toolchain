@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; script-src-attr 'none'; style-src 'self' file: 'unsafe-inline' blob: data:; img-src 'self' file: blob: data:; media-src 'self' blob: data:; font-src 'self' file: data:; connect-src 'self' blob: data: https://generativelanguage.googleapis.com https://openrouter.ai https://api.groq.com https://api.mistral.ai http://127.0.0.1:11434 http://localhost:11434; frame-src 'self' file:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Georgios Korakakis">
   <meta name="theme-color" content="#176b5b">
   <title>Edu EPUB Creator</title>
-  <link rel="stylesheet" href="./styles.css?v=20260719-about">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./shared/a11y-settings.css">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -29,15 +30,18 @@
       </label>
       <button id="newProjectButton" type="button">New</button>
       <button id="saveProjectButton" type="button">Save JSON</button>
-      <label id="openProjectButton" class="file-button" for="openProjectInput">Open JSON</label>
+       <button id="openProjectButton" class="file-button" type="button">Open JSON</button>
       <input id="openProjectInput" type="file" accept="application/json,.json" hidden>
-      <button id="checkEpubButton" type="button">Check EPUB</button>
+      <button id="checkEpubButton" type="button">Pre-export check</button>
       <button id="exportButton" class="primary" type="button">Export EPUB</button>
       <a id="installAppLink" class="file-button" href="./install.html" title="Install application">Install</a>
       <button id="aboutButton" class="icon-button about-button" type="button" aria-label="About / Σχετικά" title="About / Σχετικά">ⓘ</button>
     </div>
   </header>
 
+  <a class="skip-link" href="#visualEditor">Skip to editor</a>
+  <noscript><p role="alert" lang="en">The app could not start in this browser. Use a current version of Edge, Chrome or Firefox with JavaScript enabled. If it still does not start, use start-windows.cmd.</p><p lang="el">Η εφαρμογή δεν μπόρεσε να ξεκινήσει σε αυτόν τον browser. Χρησιμοποιήστε πρόσφατη έκδοση Edge, Chrome ή Firefox με ενεργή JavaScript. Αν πάλι δεν ξεκινά, χρησιμοποιήστε το start-windows.cmd.</p></noscript>
+  <h1 class="sr-only">Edu EPUB Creator 0.6.0</h1>
   <main class="app-layout">
     <aside class="sidebar" aria-label="Book chapters">
       <div class="panel-heading">
@@ -72,7 +76,7 @@
           <h2 id="libraryTitle">Code library</h2>
         </div>
         <p id="libraryHint" class="hint">Insert ready EPUB-safe learning blocks into the current chapter.</p>
-        <input id="snippetSearch" type="search" placeholder="Search blocks" autocomplete="off">
+        <input aria-label="Search blocks" id="snippetSearch" type="search" placeholder="Search blocks" autocomplete="off">
         <label class="snippet-category-field">
           <span id="libraryCategoryLabel">Category</span>
           <select id="snippetCategory"></select>
@@ -153,13 +157,17 @@
           <select id="bookLicense">
             <option value="CC BY 4.0">CC BY 4.0</option>
             <option value="CC BY-NC-SA 4.0">CC BY-NC-SA 4.0</option>
-            <option value="All rights reserved">All rights reserved</option>
+            <option value="CC BY-SA 4.0">CC BY-SA 4.0</option>
+<option value="CC BY-NC 4.0">CC BY-NC 4.0</option>
+<option value="CC0 1.0">CC0 1.0</option>
+<option value="Public domain">Public domain</option>
+<option value="All rights reserved">All rights reserved</option>
           </select>
         </label>
         <label class="cover-field">
           <span id="coverLabel">Cover</span>
           <span class="cover-controls">
-            <label class="file-button" id="coverButton" for="coverInput">Choose image</label>
+             <button class="file-button" id="coverButton" type="button">Choose image</button>
             <input id="coverInput" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg" hidden>
             <button type="button" id="removeCoverButton" hidden>Remove</button>
             <span id="coverName" class="cover-name"></span>
@@ -176,7 +184,7 @@
           <span id="chapterKindBadge" class="kind-badge">XHTML</span>
         </div>
 
-        <div class="toolbar" aria-label="Editing tools">
+        <div class="toolbar" role="toolbar" aria-label="Editing tools">
           <button type="button" data-command="formatBlock" data-value="h1">H1</button>
           <button type="button" data-command="formatBlock" data-value="h2">H2</button>
           <button type="button" data-command="formatBlock" data-value="h3">H3</button>
@@ -187,7 +195,7 @@
           <button type="button" data-command="justifyCenter" id="alignCenterButton" title="Center" aria-label="Center"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="4" y1="6.5" x2="12" y2="6.5"/><line x1="2.5" y1="9.5" x2="13.5" y2="9.5"/><line x1="4.5" y1="12.5" x2="11.5" y2="12.5"/></g></svg></button>
           <button type="button" data-command="justifyRight" id="alignRightButton" title="Align right" aria-label="Align right"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="6" y1="6.5" x2="14" y2="6.5"/><line x1="3" y1="9.5" x2="14" y2="9.5"/><line x1="7" y1="12.5" x2="14" y2="12.5"/></g></svg></button>
           <button type="button" data-command="justifyFull" id="alignJustifyButton" title="Justify" aria-label="Justify"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="2" y1="3.5" x2="14" y2="3.5"/><line x1="2" y1="6.5" x2="14" y2="6.5"/><line x1="2" y1="9.5" x2="14" y2="9.5"/><line x1="2" y1="12.5" x2="14" y2="12.5"/></g></svg></button>
-          <button type="button" data-command="insertUnorderedList">List</button>
+          <button type="button" data-command="insertUnorderedList" id="listButton">List</button>
           <button type="button" id="insertLinkButton">Link</button>
           <button type="button" id="setAltButton">Alt text</button>
           <button type="button" id="insertCalloutButton">Note</button>
@@ -207,16 +215,16 @@
           <button id="previewTab" type="button" role="tab" aria-selected="false">Preview</button>
         </div>
 
-        <div id="visualEditor" class="visual-editor" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true"></div>
-        <textarea id="sourceEditor" class="source-editor" spellcheck="false"></textarea>
-        <iframe id="previewFrame" class="preview-frame" title="EPUB chapter preview" sandbox="allow-scripts allow-forms" allow="fullscreen" allowfullscreen></iframe>
+        <div id="visualPanel" role="tabpanel" aria-labelledby="visualTab"><div id="visualEditor" class="visual-editor" contenteditable="true" spellcheck="true" role="textbox" aria-label="Visual editor" aria-multiline="true"></div></div>
+        <div id="sourcePanel" role="tabpanel" aria-labelledby="sourceTab" hidden><textarea aria-label="XHTML source editor" id="sourceEditor" class="source-editor" spellcheck="false"></textarea></div>
+        <div id="previewPanel" role="tabpanel" aria-labelledby="previewTab" hidden><iframe id="previewFrame" class="preview-frame" title="EPUB chapter preview" src="about:blank" sandbox="allow-scripts" allow="fullscreen" allowfullscreen></iframe></div>
       </section>
     </section>
 
     <aside class="assets-panel" aria-label="Assets and export status">
       <div class="panel-heading">
         <h2 id="assetsTitle">Assets</h2>
-        <label class="icon-button file-plus" for="assetInput" title="Add assets" aria-label="Add assets">+</label>
+        <button id="addAssetsButton" type="button" class="icon-button file-plus" title="Add assets" aria-label="Add assets">+</button>
         <input id="assetInput" type="file" multiple hidden>
       </div>
       <p id="assetHint" class="hint">Add images, video, audio, CSS or HTML files. HTML can also become a chapter.</p>
@@ -227,9 +235,9 @@
           <textarea id="bookDescription"></textarea>
         </label>
       </section>
-      <section class="status-block" aria-live="polite">
+      <section class="status-block">
         <h2 id="statusTitle">Status</h2>
-        <p id="statusMessage">Ready.</p>
+        <p role="status" id="statusMessage">Ready.</p>
       </section>
     </aside>
   </main>
@@ -239,7 +247,7 @@
       <div class="validation-dialog-header">
         <div>
           <p class="eyebrow">Pre-export check</p>
-          <h2 id="validationDialogTitle">EPUB check</h2>
+          <h2 id="validationDialogTitle">Pre-export check results</h2>
         </div>
         <button class="icon-button" value="cancel" type="submit" aria-label="Close check">×</button>
       </div>
@@ -275,13 +283,7 @@
   <script src="./vendor/jszip.min.js"></script>
   <script src="./vendor/mammoth.browser.min.js"></script>
   <script src="./vendor/marked.umd.js"></script>
-  <script src="./app.js?v=20260719-about"></script>
-  <script>
-    if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./service-worker.js").catch(function () {});
-      });
-    }
-  </script>
+  <script src="./startup.js" defer></script>
+  <script src="./app.bundle.js" defer></script>
 </body>
 </html>

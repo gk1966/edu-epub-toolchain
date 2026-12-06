@@ -1,0 +1,88 @@
+
+up to date, audited 54 packages in 650ms
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> edu-epub-toolchain@0.6.0 test
+> node --test tests/
+
+✔ axe: initial Creator has no machine-detectable WCAG A/AA violations (559.3307ms)
+✔ axe: all six beginner guide states, keyboard focus and Escape return (1466.9759ms)
+✔ axe: provider wizard steps, consent preview and accessibility settings (1322.0674ms)
+✔ file controls are real buttons; tabs handle Arrow/Home/End and language changes html lang (61.5071ms)
+✔ malicious imported and pasted HTML cannot execute in the Creator origin (45.3065ms)
+✔ image alt errors block export and content edits clear conformance attestation (41.6986ms)
+✔ Reader continues to open supplied text, Markdown, HTML, FB2, ODT and CBZ samples (55.4209ms)
+✔ Reader keeps PDF and CBZ page navigation bounded (30.437ms)
+✔ Delete local Reader data erases legacy positions, learning and keys while preserving unrelated storage (29.3358ms)
+✔ notes export contains learning records and no stored API keys (19.5911ms)
+✔ axe: Reader initial state, real file buttons and bilingual interface (263.6687ms)
+✔ axe: all four Reader beginner guide steps and Escape restores focus (535.4915ms)
+✔ first Reader launch automatically opens the beginner guide (30.4022ms)
+✔ axe: Reader shortcuts, settings and AI help dialogs; settings update book state (459.4178ms)
+✔ Reader navigation, TOC, search, bookmarks and notes retain v1.1.2 behavior on the packaged EPUB (1431.2683ms)
+✔ Reader shortcuts ignore editable controls and dialogs and reach navigation/search/bookmarks (24.7691ms)
+✔ TTS bridge reads all DOM text, highlights across markup and clears without destroying links (21.4214ms)
+✔ opaque-origin bridge accepts messages only from current frame and embeds a safe fragment (19.2642ms)
+✔ AI help previews only the chosen passage, cancels without network, and displays plain text (131.5197ms)
+✔ real Creator export produces first STORED mimetype, consistent OPF/nav/XHTML and accessibility metadata without keys (69.7996ms)
+✔ sp EPUB has first STORED mimetype, valid container/manifest/spine and explicit a11y discovery metadata (31.9825ms)
+✔ sp EPUB XHTML is well formed, every image has alt, videos have honest descriptions, and quiz uses legends (55.6552ms)
+✔ sp TOC order matches all primary spine items including foreign HTML viewers (17.6422ms)
+✔ sp quiz retains eight answer keys and switches feedback/control language (16.9983ms)
+✔ Reader and sp release metadata use their new versions and retain the correct licenses (5.1456ms)
+✔ all four sp viewers restrict legacy shortcuts, expose model descriptions, and retain offline Babylon licenses (223.2004ms)
+✔ sp viewer keyboard rotation, zoom shortcuts opt-out, pause and reduced-motion behavior execute (32.63ms)
+✔ sp packaging is reproducible and Reader sample matches the publication artifact (1852.7907ms)
+✔ preserved legacy regression suite: static-smoke-test (50.328ms)
+✔ preserved legacy regression suite: preview-security-test (45.5445ms)
+✔ standalone copies match shared source byte for byte (73.7072ms)
+✔ gemini: request URL, headers, payload and response parsing (21.0934ms)
+✔ openrouter: request URL, headers, payload and response parsing (14.8677ms)
+✔ groq: request URL, headers, payload and response parsing (30.0052ms)
+✔ mistral: request URL, headers, payload and response parsing (30.9041ms)
+✔ ollama: request URL, headers, payload and response parsing (31.0556ms)
+✔ HTTP 400 maps to bad_request without exposing provider response or key (31.5341ms)
+✔ HTTP 401 maps to unauthorized without exposing provider response or key (30.2599ms)
+✔ HTTP 402 maps to payment_required without exposing provider response or key (31.0202ms)
+✔ HTTP 403 maps to unauthorized without exposing provider response or key (32.0257ms)
+✔ HTTP 404 maps to model_not_found without exposing provider response or key (29.8285ms)
+✔ HTTP 413 maps to too_large without exposing provider response or key (31.1482ms)
+✔ HTTP 429 maps to rate_limited without exposing provider response or key (30.8217ms)
+✔ HTTP 500 maps to server without exposing provider response or key (16.688ms)
+✔ cancellation prevents fetch and invalid destinations/models fail before transmission (14.6385ms)
+✔ Retry-After accepts seconds and HTTP dates (0.1809ms)
+✔ model listing filters free OpenRouter and installed local Ollama models (4.7192ms)
+✔ network failure falls back once to same-origin proxy with fixed provider route (11.8678ms)
+✔ caller abort cancels the active request and maps to aborted (4.0648ms)
+✔ 60 second timeout aborts transport and maps to timeout (4.4703ms)
+✔ offline shell precaches every browser import and i18n/font resource and excludes API traffic (7.1947ms)
+✔ Reader position bounds, modifier shortcuts and input exclusions (0.2131ms)
+✔ Reader dictionaries have matching keys and interpolation placeholders (1.2199ms)
+✔ Reader local server serves correct modules, blocks malformed URLs and serves the new sample (66.1234ms)
+✔ Reader offline shell includes all module, font and language dependencies (6.1339ms)
+✔ release versions, licences, machine metadata and HTML language bindings are consistent (49.3327ms)
+✔ Reader search submission announces its purpose in both interface languages (33.2289ms)
+✔ secret scanner detects credentials inside nested ZIP/EPUB and reports no secret values (2.3891ms)
+✔ malformed proxy payloads return 400 and never call a provider (41.629ms)
+✔ three ZIPs are reproducible, contain no credentials/dev files and run as isolated folders (13211.3696ms)
+✔ local server handles malformed paths, traversal, MIME and CSP; proxy has no arbitrary destination and no key logs (47.4216ms)
+✔ key storage defaults to session, persistence needs explicit consent, clearAll preserves unrelated data (5.9603ms)
+✔ Greek and English catalogs have identical nonempty keys and placeholders (6.2589ms)
+✔ sanitizer rejects active HTML, obfuscated protocols, SVG and srcdoc but preserves semantic alternatives (6.4832ms)
+✔ sanitizer preserves safe column styles and strips CSS resource loading (4.9581ms)
+✔ TTS never truncates text, chunks long sentences, queues safely and supports pause/resume/stop (0.624ms)
+✔ settings clamp ranges and apply CSS variables and reduced motion (4.692ms)
+✔ consent preview displays exact messages and count, cancelling sends no approval and restores focus (9.9491ms)
+✔ provider configuration uses five allow-listed destinations, no placeholders and locally shipped OFL font (2.6263ms)
+ℹ tests 69
+ℹ suites 0
+ℹ pass 69
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23502.4516

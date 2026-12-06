@@ -1,0 +1,52 @@
+{
+  "title": "Edu EPUB Creator: A local-first authoring tool for accessible, interactive educational EPUB 3",
+  "version": "0.6.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-06",
+  "language": "eng",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Korakakis, Georgios",
+      "orcid": "0009-0005-0042-6348",
+      "affiliation": "University of West Attica"
+    }
+  ],
+  "description": "<p>Edu EPUB Creator is a local-first, browser-based authoring tool for accessible, interactive educational EPUB 3 books. It runs on the user's own computer (HTML/JavaScript) and has an English and Greek interface. As in version 0.5.4, it runs by unzipping the archive and double-clicking index.html (file://) in a current Edge, Chrome or Firefox, with no installation, no Node.js and no server: the page loads one classic JavaScript bundle with embedded translations, provider settings and fonts. An optional loopback Node.js server (start-windows.cmd, Node.js 22 or newer) is needed only to install the Creator as a PWA and to reach Groq, Mistral or a local Ollama model through its proxy; in double-click mode these features show a short English and Greek message instead, and the optional AI providers that need no local proxy (Google Gemini, OpenRouter) are contacted directly from the browser.</p><p>Version 0.6.0 adds: a six-step beginner guide; accessibility settings for the interface, the visual editor and the sandboxed chapter preview (high-contrast and dark themes, text size, line, letter, word and paragraph spacing, the OpenDyslexic dyslexia reading font (SIL OFL 1.1) with Greek and Latin letters, reduced motion); read-aloud with sentence highlighting; keyboard operation and screen-reader support targeting WCAG 2.2 AA; mandatory image alternatives and text equivalents for interactive chapters; EPUB Accessibility 1.1 discovery metadata, with a conformance claim written only after the author's manual attestation; sanitizing of imported content with the bundled DOMPurify 3.5.1; a chapter preview isolated in a sandboxed frame with its own Content Security Policy, so that the main page CSP no longer needs 'unsafe-inline' scripts; and optional, consent-based AI suggestions (alt-text drafts, accessibility summaries, plain-language rewrites) through a local Ollama model (preselected in the AI setup guide; no key needed), Google Gemini, OpenRouter free models, Groq or Mistral AI, using the user's own key for the cloud providers.</p><p>Privacy: the authors operate no server and collect no data. Projects and API keys are kept in the user's browser; text (with the key) is sent to an AI provider only after the user reviews the exact request and presses Send, and an online read-aloud voice, if chosen, sends the spoken text to its speech service. Automated tests (unit, DOM/axe-core, server, EPUB export, and file:// checks in headless Chrome, Edge and Firefox) are included; AI providers are tested with mocked responses only; manual assistive-technology evaluation and live provider checks are pending, so full WCAG conformance is not claimed.</p>",
+  "notes": "AI disclaimer: AI suggestions are optional, may be inaccurate and must be reviewed by the author before use; they are not professional advice. Cloud providers process submitted text under their own terms (age limits apply: Gemini, OpenRouter and Groq require users aged 18+). Use local Ollama for classrooms and minors. Provider facts and default model IDs verified on 2026-12-05. Unknown DOI relationships are omitted. Use New version on the existing Zenodo record; add verified related DOIs when available.",
+  "keywords": [
+    "EPUB 3",
+    "authoring tool",
+    "open educational resources",
+    "accessibility",
+    "WCAG 2.2",
+    "EPUB Accessibility 1.1",
+    "interactive learning",
+    "text-to-speech",
+    "dyslexia",
+    "generative AI",
+    "bring your own key",
+    "privacy by design"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.21442687",
+      "relation": "isNewVersionOf",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/gk1966/edu-epub-toolchain",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24889426",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    }
+  ]
+}

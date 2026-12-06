@@ -1,7 +1,7 @@
 {
   "name": "Edu Ebook Reader",
   "short_name": "Edu Ebook",
-  "description": "An English-first bilingual reader for EPUB, PDF, TXT, Markdown and other educational ebook material by Georgios Korakakis.",
+  "description": "Bilingual local reader for EPUB, PDF and educational documents, with reading guides and optional AI help.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -26,5 +26,6 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "version": "1.2.0"
 }

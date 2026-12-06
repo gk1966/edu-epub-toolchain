@@ -1,0 +1,32 @@
+{
+  "version": "0.6.0",
+  "state": {
+    "uiLanguage": "en",
+    "selectedChapterId": "ch-fixture-1",
+    "selectedAssetId": "",
+    "activeMode": "visual",
+    "meta": {
+      "title": "File Mode Fixture Project",
+      "creator": "Fixture Author",
+      "language": "en",
+      "license": "CC BY 4.0",
+      "description": "Small deterministic project fixture for file:// verification."
+    },
+    "chapters": [
+      {
+        "id": "ch-fixture-1",
+        "title": "Fixture Chapter One",
+        "kind": "xhtml",
+        "content": "<h1>Fixture Chapter One</h1><p>Hello file mode JSON project fixture.</p>"
+      },
+      {
+        "id": "ch-fixture-2",
+        "title": "Fixture Chapter Two",
+        "kind": "xhtml",
+        "content": "<h1>Fixture Chapter Two</h1><p>Second chapter in JSON project fixture.</p>"
+      }
+    ],
+    "assets": [],
+    "cover": null
+  }
+}

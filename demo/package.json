@@ -1,0 +1,11 @@
+{
+  "name": "sp-hybridization",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive chemistry EPUB and standalone HTML entry page",
+  "license": "CC-BY-NC-4.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

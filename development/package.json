@@ -1,0 +1,34 @@
+{
+  "name": "edu-epub-toolchain",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "sync-shared": "node tools/sync-shared.mjs",
+    "check-shared": "node tools/sync-shared.mjs --check",
+    "lint:a11y": "node --test tests/dom/",
+    "start:creator": "node epub-creator/server.js",
+    "start:reader": "node ebook-reader/server.js",
+    "pack:sp": "node tools/build-sp-epub.mjs",
+    "scan:secrets": "node tools/scan-secrets.mjs",
+    "check:release": "node tools/release-check.mjs",
+    "package": "node tools/sync-shared.mjs --check && node tools/build-file-bundle.mjs --check && node tools/test-file-mode.mjs --require-browser && node tools/package-release.mjs",
+    "test:browser": "node tools/test-frame-browser.mjs",
+    "build:bundle": "node tools/build-file-bundle.mjs",
+    "check:bundle": "node tools/build-file-bundle.mjs --check",
+    "build:file": "node tools/build-file-bundle.mjs",
+    "check:file-bundle": "node tools/build-file-bundle.mjs --check",
+    "test:file": "node tools/test-file-mode.mjs",
+    "test:reader-file": "node tools/test-file-mode.mjs --reader-only"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.3",
+    "dompurify": "^3.5.1",
+    "jsdom": "^26.1.0",
+    "jszip": "^3.10.1"
+  }
+}

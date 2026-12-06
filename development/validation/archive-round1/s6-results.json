@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-05",
+  "platform": "win32",
+  "osRelease": "10.0.26300",
+  "node": "v24.18.0",
+  "npm": "11.16.0",
+  "install": {
+    "exitCode": 0,
+    "auditedPackages": 54,
+    "reportedVulnerabilities": 0
+  },
+  "tests": {
+    "passed": 69,
+    "failed": 0,
+    "skipped": 0
+  },
+  "domChecks": {
+    "passed": 19,
+    "failed": 0,
+    "colorContrastEvaluated": false
+  },
+  "sharedCopies": "passed",
+  "releaseMetadata": "passed",
+  "i18nKeys": {
+    "shared": 123,
+    "creator": 209,
+    "reader": 184
+  },
+  "packageRegression": {
+    "archives": 3,
+    "deterministic": true,
+    "isolatedServerStartup": true,
+    "allCachedAssetsServed": true
+  },
+  "epubcheck": {
+    "version": "5.4.0",
+    "sp": {
+      "fatal": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "creatorText": {
+      "fatal": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "creatorAttestedText": {
+      "fatal": 0,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "ace": {
+    "version": "1.4.6",
+    "passingSubjectAssertions": 14,
+    "failingSubjectAssertions": 1,
+    "remainingRule": "epub-toc-order",
+    "reason": "Foreign text/html viewers omitted by Ace parser; independent TOC/NCX/spine test passes"
+  },
+  "manualBrowser": "not completed; host unavailable and Edge app access not approved",
+  "fileProtocol": {
+    "creator": "requires included loopback launcher",
+    "reader": "requires included loopback launcher",
+    "sp": "static index.html supplied"
+  },
+  "gitHistoryScan": "not available: no Git repository in workspace",
+  "publicationReview": "pending author/media/assistive-technology/DOI checks",
+  "cffSchema": {
+    "version": "1.2.0",
+    "valid": 3,
+    "invalid": 0
+  }
+}

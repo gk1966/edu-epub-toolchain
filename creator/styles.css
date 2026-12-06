@@ -707,7 +707,22 @@ textarea {
 .asset-item {
   position: relative;
 }
+.asset-insert {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  margin: 0;
+  padding: 0 2rem 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .asset-delete {
+  min-width: 24px;
+  min-height: 24px;
   position: absolute;
   top: 0.4rem;
   right: 0.4rem;
@@ -1040,3 +1055,6 @@ button.primary { box-shadow: 0 2px 6px rgba(15,77,66,0.25); }
   .app-layout { grid-template-columns: 1fr; }
   .sidebar, .assets-panel { max-height: none; border-left: 0; border-right: 0; border-bottom: 1px solid var(--line); }
 }
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.chapter-item>button{width:100%;text-align:left}

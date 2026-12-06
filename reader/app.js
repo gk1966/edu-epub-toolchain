@@ -1,5 +1,12 @@
-(function () {
-  "use strict";
+import { sanitizePublicationHTML } from './shared/sanitize.js';
+import { renderSandbox, acceptSandboxReady } from './shared/frame-client.js';
+import { loadDictionaries, setLanguage as sharedLanguage } from './shared/i18n.js';
+import { setupReader, initialiseShared } from './reader-ui.js';
+import { shortcutAction, nextPosition } from './navigation.js';
+import { readableText, highlightText } from './reader-dom.js';
+import { FILE_MODE, loadClassicScript, FILE_MODE_TEXT } from './shared/file-mode.js';
+(async function () {
+  await initialiseShared();
 
   const MAX_BYTES = {
     epub: 250 * 1024 * 1024,
@@ -20,13 +27,14 @@
     theme: "paper",
     fontFamily: "system",
     lineHeight: 1.65,
+    paragraphSpacing: null,
     textWidth: "normal",
     letterSpacing: false,
-    reduceMotion: false
+    reduceMotion: Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   };
   const FONT_STACKS = {
     system: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-    readable: "Verdana, Atkinson Hyperlegible, Arial, sans-serif",
+    readable: "Atkinson, Verdana, Arial, sans-serif",
     serif: "Georgia, \"Times New Roman\", serif",
     mono: "ui-monospace, SFMono-Regular, Consolas, \"Liberation Mono\", monospace"
   };
@@ -38,315 +46,7 @@
   const THEMES = ["paper", "sepia", "night", "highContrast"];
   const LANGUAGE_KEY = "edu-ebook-reader:language";
   const SUPPORTED_LANGUAGES = ["en", "el"];
-  const TRANSLATIONS = {
-    en: {
-      bookPanel: "Book panel",
-      previous: "Previous",
-      next: "Next",
-      smallerText: "Smaller text",
-      largerText: "Larger text",
-      readingTheme: "Reading theme",
-      languageLabel: "Language",
-      fileButton: "File",
-      installApp: "Install",
-      contentsTitle: "Contents",
-      searchLabel: "Search",
-      searchPlaceholder: "Term...",
-      accessibilityTitle: "Accessibility",
-      fontSizeLabel: "Text size",
-      themeLabel: "Reading theme",
-      themePaper: "Default",
-      themeSepia: "Sepia",
-      themeNight: "Night",
-      themeHighContrast: "High contrast",
-      fontFamilyLabel: "Font",
-      fontSystem: "System",
-      fontReadable: "Readable",
-      fontSerif: "Book serif",
-      fontMono: "Monospace",
-      lineHeightLabel: "Line spacing",
-      textWidthLabel: "Text width",
-      widthNarrow: "Narrow",
-      widthNormal: "Normal",
-      widthWide: "Wide",
-      letterSpacingLabel: "Increase letter spacing",
-      reduceMotionLabel: "Reduce motion",
-      readAloudButton: "Read aloud",
-      stopButton: "Stop",
-      securityTitle: "Security",
-      securityLocal: "Local file",
-      securitySandbox: "Sandbox",
-      securityNetwork: "External network blocked in EPUB sandbox",
-      securityDrm: "Does not bypass DRM",
-      drmBlocked: "This EPUB appears to use DRM or encrypted resources. This reader does not bypass DRM; open it with an authorized reader, or use an unprotected file you have the right to use.",
-      authorTitle: "Author",
-      readerArea: "EPUB reading area",
-      emptyTitle: "Educational reading on every screen",
-      emptySubtitle: "Open local EPUB 3, PDF, TXT, Markdown, HTML, DOCX, ODT, FB2 or CBZ files for teaching, studio work and independent study.",
-      openFile: "Open file",
-      featuresLabel: "Features",
-      chipMobile: "Mobile",
-      chipDesktop: "Desktop",
-      epubContent: "EPUB content",
-      pdfPage: "PDF page",
-      readingNavigation: "Reading navigation",
-      backButton: "Back",
-      forwardButton: "Forward",
-      noBook: "No book loaded",
-      unsupportedFile: "Supported files: EPUB, PDF, TXT, Markdown, HTML, DOCX, ODT, FB2 and CBZ.",
-      fileTooLarge: "{format} is too large for this prototype.",
-      openingFile: "Opening {format}...",
-      fileOpened: "{format} opened locally.",
-      openError: "I could not open this file.",
-      serviceWorkerError: "The offline app shell could not be enabled in this environment.",
-      pdfNoPages: "The PDF has no pages.",
-      pdfIndexing: "Building PDF search index...",
-      textLabel: "Plain text",
-      markdownLabel: "Markdown text",
-      htmlLabel: "HTML file",
-      docxLabel: "DOCX text",
-      odtLabel: "ODT text",
-      fb2Book: "FB2 book",
-      fb2Label: "FB2 text",
-      cbzNoImages: "The CBZ file contains no images.",
-      pageLabel: "Page {number}",
-      morePages: "... {number} more pages",
-      chapterLabel: "Chapter {number}",
-      textResultLabel: "Text",
-      searchMin: "Type at least 2 characters.",
-      searchEmpty: "No results found.",
-      chapterMissing: "This chapter is missing from the EPUB.",
-      containerMissing: "META-INF/container.xml was not found.",
-      packageMissing: "Package document was not found.",
-      packageFileMissing: "The package document is missing from the EPUB.",
-      epubBook: "EPUB book",
-      epubNoChapters: "The EPUB has no readable chapters.",
-      emptyReadableText: "This file does not contain readable text.",
-      sandboxRuntimeError: "The book ran a script with an error inside the sandbox.",
-      externalBlocked: "External link blocked.",
-      linkNoChapter: "This link does not match an EPUB chapter.",
-      speechUnsupported: "This browser does not support read aloud.",
-      speechNoText: "No readable text was found on this page.",
-      invalidXml: "The file contains invalid XML.",
-      markdownLinkBlocked: "Links are blocked in local Markdown",
-      learningTitle: "My learning",
-      learningEmpty: "Open a book to keep local progress.",
-      learningProgress: "Visited {visited} of {total} sections ({percent}%).",
-      addBookmark: "Add bookmark",
-      bookmarkAdded: "Bookmark saved locally.",
-      bookmarkExists: "This location is already bookmarked.",
-      bookmarksTitle: "Bookmarks",
-      bookmarksEmpty: "No bookmarks yet.",
-      noteLabel: "Note for this page",
-      notePlaceholder: "Write a local note...",
-      saveNote: "Save note",
-      noteAdded: "Note saved locally.",
-      noteEmpty: "Write a note first.",
-      notesEmpty: "No notes yet.",
-      deleteLearningItem: "Delete",
-      exportLearning: "Export notes",
-      learningExported: "Bookmarks and notes exported locally.",
-      chapterLocation: "Chapter {number}",
-      pageLocation: "Page {number}",
-      documentLocation: "Document",
-      fallbackBookTitle: "Book"
-    },
-    el: {
-      bookPanel: "Πίνακας βιβλίου",
-      previous: "Προηγούμενο",
-      next: "Επόμενο",
-      smallerText: "Μικρότερα γράμματα",
-      largerText: "Μεγαλύτερα γράμματα",
-      readingTheme: "Θέμα ανάγνωσης",
-      languageLabel: "Γλώσσα",
-      fileButton: "Αρχείο",
-      installApp: "Εγκατάσταση",
-      contentsTitle: "Περιεχόμενα",
-      searchLabel: "Αναζήτηση",
-      searchPlaceholder: "Όρος...",
-      accessibilityTitle: "Προσβασιμότητα",
-      fontSizeLabel: "Μέγεθος γραμμάτων",
-      themeLabel: "Θέμα ανάγνωσης",
-      themePaper: "Κανονικό",
-      themeSepia: "Σέπια",
-      themeNight: "Νύχτα",
-      themeHighContrast: "Υψηλή αντίθεση",
-      fontFamilyLabel: "Γραμματοσειρά",
-      fontSystem: "Συστήματος",
-      fontReadable: "Ευανάγνωστη",
-      fontSerif: "Βιβλίου",
-      fontMono: "Σταθερού πλάτους",
-      lineHeightLabel: "Διάστιχο",
-      textWidthLabel: "Πλάτος κειμένου",
-      widthNarrow: "Στενό",
-      widthNormal: "Κανονικό",
-      widthWide: "Πλατύ",
-      letterSpacingLabel: "Περισσότερη απόσταση στα γράμματα",
-      reduceMotionLabel: "Μειωμένη κίνηση",
-      readAloudButton: "Ανάγνωση φωναχτά",
-      stopButton: "Στοπ",
-      securityTitle: "Ασφάλεια",
-      securityLocal: "Τοπικό αρχείο",
-      securitySandbox: "Sandbox",
-      securityNetwork: "Χωρίς εξωτερικό δίκτυο στο sandbox του EPUB",
-      securityDrm: "Δεν παρακάμπτει DRM",
-      drmBlocked: "Αυτό το EPUB φαίνεται να χρησιμοποιεί DRM ή κρυπτογραφημένους πόρους. Ο reader δεν παρακάμπτει DRM· άνοιξέ το με εξουσιοδοτημένο reader ή χρησιμοποίησε μη προστατευμένο αρχείο που έχεις δικαίωμα να χρησιμοποιήσεις.",
-      authorTitle: "Στοιχεία",
-      readerArea: "Περιοχή ανάγνωσης EPUB",
-      emptyTitle: "Βιβλία και σημειώσεις σε κάθε οθόνη",
-      emptySubtitle: "Άνοιγμα τοπικού EPUB 3, PDF, TXT, Markdown, HTML, DOCX, ODT, FB2 ή CBZ για μάθημα, εργαστήριο ή ατομική μελέτη.",
-      openFile: "Άνοιγμα αρχείου",
-      featuresLabel: "Χαρακτηριστικά",
-      chipMobile: "Κινητό",
-      chipDesktop: "Υπολογιστής",
-      epubContent: "Περιεχόμενο EPUB",
-      pdfPage: "Σελίδα PDF",
-      readingNavigation: "Πλοήγηση ανάγνωσης",
-      backButton: "Πίσω",
-      forwardButton: "Μπροστά",
-      noBook: "Χωρίς βιβλίο",
-      unsupportedFile: "Υποστηρίζονται EPUB, PDF, TXT, Markdown, HTML, DOCX, ODT, FB2 και CBZ.",
-      fileTooLarge: "Το {format} είναι πολύ μεγάλο για αυτό το prototype.",
-      openingFile: "Άνοιγμα {format}...",
-      fileOpened: "{format} άνοιξε τοπικά.",
-      openError: "Δεν μπόρεσα να ανοίξω το αρχείο.",
-      serviceWorkerError: "Το offline app shell δεν ενεργοποιήθηκε σε αυτό το περιβάλλον.",
-      pdfNoPages: "Το PDF δεν έχει σελίδες.",
-      pdfIndexing: "Δημιουργία ευρετηρίου αναζήτησης PDF...",
-      textLabel: "Απλό κείμενο",
-      markdownLabel: "Markdown κείμενο",
-      htmlLabel: "HTML αρχείο",
-      docxLabel: "DOCX κείμενο",
-      odtLabel: "ODT κείμενο",
-      fb2Book: "FB2 βιβλίο",
-      fb2Label: "FB2 κείμενο",
-      cbzNoImages: "Το CBZ δεν περιέχει εικόνες.",
-      pageLabel: "Σελίδα {number}",
-      morePages: "... {number} ακόμη σελίδες",
-      chapterLabel: "Κεφάλαιο {number}",
-      textResultLabel: "Κείμενο",
-      searchMin: "Γράψε τουλάχιστον 2 χαρακτήρες.",
-      searchEmpty: "Δεν βρέθηκε αποτέλεσμα.",
-      chapterMissing: "Το κεφάλαιο λείπει από το EPUB.",
-      containerMissing: "Δεν βρέθηκε το META-INF/container.xml.",
-      packageMissing: "Δεν βρέθηκε package document.",
-      packageFileMissing: "Το package document λείπει από το EPUB.",
-      epubBook: "EPUB βιβλίο",
-      epubNoChapters: "Το EPUB δεν έχει αναγνώσιμα κεφάλαια.",
-      emptyReadableText: "Το αρχείο δεν περιέχει αναγνώσιμο κείμενο.",
-      sandboxRuntimeError: "Το βιβλίο έτρεξε script με σφάλμα μέσα στο sandbox.",
-      externalBlocked: "Αποκλείστηκε εξωτερικός σύνδεσμος.",
-      linkNoChapter: "Ο σύνδεσμος δεν αντιστοιχεί σε κεφάλαιο του EPUB.",
-      speechUnsupported: "Ο browser δεν υποστηρίζει ανάγνωση φωναχτά.",
-      speechNoText: "Δεν βρέθηκε αναγνώσιμο κείμενο σε αυτή τη σελίδα.",
-      invalidXml: "Το αρχείο περιέχει μη έγκυρο XML.",
-      markdownLinkBlocked: "Ο σύνδεσμος δεν ανοίγει από τοπικό Markdown",
-      fallbackBookTitle: "Βιβλίο"
-    }
-  };
-
-  Object.assign(TRANSLATIONS.el, {
-    learningTitle: "\u0397 \u03bc\u03b5\u03bb\u03ad\u03c4\u03b7 \u03bc\u03bf\u03c5",
-    learningEmpty: "\u0386\u03bd\u03bf\u03b9\u03be\u03b5 \u03ad\u03bd\u03b1 \u03b2\u03b9\u03b2\u03bb\u03af\u03bf \u03b3\u03b9\u03b1 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ae \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 \u03c0\u03c1\u03bf\u03cc\u03b4\u03bf\u03c5.",
-    learningProgress: "\u0395\u03c0\u03b9\u03c3\u03ba\u03ad\u03c6\u03b8\u03b7\u03ba\u03b1\u03bd {visited} \u03b1\u03c0\u03cc {total} \u03b5\u03bd\u03cc\u03c4\u03b7\u03c4\u03b5\u03c2 ({percent}%).",
-    addBookmark: "\u03a0\u03c1\u03bf\u03c3\u03b8\u03ae\u03ba\u03b7 \u03c3\u03b5\u03bb\u03b9\u03b4\u03bf\u03b4\u03b5\u03af\u03ba\u03c4\u03b7",
-    bookmarkAdded: "\u039f \u03c3\u03b5\u03bb\u03b9\u03b4\u03bf\u03b4\u03b5\u03af\u03ba\u03c4\u03b7\u03c2 \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03cd\u03c4\u03b7\u03ba\u03b5 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ac.",
-    bookmarkExists: "\u0391\u03c5\u03c4\u03ae \u03b7 \u03b8\u03ad\u03c3\u03b7 \u03ad\u03c7\u03b5\u03b9 \u03ae\u03b4\u03b7 \u03c3\u03b5\u03bb\u03b9\u03b4\u03bf\u03b4\u03b5\u03af\u03ba\u03c4\u03b7.",
-    bookmarksTitle: "\u03a3\u03b5\u03bb\u03b9\u03b4\u03bf\u03b4\u03b5\u03af\u03ba\u03c4\u03b5\u03c2",
-    bookmarksEmpty: "\u0394\u03b5\u03bd \u03c5\u03c0\u03ac\u03c1\u03c7\u03bf\u03c5\u03bd \u03b1\u03ba\u03cc\u03bc\u03b7 \u03c3\u03b5\u03bb\u03b9\u03b4\u03bf\u03b4\u03b5\u03af\u03ba\u03c4\u03b5\u03c2.",
-    noteLabel: "\u03a3\u03b7\u03bc\u03b5\u03af\u03c9\u03c3\u03b7 \u03b3\u03b9\u03b1 \u03b1\u03c5\u03c4\u03ae \u03c4\u03b7 \u03c3\u03b5\u03bb\u03af\u03b4\u03b1",
-    notePlaceholder: "\u0393\u03c1\u03ac\u03c8\u03b5 \u03bc\u03b9\u03b1 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ae \u03c3\u03b7\u03bc\u03b5\u03af\u03c9\u03c3\u03b7...",
-    saveNote: "\u0391\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 \u03c3\u03b7\u03bc\u03b5\u03af\u03c9\u03c3\u03b7\u03c2",
-    noteAdded: "\u0397 \u03c3\u03b7\u03bc\u03b5\u03af\u03c9\u03c3\u03b7 \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03cd\u03c4\u03b7\u03ba\u03b5 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ac.",
-    noteEmpty: "\u0393\u03c1\u03ac\u03c8\u03b5 \u03c0\u03c1\u03ce\u03c4\u03b1 \u03bc\u03b9\u03b1 \u03c3\u03b7\u03bc\u03b5\u03af\u03c9\u03c3\u03b7.",
-    notesEmpty: "\u0394\u03b5\u03bd \u03c5\u03c0\u03ac\u03c1\u03c7\u03bf\u03c5\u03bd \u03b1\u03ba\u03cc\u03bc\u03b7 \u03c3\u03b7\u03bc\u03b5\u03b9\u03ce\u03c3\u03b5\u03b9\u03c2.",
-    deleteLearningItem: "\u0394\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae",
-    exportLearning: "\u0395\u03be\u03b1\u03b3\u03c9\u03b3\u03ae \u03c3\u03b7\u03bc\u03b5\u03b9\u03ce\u03c3\u03b5\u03c9\u03bd",
-    learningExported: "\u039f\u03b9 \u03c3\u03b5\u03bb\u03b9\u03b4\u03bf\u03b4\u03b5\u03af\u03ba\u03c4\u03b5\u03c2 \u03ba\u03b1\u03b9 \u03bf\u03b9 \u03c3\u03b7\u03bc\u03b5\u03b9\u03ce\u03c3\u03b5\u03b9\u03c2 \u03b5\u03be\u03ae\u03c7\u03b8\u03b7\u03ba\u03b1\u03bd \u03c4\u03bf\u03c0\u03b9\u03ba\u03ac.",
-    chapterLocation: "\u039a\u03b5\u03c6\u03ac\u03bb\u03b1\u03b9\u03bf {number}",
-    pageLocation: "\u03a3\u03b5\u03bb\u03af\u03b4\u03b1 {number}",
-    documentLocation: "\u0388\u03b3\u03b3\u03c1\u03b1\u03c6\u03bf"
-  });
-
-  Object.assign(TRANSLATIONS.en, {
-    skipToContent: "Skip to reading area",
-    chapterAnnounce: "Section {current} of {total}: {title}",
-    textVersion: "Text version (no 3D)",
-    textVersionOn: "Text version: {title}",
-    textVersionOff: "Interactive version: {title}",
-    textVersionSuffix: "text version",
-    bookA11yTitle: "Accessibility of this book",
-    a11yNoMeta: "The book gives no accessibility information.",
-    a11yWaysOfReading: "Ways of reading",
-    a11yAdjust: "Text and layout can be adjusted (size, spacing, theme).",
-    a11yNoAdjust: "Appearance may not adapt to reading settings.",
-    a11yNonvisual: "All content can be read as text, with a screen reader or read aloud.",
-    a11yNonvisualPartial: "Some content may not be available as text.",
-    a11yAltText: "Images have text descriptions.",
-    a11yLongDesc: "Complex images and 3D models have long descriptions.",
-    a11yNavigation: "Navigation",
-    a11yToc: "Table of contents",
-    a11yStructure: "Headings and landmarks for structural navigation",
-    a11yReadingOrder: "Reading order follows the content",
-    a11yConformance: "Conformance",
-    a11yConformsTo: "Claims: {standard}",
-    a11yCertifiedBy: "Assessed by: {who}",
-    a11yNoConformance: "No conformance claim.",
-    a11yHazards: "Hazards",
-    a11yNoHazards: "No flashing, sound or motion-simulation hazards.",
-    a11yHazardList: "Declared hazards: {list}",
-    a11yHazardUnknown: "Hazards not declared.",
-    a11yRichContent: "Rich content",
-    a11yAria: "Interactive parts use ARIA roles and labels.",
-    a11ySummary: "Accessibility summary",
-    a11yAllMeta: "All accessibility metadata",
-    auxDocument: "Linked document",
-    pdfTextSummary: "Text of this page",
-    pdfTextEmpty: "This page has no text layer (it may be a scanned image).",
-    pdfTextRestricted: "This PDF does not permit text extraction, so its text is not shown, searched or read aloud.",
-    pageAnnounce: "Page {current} of {total}",
-    keyboardHelp: "Keys: ← → previous or next section (outside text fields), Esc closes the book panel."
-  });
-  Object.assign(TRANSLATIONS.el, {
-    skipToContent: "Μετάβαση στην περιοχή ανάγνωσης",
-    chapterAnnounce: "Ενότητα {current} από {total}: {title}",
-    textVersion: "Εκδοχή κειμένου (χωρίς 3D)",
-    textVersionOn: "Εκδοχή κειμένου: {title}",
-    textVersionOff: "Διαδραστική εκδοχή: {title}",
-    textVersionSuffix: "εκδοχή κειμένου",
-    bookA11yTitle: "Προσβασιμότητα του βιβλίου",
-    a11yNoMeta: "Το βιβλίο δεν δίνει πληροφορίες προσβασιμότητας.",
-    a11yWaysOfReading: "Τρόποι ανάγνωσης",
-    a11yAdjust: "Το κείμενο και η διάταξη προσαρμόζονται (μέγεθος, αποστάσεις, θέμα).",
-    a11yNoAdjust: "Η εμφάνιση ίσως δεν ακολουθεί τις ρυθμίσεις ανάγνωσης.",
-    a11yNonvisual: "Όλο το περιεχόμενο διαβάζεται ως κείμενο, με αναγνώστη οθόνης ή ανάγνωση φωναχτά.",
-    a11yNonvisualPartial: "Μέρος του περιεχομένου ίσως δεν υπάρχει ως κείμενο.",
-    a11yAltText: "Οι εικόνες έχουν περιγραφή με κείμενο.",
-    a11yLongDesc: "Τα σύνθετα σχήματα και τα 3D μοντέλα έχουν εκτενή περιγραφή.",
-    a11yNavigation: "Πλοήγηση",
-    a11yToc: "Πίνακας περιεχομένων",
-    a11yStructure: "Επικεφαλίδες και ορόσημα για δομημένη πλοήγηση",
-    a11yReadingOrder: "Η σειρά ανάγνωσης ακολουθεί το περιεχόμενο",
-    a11yConformance: "Συμμόρφωση",
-    a11yConformsTo: "Δηλώνει: {standard}",
-    a11yCertifiedBy: "Αξιολόγηση: {who}",
-    a11yNoConformance: "Δεν δηλώνεται συμμόρφωση.",
-    a11yHazards: "Κίνδυνοι",
-    a11yNoHazards: "Χωρίς αναβοσβήσματα, ήχο ή προσομοίωση κίνησης.",
-    a11yHazardList: "Δηλωμένοι κίνδυνοι: {list}",
-    a11yHazardUnknown: "Δεν δηλώνονται κίνδυνοι.",
-    a11yRichContent: "Πλούσιο περιεχόμενο",
-    a11yAria: "Τα διαδραστικά μέρη έχουν ρόλους και ετικέτες ARIA.",
-    a11ySummary: "Σύνοψη προσβασιμότητας",
-    a11yAllMeta: "Όλα τα μεταδεδομένα προσβασιμότητας",
-    auxDocument: "Συνδεδεμένο έγγραφο",
-    pdfTextSummary: "Κείμενο της σελίδας",
-    pdfTextEmpty: "Η σελίδα δεν έχει κείμενο (ίσως είναι σαρωμένη εικόνα).",
-    pdfTextRestricted: "Αυτό το PDF δεν επιτρέπει την εξαγωγή του κειμένου του· γι' αυτό το κείμενο δεν εμφανίζεται, δεν αναζητείται και δεν διαβάζεται φωναχτά.",
-    pageAnnounce: "Σελίδα {current} από {total}",
-    keyboardHelp: "Πλήκτρα: ← → προηγούμενη ή επόμενη ενότητα (έξω από πεδία κειμένου), Esc κλείνει τον πίνακα του βιβλίου."
-  });
-
+  const TRANSLATIONS = await loadDictionaries(new URL("./i18n/", import.meta.url));
   let pdfjsPromise = null;
   let resizeTimer = null;
   let speechUtterance = null;
@@ -473,29 +173,34 @@
     event.preventDefault();
     focusReadingArea();
   });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && els.sidebar.classList.contains("open")) {
-      setSidebarOpen(false);
-      els.menuButton.focus();
-      return;
-    }
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    const target = event.target;
-    if (!target || (els.aboutDialog && els.aboutDialog.open)) return;
-    const tag = (target.tagName || "").toLowerCase();
-    if (["input", "textarea", "select", "iframe"].includes(tag) || target.isContentEditable) return;
-    if (target.closest && target.closest(".sidebar")) return;
-    if (!state.format) return;
+  document.addEventListener('keydown', handleShortcut);
+  function handleShortcut(event) {
+    if (event.defaultPrevented || document.querySelector('dialog[open]')) return;
+    const action=shortcutAction(event);
+    if (!action) return;
+    if(action==='help'&&!tools.helpEnabled())return;
     event.preventDefault();
-    goRelative(event.key === "ArrowLeft" ? -1 : 1);
-  });
+    if(action==='help') tools.shortcuts();
+    if(action==='next') goRelative(1);
+    if(action==='previous') goRelative(-1);
+    if(action==='open') els.input.click();
+    if(action==='search'){setSidebarOpen(true);els.searchInput.focus();}
+    if(action==='toc'){setSidebarOpen(true);els.tocList.querySelector('button')?.focus();}
+    if(action==='bookmark') addBookmark();
+    if(action==='bookmarks'){setSidebarOpen(true);els.bookmarkList.querySelector('button')?.focus();}
+    if(action==='escape'&&els.sidebar.classList.contains('open')){setSidebarOpen(false);els.menuButton.focus();}
+  }
+  // Sliders update the interface immediately but re-render the book only after
+  // the user pauses, so read-aloud and the reading position are not reset per step.
+  let settingsRenderTimer, panelPosition;
+  function scheduleSettingsRender(){window.clearTimeout(settingsRenderTimer);settingsRenderTimer=window.setTimeout(renderWithPosition,250);}
   els.searchButton.addEventListener("click", runSearch);
   els.searchInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") runSearch();
   });
   els.fontScaleRange.addEventListener("input", () => {
-    setAccessibility({ fontScale: Number(els.fontScaleRange.value) / 100 });
+    setAccessibility({ fontScale: Number(els.fontScaleRange.value) / 100 }, { render: false });
+    scheduleSettingsRender();
   });
   els.themeSelect.addEventListener("change", () => {
     setAccessibility({ theme: els.themeSelect.value });
@@ -504,16 +209,17 @@
     setAccessibility({ fontFamily: els.fontFamilySelect.value });
   });
   els.lineHeightRange.addEventListener("input", () => {
-    setAccessibility({ lineHeight: Number(els.lineHeightRange.value) / 100 });
+    setAccessibility({ lineHeight: Number(els.lineHeightRange.value) / 100 }, { render: false });
+    scheduleSettingsRender();
   });
   els.textWidthSelect.addEventListener("change", () => {
     setAccessibility({ textWidth: els.textWidthSelect.value });
   });
   els.letterSpacingToggle.addEventListener("change", () => {
-    setAccessibility({ letterSpacing: els.letterSpacingToggle.checked });
+    setAccessibility({ letterSpacing: els.letterSpacingToggle.checked, numericSpacing: els.letterSpacingToggle.checked ? 0.045 : 0 });
   });
   els.reduceMotionToggle.addEventListener("change", () => {
-    setAccessibility({ reduceMotion: els.reduceMotionToggle.checked }, { render: false });
+    setAccessibility({ reduceMotion: els.reduceMotionToggle.checked });
   });
   els.readAloudButton.addEventListener("click", readCurrentTextAloud);
   els.stopSpeechButton.addEventListener("click", stopSpeech);
@@ -541,6 +247,7 @@
     });
   }
 
+  const tools=setupReader({state,els,t,setAccessibility,renderCurrentContent,postToFrame,currentReadableText,handleShortcut,resetBook,updateReaderState,showToast});
   syncLanguageControl();
   applyTranslations();
   syncAccessibilityControls();
@@ -551,10 +258,11 @@
       const saved = localStorage.getItem(LANGUAGE_KEY);
       if (SUPPORTED_LANGUAGES.includes(saved)) return saved;
     } catch (_) {
-      // storage blocked: fall through to the browser language
+      // storage blocked: fall through to the default language
     }
-    const browser = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
-    return "en"; // English review derivative; an explicitly saved preference still takes precedence.
+    // v1.1.2 always started in English unless the user had chosen otherwise;
+    // the browser language is deliberately not used (round requirement).
+    return "en";
   }
 
   function t(key, vars = {}) {
@@ -582,6 +290,7 @@
   function syncLanguageControl() {
     els.languageSelect.value = state.language;
     document.documentElement.lang = state.language;
+    sharedLanguage(state.language);
   }
 
   function applyTranslations() {
@@ -613,12 +322,16 @@
 
   function sanitizeAccessibility(settings) {
     const next = { ...ACCESSIBILITY_DEFAULTS, ...(settings || {}) };
-    next.fontScale = clamp(Number(next.fontScale) || ACCESSIBILITY_DEFAULTS.fontScale, 0.78, 1.6);
-    next.lineHeight = clamp(Number(next.lineHeight) || ACCESSIBILITY_DEFAULTS.lineHeight, 1.4, 2.2);
+    next.fontScale = clamp(Number(next.fontScale) || ACCESSIBILITY_DEFAULTS.fontScale, 0.78, 2);
+    next.lineHeight = clamp(Number(next.lineHeight) || ACCESSIBILITY_DEFAULTS.lineHeight, 1.4, 2.5);
     next.theme = THEMES.includes(next.theme) ? next.theme : ACCESSIBILITY_DEFAULTS.theme;
     next.fontFamily = FONT_STACKS[next.fontFamily] ? next.fontFamily : ACCESSIBILITY_DEFAULTS.fontFamily;
     next.textWidth = TEXT_WIDTHS[next.textWidth] ? next.textWidth : ACCESSIBILITY_DEFAULTS.textWidth;
     next.letterSpacing = Boolean(next.letterSpacing);
+    next.numericSpacing = clamp(Number(next.numericSpacing ?? (next.letterSpacing ? 0.045 : 0)) || 0, 0, 0.2);
+    next.wordSpacing = clamp(Number(next.wordSpacing) || 0, 0, 0.5);
+    next.paragraphSpacing = next.paragraphSpacing != null && Number.isFinite(Number(next.paragraphSpacing)) ? clamp(Number(next.paragraphSpacing),0,3) : null;
+    next.dyslexia = Boolean(next.dyslexia);
     next.reduceMotion = Boolean(next.reduceMotion);
     return next;
   }
@@ -633,17 +346,27 @@
 
   function setAccessibility(partial, options = {}) {
     const shouldRender = options.render !== false;
+    if(options.capture !== false && els.frame.hidden && state.format && !panelPosition) {
+      const pane=settingsScroller(),top=pane.getBoundingClientRect().top;
+      const blocks=[...pane.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,blockquote,pre')];
+      const index=blocks.findIndex(node=>{const r=node.getBoundingClientRect();return r.height>0 && r.bottom>top && r.top<pane.getBoundingClientRect().bottom;});
+      const max=pane.scrollHeight-pane.clientHeight;
+      panelPosition={book:state.bookKey,path:state.currentDocPath,format:state.format,index,offset:blocks[index]?.getBoundingClientRect().top-top,ratio:max>0?pane.scrollTop/max:0};
+    }
     state.accessibility = sanitizeAccessibility({ ...state.accessibility, ...partial });
     state.fontScale = state.accessibility.fontScale;
     state.theme = state.accessibility.theme;
-    saveAccessibilitySettings();
+    if(options.persist !== false)saveAccessibilitySettings();
+    if(options.syncShared !== false)tools?.syncSettings(state.accessibility,options.persist !== false);
     syncAccessibilityControls();
     applyAccessibilitySettings();
-    if (shouldRender) renderCurrentContent();
+    if (shouldRender) { window.clearTimeout(settingsRenderTimer); renderWithPosition(); }
   }
 
   function syncAccessibilityControls() {
     const settings = state.accessibility;
+    els.fontScaleRange.setAttribute('aria-valuetext', Math.round(settings.fontScale*100)+'%');
+    els.lineHeightRange.setAttribute('aria-valuetext', settings.lineHeight.toFixed(2));
     els.fontScaleRange.value = String(Math.round(settings.fontScale * 100));
     els.fontScaleValue.textContent = `${Math.round(settings.fontScale * 100)}%`;
     els.themeSelect.value = settings.theme;
@@ -664,17 +387,56 @@
     document.documentElement.style.setProperty("--reader-font-family", FONT_STACKS[settings.fontFamily]);
     document.documentElement.style.setProperty("--reader-line-height", settings.lineHeight.toFixed(2));
     document.documentElement.style.setProperty("--reader-max-width", TEXT_WIDTHS[settings.textWidth]);
-    document.documentElement.style.setProperty("--reader-letter-spacing", settings.letterSpacing ? "0.045em" : "0");
+    document.documentElement.style.setProperty("--reader-letter-spacing", (settings.numericSpacing ?? (settings.letterSpacing ? 0.045 : 0))+'em');
+    document.documentElement.style.setProperty('--reader-word-spacing',(settings.wordSpacing || 0)+'em');
   }
 
-  function renderCurrentContent() {
+  let positionRequest=0, pendingPosition, lastFramePosition;
+  function clearSettingsPosition(){
+    panelPosition=null;lastFramePosition=null;
+    window.clearTimeout(settingsRenderTimer);
+    positionRequest++;
+    pendingPosition?.resolve(null);pendingPosition=null;
+  }
+  function settingsScroller(){return !els.textViewer.hidden?els.textViewer:!els.pdfViewer.hidden?els.pdfViewer:els.readerPane;}
+  async function renderWithPosition() {
+    const request=++positionRequest, renderId=els.frame.__renderId;
+    const book=state.bookKey, path=state.currentDocPath, format=state.format,navigation=state.navigationRequest;
+    if(!format)return;
+    if(!els.frame.hidden && ['epub','html'].includes(format)) {
+      pendingPosition?.resolve(null);
+      const position=await new Promise(resolve=>{
+        const timer=window.setTimeout(()=>{
+          const cached=lastFramePosition;
+          resolve(cached?.renderId===renderId && cached.book===book && cached.path===path ? cached.position : null);
+        },1200);
+        pendingPosition={id:request,resolve(value){window.clearTimeout(timer);resolve(value);}};
+        postToFrame({type:'position-request',id:request});
+      });
+      if(request!==positionRequest || renderId!==els.frame.__renderId || book!==state.bookKey || path!==state.currentDocPath || format!==state.format || navigation!==state.navigationRequest)return;
+      pendingPosition=null;
+      renderCurrentContent(position);
+    } else {
+      const pane=settingsScroller(), max=pane.scrollHeight-pane.clientHeight;
+      const cached=panelPosition;
+      const position=(cached?.book===book && cached.path===path && cached.format===format?cached:null)||{index:-1,ratio:max>0?pane.scrollTop/max:0};panelPosition=null;
+      await renderCurrentContent();
+      if(request===positionRequest && book===state.bookKey && format===state.format){
+        const node=[...pane.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,blockquote,pre')][position.index];
+        if(node && Number.isFinite(position.offset))pane.scrollTop+=node.getBoundingClientRect().top-pane.getBoundingClientRect().top-position.offset;
+        else pane.scrollTop=Math.max(0,pane.scrollHeight-pane.clientHeight)*position.ratio;
+      }
+    }
+  }
+  function frameSettings(){return {paragraphSpacing:state.accessibility.paragraphSpacing,dyslexia:state.accessibility.dyslexia};}
+  function renderCurrentContent(position) {
     if (!state.format) return;
     if (state.format === "epub") {
-      goToChapter(state.currentIndex);
+      return goToChapter(state.currentIndex, '', {position});
     } else if (state.format === "pdf") {
-      renderPdfPage(state.pdfPage);
+      return renderPdfPage(state.pdfPage);
     } else if (state.format === "html") {
-      renderHtmlDocument();
+      return renderHtmlDocument(position);
     } else if (state.format === "cbz") {
       renderCbzPage(state.currentImagePage);
     } else {
@@ -837,7 +599,11 @@
       enableXfa: false
     });
 
-    state.pdfDoc = await loadingTask.promise;
+    try {
+      state.pdfDoc = await loadingTask.promise;
+    } catch (error) {
+      throw pdfOpenError(error);
+    }
     state.pdfTextAllowed = await pdfTextExtractionAllowed(state.pdfDoc, pdfjsLib);
     state.pdfPageCount = state.pdfDoc.numPages;
     if (!state.pdfPageCount) throw new Error(t("pdfNoPages"));
@@ -847,7 +613,11 @@
 
     const saved = readSavedPosition();
     const page = clamp(saved.page || 1, 1, state.pdfPageCount);
-    await renderPdfPage(page);
+    try {
+      await renderPdfPage(page);
+    } catch (error) {
+      throw pdfOpenError(error);
+    }
 
     showToast(t("pdfIndexing"));
     state.searchIndex = await buildPdfSearchIndex();
@@ -946,6 +716,7 @@
   }
 
   function openTextDocument(html, rawText, label) {
+    clearSettingsPosition();
     state.textHtml = html;
     state.textRaw = rawText || "";
     state.toc = [{
@@ -963,11 +734,27 @@
     renderTextDocument();
   }
 
+  // When the Reader runs from index.html (file://), a raw pdf.js message is not helpful: show the same
+  // bilingual hint as when pdf.js itself cannot load. Password-protected PDFs are not opened (no password
+  // prompt, no bypass); they get a clear message in the interface language.
+  function pdfOpenError(error) {
+    if (error && error.name === "PasswordException") return new Error(t("pdfPasswordProtected"), { cause: error });
+    if (!FILE_MODE) return error;
+    return new Error(FILE_MODE_TEXT.pdf.en + "\n" + FILE_MODE_TEXT.pdf.el, { cause: error });
+  }
+
   async function getPdfjs() {
     if (!pdfjsPromise) {
-      pdfjsPromise = import("./vendor/pdf.min.mjs").then((pdfjsLib) => {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
+      pdfjsPromise = (async () => {
+        if (FILE_MODE) await loadClassicScript('./vendor/pdf.worker.classic.js');
+        await loadClassicScript('./vendor/pdf.classic.js');
+        const pdfjsLib = globalThis.pdfjsLib;
+        if (!pdfjsLib?.getDocument) throw new Error('PDF runtime unavailable');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.classic.js';
         return pdfjsLib;
+      })().catch(error => {
+        pdfjsPromise = null;
+        throw new Error(FILE_MODE_TEXT.pdf.en + '\n' + FILE_MODE_TEXT.pdf.el, {cause:error});
       });
     }
     return pdfjsPromise;
@@ -1021,6 +808,9 @@
 
     state.spine = [];
     for (const itemref of allByLocalName(opfDoc, "itemref")) {
+      // Auxiliary documents remain reachable through links without becoming
+      // extra chapters in sequential reading (EPUB spine linear="no").
+      if (itemref.getAttribute("linear") === "no") continue;
       const idref = itemref.getAttribute("idref");
       const item = state.manifest.get(idref);
       if (!item) continue;
@@ -1270,8 +1060,10 @@
   }
 
   async function goToChapter(index, fragment, options = {}) {
+    panelPosition=null;
+    if(!options.position)clearSettingsPosition();
     if (state.format !== "epub" || !state.zip || !state.spine.length) return;
-    if (index < 0 || index >= state.spine.length) return;
+    if (nextPosition(index, state.spine.length) !== index) return;
 
     const item = state.spine[index];
     const fallbackItem = textFallbackFor(item);
@@ -1285,12 +1077,16 @@
     }
 
     const changed = index !== state.currentIndex || useAlt !== state.altView || docItem.path !== state.currentDocPath;
+    // A settings re-render of the same document keeps read-aloud running.
+    if (changed) { stopSpeech(); tools.clearSelection(); }
     state.currentIndex = index;
     state.altView = useAlt;
     state.currentDocPath = docItem.path;
     if (options.focus) state.focusContentOnReady = true;
+    const request=state.navigationRequest=(state.navigationRequest||0)+1;
     const html = await file.async("text");
-    els.frame.srcdoc = prepareChapterDocument(html, docItem.path, fragment || "");
+    if(request!==state.navigationRequest)return;
+    renderSandbox(els.frame, prepareChapterDocument(html, docItem.path, fragment || ""), {fragment:fragment || "",position:options.position,settings:frameSettings(),onMessage:handleFrameMessage});
     const title = sectionTitle(index) + (useAlt ? ` (${t("textVersionSuffix")})` : (options.docItem ? ` (${t("auxDocument")})` : ""));
     els.frame.title = title;
     showPanel("epub");
@@ -1343,7 +1139,7 @@
   }
 
   function postToFrame(payload) {
-    if (els.frame.contentWindow) els.frame.contentWindow.postMessage(Object.assign({ source: EPUB_SOURCE }, payload), "*");
+    if (els.frame.contentWindow) els.frame.contentWindow.postMessage(Object.assign({ source: EPUB_SOURCE,renderId:els.frame.__renderId }, payload), "*");
   }
 
   function readAccessibilityMetadata(opfDoc) {
@@ -1431,6 +1227,7 @@
     const token = state.pdfRenderToken + 1;
     state.pdfRenderToken = token;
     const pageChanged = state.pdfPage !== nextPage || !els.pdfCanvas.dataset.renderedPage;
+    if(pageChanged){stopSpeech();tools.clearSelection();}
     state.pdfPage = nextPage;
     if (pageChanged) announce(t("pageAnnounce", { current: nextPage, total: state.pdfPageCount }));
 
@@ -1458,6 +1255,7 @@
     context.fillRect(0, 0, viewport.width, viewport.height);
 
     await page.render({ canvasContext: context, viewport }).promise;
+    if (token !== state.pdfRenderToken) return;
     canvas.dataset.renderedPage = String(nextPage);
     canvas.setAttribute("aria-label", t("pageAnnounce", { current: nextPage, total: state.pdfPageCount }));
     savePosition({ page: state.pdfPage });
@@ -1484,8 +1282,8 @@
     savePosition({ index: 0 });
   }
 
-  function renderHtmlDocument() {
-    els.frame.srcdoc = prepareChapterDocument(state.textRaw, "standalone.html", "");
+  function renderHtmlDocument(position) {
+    renderSandbox(els.frame, prepareChapterDocument(state.textRaw, "standalone.html", ""),{position,settings:frameSettings(),onMessage:handleFrameMessage});
     showPanel("epub");
     updateReaderState();
     savePosition({ index: 0 });
@@ -1494,6 +1292,7 @@
   function renderCbzPage(index) {
     if (state.format !== "cbz" || !state.imagePages.length) return;
     const nextImage = clamp(index, 0, state.imagePages.length - 1);
+    if(nextImage !== state.currentImagePage){stopSpeech();tools.clearSelection();}
     if (nextImage !== state.currentImagePage) announce(t("pageAnnounce", { current: nextImage + 1, total: state.imagePages.length }));
     state.currentImagePage = nextImage;
     const page = state.imagePages[state.currentImagePage];
@@ -1551,34 +1350,20 @@
         .join(" ")
       : "";
     const readerCss = readerShellCss();
-    const bridge = readerBridgeScript(fragment);
-    const csp = [
-      "default-src 'none'",
-      "img-src data: blob:",
-      "media-src data: blob:",
-      "font-src data:",
-      "style-src 'unsafe-inline' data:",
-      "script-src 'unsafe-inline' data:",
-      "connect-src blob:",
-      "worker-src blob:",
-      "frame-src 'none'",
-      "form-action 'none'",
-      "base-uri 'none'"
-    ].join("; ");
 
-    return `<!doctype html>
+    return sanitizePublicationHTML(`<!doctype html>
 <html ${htmlAttrs}>
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="${dark ? "dark" : "light"}">
-  <meta http-equiv="Content-Security-Policy" content="${csp}">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <style>${readerCss}</style>
   ${head}
 </head>
-<body${bodyAttrs ? ` ${bodyAttrs}` : ""}>${body}${bridge}</body>
-</html>`;
+<body${bodyAttrs ? ` ${bodyAttrs}` : ""}>${body}</body>
+</html>`);
   }
 
   function rewriteElementUrls(doc, baseDir) {
@@ -1627,8 +1412,10 @@
   }
 
   function rewriteInteractiveLinks(doc, chapterPath) {
-    doc.querySelectorAll("a[href]").forEach((anchor) => {
-      const href = anchor.getAttribute("href") || "";
+    doc.querySelectorAll("a,area").forEach((anchor) => {
+      const href = anchor.getAttribute("href") || anchor.getAttributeNS('http://www.w3.org/1999/xlink','href') || "";
+      if (!href) return;
+      anchor.removeAttributeNS('http://www.w3.org/1999/xlink','href');
       const lowered = href.trim().toLowerCase();
       if (lowered.startsWith("javascript:")) {
         anchor.removeAttribute("href");
@@ -1684,10 +1471,16 @@
     const palette = themePalette(settings.theme);
     const scale = state.fontScale.toFixed(2);
     const maxWidth = TEXT_WIDTHS[settings.textWidth];
-    const fontFamily = FONT_STACKS[settings.fontFamily];
-    const letterSpacing = settings.letterSpacing ? "0.045em" : "0";
+    const fontFamily = settings.dyslexia ? 'OpenDyslexic, Verdana, sans-serif' : FONT_STACKS[settings.fontFamily];
+    const letterSpacing = (settings.numericSpacing ?? (settings.letterSpacing ? 0.045 : 0))+'em';
 
     return `
+      @font-face { font-family:Atkinson;src:url(${JSON.stringify(state.readerFont || '')}); }
+      :focus-visible {outline:3px solid #005fcc;outline-offset:3px;}
+      ::highlight(edu-speech),mark.edu-speech {background:#fff28a;color:#111;}
+      ${settings.paragraphSpacing == null ? '' : `p,li,dd,blockquote {margin-block:${settings.paragraphSpacing}em!important;}`}
+      [data-reduced-motion=true] *, [data-reduced-motion=true] *::before, [data-reduced-motion=true] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+      @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
       html {
         background: ${palette.bg};
         color: ${palette.ink};
@@ -1705,6 +1498,7 @@
         font-family: ${fontFamily};
         line-height: ${settings.lineHeight.toFixed(2)};
         letter-spacing: ${letterSpacing};
+        word-spacing: ${settings.wordSpacing || 0}em;
         overflow-wrap: anywhere;
       }
       img, video, svg, canvas {
@@ -1762,63 +1556,6 @@
     `;
   }
 
-  function readerBridgeScript(fragment) {
-    return `<script>
-(() => {
-  const source = ${JSON.stringify(EPUB_SOURCE)};
-  const fragment = ${JSON.stringify(fragment || "")};
-  const send = (payload) => parent.postMessage(Object.assign({ source }, payload), "*");
-
-  const focusTarget = (target, atTop) => {
-    if (!target) return;
-    if (!target.hasAttribute("tabindex") && !/^(a|button|input|select|textarea)$/i.test(target.tagName)) target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: true });
-    if (atTop) window.scrollTo(0, 0);
-    else if (target.scrollIntoView) target.scrollIntoView({ block: "start" });
-  };
-  document.addEventListener("click", (event) => {
-    const anchor = event.target.closest && event.target.closest("a[data-epub-href]");
-    if (!anchor) return;
-    event.preventDefault();
-    const href = anchor.getAttribute("data-epub-href") || "";
-    if (href.startsWith("#") && href.length > 1) {
-      let id = href.slice(1);
-      try { id = decodeURIComponent(id); } catch (_) {}
-      const target = document.getElementById(id) || document.getElementsByName(id)[0];
-      if (target) { focusTarget(target); return; }
-    }
-    send({ type: "navigate", href });
-  });
-  window.addEventListener("message", (event) => {
-    if (event.source !== parent) return;
-    const data = event.data || {};
-    if (data.source !== source) return;
-    if (data.type === "focus-content") {
-      const target = (fragment && (document.getElementById(fragment) || document.getElementsByName(fragment)[0]))
-        || ["main h1", "h1", "[role=main]", "main"].map((s) => document.querySelector(s)).find(Boolean) || document.body;
-      focusTarget(target, !fragment);
-    }
-  });
-
-  window.addEventListener("error", (event) => {
-    send({ type: "runtime-error", message: event.message || "Script error" });
-  });
-
-  const jumpToFragment = () => {
-    if (!fragment) return;
-    const target = document.getElementById(fragment) || document.getElementsByName(fragment)[0];
-    if (target && target.scrollIntoView) target.scrollIntoView();
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", jumpToFragment, { once: true });
-  } else {
-    jumpToFragment();
-  }
-  send({ type: "ready", lang: document.documentElement.lang || "", title: document.title || "" });
-})();
-</script>`;
-  }
 
   function markdownToHtml(markdown) {
     const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
@@ -1933,17 +1670,32 @@
   function htmlToPlainText(html) {
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("script, style, svg").forEach((node) => node.remove());
-    return cleanText(doc.body ? doc.body.textContent : doc.textContent);
+    return readableText(doc.body || doc.documentElement);
   }
 
   function handleFrameMessage(event) {
-    if (state.format !== "epub") return;
+    if (acceptSandboxReady(event, els.frame)) return;
+    if (els.frame.__sandboxBlocked) return;
+    if (els.frame.__messagePort && event.port !== els.frame.__messagePort) return;
+    if (event.origin !== "null") return;
+    if (!["epub","html"].includes(state.format)) return;
     if (!els.frame.contentWindow || event.source !== els.frame.contentWindow) return;
     const data = event.data || {};
-    if (data.source !== EPUB_SOURCE) return;
+    if (data.source !== EPUB_SOURCE || !Number.isSafeInteger(data.renderId) || data.renderId !== els.frame.__renderId) return;
 
+    if(data.type==='position-update' || (data.type==='position-response' && pendingPosition?.id===data.id)){
+      const p=data.position;
+      if(p && Number.isFinite(p.ratio) && Number.isFinite(p.offset) && Number.isSafeInteger(p.index) && typeof p.id==='string' && p.id.length<=8192){
+        const position={ratio:Math.max(0,Math.min(1,p.ratio)),offset:p.offset,index:p.index,id:p.id};
+        lastFramePosition={renderId:data.renderId,book:state.bookKey,path:state.currentDocPath,position};
+        if(data.type==='position-response')pendingPosition.resolve(position);
+      }
+      return;
+    }
+
+    if (tools.frameMessage(data)) return;
     if (data.type === "navigate") {
-      handleBookLink(data.href || "");
+      if (typeof data.href === 'string' && data.href.length <= 8192) handleBookLink(data.href);
       return;
     }
 
@@ -1998,43 +1750,8 @@
     }
   }
 
-  async function readCurrentTextAloud() {
-    if (!("speechSynthesis" in window)) {
-      showToast(t("speechUnsupported"));
-      return;
-    }
-
-    const text = cleanText(await currentReadableText());
-    if (!text) {
-      showToast(t("speechNoText"));
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    speechUtterance = new SpeechSynthesisUtterance(text.slice(0, 12000));
-    const contentLanguage = state.format === "epub" ? (state.chapterLanguage || state.bookLanguage) : "";
-    speechUtterance.lang = contentLanguage || (state.language === "el" ? "el-GR" : "en-US");
-    speechUtterance.rate = 0.95;
-    speechUtterance.onend = () => {
-      speechUtterance = null;
-      updateReaderState();
-    };
-    speechUtterance.onerror = () => {
-      speechUtterance = null;
-      updateReaderState();
-    };
-    window.speechSynthesis.speak(speechUtterance);
-    els.stopSpeechButton.disabled = false;
-    updateReaderState();
-  }
-
-  function stopSpeech() {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    speechUtterance = null;
-    if (els.stopSpeechButton) els.stopSpeechButton.disabled = true;
-  }
-
+  async function readCurrentTextAloud() { await tools.read(); }
+  function stopSpeech() { tools?.stop(); speechUtterance=null; }
   async function currentReadableText() {
     if (state.format === "epub") {
       const item = state.spine[state.currentIndex];
@@ -2189,6 +1906,9 @@
   }
 
   function resetBook() {
+    clearSettingsPosition();
+    state.navigationRequest=(state.navigationRequest||0)+1;
+    tools?.clearSelection();
     stopSpeech();
     revokeResourceUrls();
     state.format = null;
@@ -2220,16 +1940,21 @@
     state.focusContentOnReady = false;
     els.bookA11yPanel.hidden = true;
     els.bookA11y.replaceChildren();
-    els.frame.removeAttribute("srcdoc");
+    els.frame.__payload = null;
+    els.frame.__renderId = (els.frame.__renderId || 0) + 1;
+    els.frame.__messagePort?.close();
+    els.frame.__transferPort?.close();
+    els.frame.src = FILE_MODE ? "about:blank" : "sandbox-frame.html#" + els.frame.__renderId;
     els.textViewer.replaceChildren();
     const context = els.pdfCanvas.getContext("2d");
-    context.clearRect(0, 0, els.pdfCanvas.width, els.pdfCanvas.height);
+    context?.clearRect(0, 0, els.pdfCanvas.width, els.pdfCanvas.height);
     showPanel("empty");
     renderLearningPanel();
     setReaderEnabled(false);
   }
 
   function revokeResourceUrls() {
+    for(const url of state.resourceUrls.values()) if(String(url).startsWith('blob:')) URL.revokeObjectURL(url);
     state.resourceUrls = new Map();
   }
 
@@ -2476,7 +2201,8 @@
     const names = Object.keys(state.zip.files || {}).map((n) => n.toLowerCase());
     const hasMarker = names.some((n) =>
       n === "meta-inf/rights.xml" || n.endsWith("/rights.xml") ||
-      n === "meta-inf/license.lcpl" || n.endsWith("/license.lcpl") || n.endsWith(".lcpl"));
+      n === "meta-inf/license.lcpl" || n.endsWith("/license.lcpl") || n.endsWith(".lcpl") ||
+      n === "meta-inf/sinf.xml");
     if (hasMarker) return true;
     const enc = getZipFile("META-INF/encryption.xml");
     if (enc) {

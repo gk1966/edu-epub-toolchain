@@ -1,0 +1,49 @@
+{
+  "title": "sp Hybridization in Ethyne: Interactive Chemistry EPUB 3 Demonstration",
+  "version": "1.1.0",
+  "upload_type": "lesson",
+  "publication_date": "2026-12-06",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-nc-4.0",
+  "creators": [
+    {
+      "name": "Korakakis, Georgios",
+      "orcid": "0009-0005-0042-6348",
+      "affiliation": "University of West Attica"
+    }
+  ],
+  "description": "<p>An interactive EPUB 3 learning module on sp hybridization and bonding in ethyne (C2H2), with four embedded WebGL/Babylon.js 3D molecular and orbital viewers, two videos and an eight-question self-check quiz. Intended for the companion Edu Ebook Reader (DRM-free PWA) and other EPUB 3 reading systems.</p><p>Version 1.1.0 is an accessibility modernisation: a 'How to use this book' chapter and landmarks; focusable, named model canvases with keyboard rotation, zoom and views active only while the canvas has focus, a shortcut opt-out, a motion pause and automatic pause under reduced motion; equivalent XHTML text versions for every model with captioned data tables and labelled schematic diagrams; accessible quiz semantics; English/Greek controls; and schema.org accessibility discovery metadata (EPUB Accessibility 1.1). Video captions/transcripts and the flashing and sound hazard review are pending, so no conformance claim is made. The book contains no AI features, tracking or network access.</p><p>Licence correction: the 1.0.2 Zenodo metadata stated CC BY 4.0 in error; the content licence is CC BY-NC 4.0. Babylon.js is included under Apache-2.0 with its NOTICE.</p>",
+  "notes": "The EPUB is built reproducibly from the 1.0.2 source with tools/build-sp-epub.mjs (npm run pack:sp). Scientific values are retained from 1.0.2. Unknown DOI relationships are omitted. Use New version on the existing Zenodo record; add verified related DOIs when available.",
+  "keywords": [
+    "EPUB 3",
+    "chemistry education",
+    "sp hybridization",
+    "interactive 3D learning",
+    "open educational resources",
+    "accessibility",
+    "EPUB Accessibility 1.1",
+    "WCAG 2.2",
+    "long description"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.21442977",
+      "relation": "isNewVersionOf",
+      "resource_type": "lesson",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24889426",
+      "relation": "isPartOf",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/gk1966/edu-epub-toolchain",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

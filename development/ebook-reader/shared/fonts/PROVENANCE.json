@@ -1,0 +1,12 @@
+{
+  "name": "OpenDyslexic Regular",
+  "version": "Version 0.990;Glyphs 3.3.1 (3343)",
+  "license": "OFL-1.1",
+  "source": "https://github.com/antijingoist/opendyslexic",
+  "commit": "1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7",
+  "download": "https://raw.githubusercontent.com/antijingoist/opendyslexic/1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7/compiled/OpenDyslexic-Regular.otf",
+  "retrievedOn": "2026-12-05",
+  "sha256": "32f5840fb2bf844bdabafe372591ddfb9286e98117f5b21950aaf54ea856919a",
+  "coverage": "70/70 assigned characters U+0386-U+03CE; 95/95 Basic Latin U+0020-U+007E. U+038B, U+038D, U+03A2 are unassigned. 9/9 Greek typography: U+00AB, U+00BB, U+037E, U+0384, U+0385, U+2019, U+2013, U+2014, U+2026. Non-space glyphs additionally checked for visible canvas rendering by tools/test-frame-browser.mjs.",
+  "note": "User-selectable reading preference; no claim of clinical effectiveness."
+}

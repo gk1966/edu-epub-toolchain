@@ -1,0 +1,35 @@
+{
+  "root": "%USERPROFILE%\\AppData\\Local\\Temp\\edu-round4-release-eoXjH0",
+  "artifacts": [
+    {
+      "file": "epub-creator-v0.6.0.zip",
+      "sha256": "8bf02bd4c0f6ca849069a8e4154cc0f43ea776e08d180c58ceace6fc1c67f94d",
+      "entries": 80,
+      "sourceFilesCompared": 79,
+      "classicBundles": [
+        "app.bundle.js",
+        "fonts.bundle.js"
+      ],
+      "moduleScripts": 0
+    },
+    {
+      "file": "ebook-reader-v1.2.0.zip",
+      "sha256": "cc727ef67919ba30b4b9e41b59e9ec9322227be5df618271f5085f287518f2b3",
+      "entries": 91,
+      "sourceFilesCompared": 90,
+      "classicBundles": [
+        "app.bundle.js",
+        "fonts.bundle.js"
+      ],
+      "moduleScripts": 0,
+      "epubSha256": "f55567506b05992fc089f73c025e32febc999bcee710367deef8699372bdebab"
+    },
+    {
+      "file": "sp-hybridization-v1.1.0.zip",
+      "sha256": "94c3b78f78290c78f50b8153c8f043df08c797e4df0bc3776bd83cd13171389d",
+      "entries": 60,
+      "sourceFilesCompared": 59,
+      "epubSha256": "f55567506b05992fc089f73c025e32febc999bcee710367deef8699372bdebab"
+    }
+  ]
+}

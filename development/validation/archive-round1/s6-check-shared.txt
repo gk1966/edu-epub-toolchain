@@ -1,0 +1,5 @@
+
+> edu-epub-toolchain@0.6.0 check-shared
+> node tools/sync-shared.mjs --check
+
+Shared modules match.
