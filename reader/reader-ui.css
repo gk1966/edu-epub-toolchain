@@ -1,0 +1,12 @@
+@font-face{font-family:Atkinson;src:url('./shared/fonts/AtkinsonHyperlegible-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+.reader-actions{margin:0;padding:.5rem 1rem;background:#fff;border-bottom:1px solid #53635c}
+.speech-extra label{display:block;margin:.75rem 0}.speech-extra select{max-width:100%}
+.spoken-sentence{background:#fff28a;color:#111;line-height:1.7}.spoken-sentence:empty{display:none}
+.ai-output{white-space:pre-wrap}.ai-output:not(:empty){border:2px solid #31574b;padding:1rem}
+.text-viewer,.pdf-text{word-spacing:var(--reader-word-spacing,0)}
+.toast{pointer-events:none;bottom:auto;top:1rem;max-width:90vw}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #005fcc;outline-offset:3px}
+.upload-button,.primary-action{font:inherit;cursor:pointer}
+.edu-dialog dt{font-weight:bold}.edu-dialog dd{margin-bottom:1rem}
+@media(max-width:860px){.topbar{position:static}.toolbar{flex-wrap:wrap}.reader-actions{gap:.4rem}}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important}.spoken-sentence{border:2px solid Highlight}}

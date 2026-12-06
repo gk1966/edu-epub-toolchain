@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Edu Ebook Reader"
+abstract: >-
+  A DRM-free, local-first progressive web app for reading educational books
+  (EPUB 3 with interactive 3D content, PDF, DOCX, ODT, FB2, CBZ, Markdown,
+  HTML, TXT). It runs by double-clicking index.html (file://), with no
+  installation and no server; an optional local Node.js server adds PWA
+  installation and a proxy for some AI providers. Version 1.2.0 adds a step-by-step beginner guide, full keyboard
+  operation with documented shortcuts, accessibility settings (contrast
+  themes, OpenDyslexic font with Greek letters, text and paragraph spacing,
+  reduced motion) applied inside the book with the reading position kept,
+  complete read-aloud with sentence highlighting, and optional,
+  consent-based AI reading help (explain, summarize, simplify) with
+  user-supplied keys (Google Gemini, OpenRouter, Groq, Mistral AI) or a local
+  model (Ollama). Books are rendered locally and are not copied into browser
+  storage; notes, settings and keys are kept on the user's device. Text leaves
+  the device only when the user approves an AI request (the previewed passage
+  and the key go to the chosen provider) or chooses an online read-aloud voice.
+type: software
+authors:
+  - family-names: Korakakis
+    given-names: Georgios
+    orcid: "https://orcid.org/0009-0005-0042-6348"
+    affiliation: "Department of Graphic Design and Visual Communication, School of Applied Arts and Culture, University of West Attica"
+version: "1.2.0"
+date-released: "2026-12-06"
+doi: "10.5281/zenodo.24889426"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24889426"
+    description: "Version DOI of Edu Ebook Reader 1.2.0"
+  - type: doi
+    value: "10.5281/zenodo.21322911"
+    description: "Concept DOI (all versions)"
+license: MIT
+repository-code: "https://github.com/gk1966/edu-epub-toolchain"
+url: "https://github.com/gk1966/edu-epub-toolchain"
+keywords:
+  - EPUB 3
+  - open educational resources
+  - progressive web app
+  - WebGL
+  - 3D visualization
+  - chemistry education
+  - accessibility
+  - WCAG 2.2
+  - read aloud
+  - dyslexia
+  - DRM-free
+  - generative AI
+  - bring your own key
+  - privacy by design
+references:
+  - type: software
+    title: "Edu Ebook Reader"
+    version: "1.1.2"
+    date-released: "2026-11-18"
+    authors:
+      - family-names: Korakakis
+        given-names: Georgios
+        orcid: "https://orcid.org/0009-0005-0042-6348"
+    doi: "10.5281/zenodo.24354140"
+    notes: "Previous version; this release is a new version of it."
+  - type: data
+    title: "sp Hybridization in Ethyne: Interactive Chemistry EPUB 3 Demonstration"
+    version: "1.1.0"
+    authors:
+      - family-names: Korakakis
+        given-names: Georgios
+        orcid: "https://orcid.org/0009-0005-0042-6348"
+    doi: "10.5281/zenodo.24889427"
+    notes: "Demonstration book bundled with this release (CC BY-NC 4.0)."

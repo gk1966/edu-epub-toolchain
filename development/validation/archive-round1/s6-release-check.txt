@@ -1,0 +1,27 @@
+
+> edu-epub-toolchain@0.6.0 check:release
+> node tools/release-check.mjs
+
+[
+  {
+    "dir": "epub-creator",
+    "version": "0.6.0",
+    "license": "MIT",
+    "metadata": "passed",
+    "i18n": "passed"
+  },
+  {
+    "dir": "ebook-reader",
+    "version": "1.2.0",
+    "license": "MIT",
+    "metadata": "passed",
+    "i18n": "passed"
+  },
+  {
+    "dir": "sp-hybridization",
+    "version": "1.1.0",
+    "license": "CC-BY-NC-4.0",
+    "metadata": "passed",
+    "i18n": "viewer/quiz checked by EPUB tests"
+  }
+]

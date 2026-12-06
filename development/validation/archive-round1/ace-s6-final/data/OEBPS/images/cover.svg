@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" role="img" aria-labelledby="title desc">
+  <title id="title">sp Hybridization in Ethyne</title>
+  <desc id="desc">A linear H-C-C-H molecule with sigma and pi orbital layers.</desc>
+  <rect width="1200" height="1600" fill="#f7faf7"/>
+  <rect x="86" y="92" width="1028" height="1416" rx="38" fill="#ffffff" stroke="#1f6f68" stroke-width="8"/>
+  <text x="150" y="230" font-family="Arial, sans-serif" font-size="78" font-weight="800" fill="#17231f">sp Hybridization</text>
+  <text x="150" y="318" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="#1f6f68">in Ethyne (C2H2)</text>
+  <line x1="250" y1="780" x2="950" y2="780" stroke="#17231f" stroke-width="18" stroke-linecap="round"/>
+  <line x1="465" y1="724" x2="735" y2="724" stroke="#d7503f" stroke-width="16" stroke-linecap="round" opacity="0.86"/>
+  <line x1="465" y1="836" x2="735" y2="836" stroke="#3268a8" stroke-width="16" stroke-linecap="round" opacity="0.86"/>
+  <circle cx="410" cy="780" r="62" fill="#232a2a"/>
+  <circle cx="790" cy="780" r="62" fill="#232a2a"/>
+  <circle cx="250" cy="780" r="36" fill="#f2f2f2" stroke="#232a2a" stroke-width="10"/>
+  <circle cx="950" cy="780" r="36" fill="#f2f2f2" stroke="#232a2a" stroke-width="10"/>
+  <text x="380" y="803" font-family="Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">C</text>
+  <text x="760" y="803" font-family="Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">C</text>
+  <text x="230" y="799" font-family="Arial, sans-serif" font-size="48" font-weight="800" fill="#232a2a">H</text>
+  <text x="930" y="799" font-family="Arial, sans-serif" font-size="48" font-weight="800" fill="#232a2a">H</text>
+  <text x="150" y="1110" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#17231f">Interactive 3D EPUB module</text>
+  <text x="150" y="1180" font-family="Arial, sans-serif" font-size="30" fill="#4d5b55">Orbital formation, sigma/pi bonding, videos and quizzes</text>
+  <text x="150" y="1360" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#17231f">Georgios Korakakis</text>
+  <text x="150" y="1406" font-family="Arial, sans-serif" font-size="24" fill="#4d5b55">[affiliation withheld for peer review]</text>
+</svg>

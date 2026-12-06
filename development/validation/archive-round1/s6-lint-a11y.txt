@@ -1,0 +1,31 @@
+
+> edu-epub-toolchain@0.6.0 lint:a11y
+> node --test tests/dom/
+
+✔ axe: initial Creator has no machine-detectable WCAG A/AA violations (541.3096ms)
+✔ axe: all six beginner guide states, keyboard focus and Escape return (1543.6771ms)
+✔ axe: provider wizard steps, consent preview and accessibility settings (1347.3441ms)
+✔ file controls are real buttons; tabs handle Arrow/Home/End and language changes html lang (78.299ms)
+✔ malicious imported and pasted HTML cannot execute in the Creator origin (55.4231ms)
+✔ image alt errors block export and content edits clear conformance attestation (49.3694ms)
+✔ axe: Reader initial state, real file buttons and bilingual interface (312.7033ms)
+✔ axe: all four Reader beginner guide steps and Escape restores focus (586.4855ms)
+✔ first Reader launch automatically opens the beginner guide (31.3646ms)
+✔ axe: Reader shortcuts, settings and AI help dialogs; settings update book state (441.1794ms)
+✔ Reader navigation, TOC, search, bookmarks and notes retain v1.1.2 behavior on the packaged EPUB (1448.6275ms)
+✔ Reader shortcuts ignore editable controls and dialogs and reach navigation/search/bookmarks (27.2811ms)
+✔ TTS bridge reads all DOM text, highlights across markup and clears without destroying links (26.7521ms)
+✔ opaque-origin bridge accepts messages only from current frame and embeds a safe fragment (20.8913ms)
+✔ AI help previews only the chosen passage, cancels without network, and displays plain text (146.1274ms)
+✔ Reader continues to open supplied text, Markdown, HTML, FB2, ODT and CBZ samples (56.096ms)
+✔ Reader keeps PDF and CBZ page navigation bounded (31.0838ms)
+✔ Delete local Reader data erases legacy positions, learning and keys while preserving unrelated storage (24.8881ms)
+✔ notes export contains learning records and no stored API keys (21.3621ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7559.3896

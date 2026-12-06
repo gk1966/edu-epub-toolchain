@@ -1,0 +1,385 @@
+{
+  "@type": "earl:report",
+  "@context": "http://daisy.github.io/ace/ace-report-1.0.jsonld",
+  "dct:title": "Ace Report",
+  "dct:description": "Report on automated accessibility checks for EPUB",
+  "dct:date": "5/12/2026, 11:48:01 π.μ.",
+  "earl:assertedBy": {
+    "@type": "earl:software",
+    "doap:name": "DAISY Ace",
+    "doap:description": "DAISY Accessibility Checker for EPUB",
+    "doap:homepage": "http://daisy.github.io/ace",
+    "doap:created": "2017-07-01",
+    "doap:release": {
+      "doap:revision": "1.4.6"
+    }
+  },
+  "outlines": {
+    "toc": "<ol xmlns=\"http://www.w3.org/1999/xhtml\"><li>Title</li><li>How to use this book</li><li>Conceptual Foundations</li><li>Ethyne Structure and 3D Model</li><li>From Atomic Orbitals to sp Hybrids</li><li>sp Hybrid Orbitals in 3D</li><li>Video Observations</li><li>Bonding in Ethyne</li><li>Pi Bonds and Symmetry Planes</li><li>Complete Sigma/Pi Explorer</li><li>Interactive Quiz</li><li>Accessibility and References</li></ol>",
+    "headings": "<ul><li><span class=\"toc-h1\">sp Hybridization in Ethyne (C2H2)</span><ul><li><span class=\"toc-h2\">Creator</span><li><span class=\"toc-h2\">Module route</span></li></ul></li><li><span class=\"toc-h1\">How to use this book</span><ul><li><span class=\"toc-h2\">Χρήση του μοντέλου</span></li></ul></li><li><span class=\"toc-h1\">Conceptual Foundations</span><ul><li><span class=\"toc-h2\">What the model explains</span><li><span class=\"toc-h2\">What to remember</span><li><span class=\"toc-h2\">Learning objectives</span></li></ul></li><li><span class=\"toc-h1\">From Atomic Orbitals to sp Hybrids</span><ul><li><span class=\"toc-h2\">Orbital inventory for one carbon</span><li><span class=\"toc-h2\">Energy note</span></li></ul></li><li><span class=\"toc-h1\">Video Observations</span><ul><li><span class=\"toc-h2\">sp hybridization overview</span><li><span class=\"toc-h2\">Energy and orbital character</span></li></ul></li><li><span class=\"toc-h1\">Bonding in Ethyne</span><ul><li><span class=\"toc-h2\">The C≡C triple bond</span><li><span class=\"toc-h2\">Why this is visually difficult</span></li></ul></li><li><span class=\"toc-h1\">Interactive Quiz</span><ul><li><span class=\"toc-h2\">Question 1</span><li><span class=\"toc-h2\">Question 2</span><li><span class=\"toc-h2\">Question 3</span><li><span class=\"toc-h2\">Question 4</span><li><span class=\"toc-h2\">Question 5</span><li><span class=\"toc-h2\">Question 6</span><li><span class=\"toc-h2\">Question 7</span><li><span class=\"toc-h2\">Question 8</span></li></ul></li><li><span class=\"toc-h1\">Accessibility and References</span><ul><li><span class=\"toc-h2\">Accessibility design</span><li><span class=\"toc-h2\">DRM note</span><li><span class=\"toc-h2\">License</span><li><span class=\"toc-h2\">References</span></li></ul></li><li><span class=\"toc-h1\">Linear ethyne structure</span><ul><li><span class=\"toc-h2\">Reading the views</span><li><span class=\"toc-h2\">Σύντομη περιγραφή</span></li></ul></li><li><span class=\"toc-h1\">sp orbital geometry</span><ul><li><span class=\"toc-h2\">Reading the views</span><li><span class=\"toc-h2\">Σύντομη περιγραφή</span></li></ul></li><li><span class=\"toc-h1\">Axes and pi symmetry</span><ul><li><span class=\"toc-h2\">Reading the views</span><li><span class=\"toc-h2\">Σύντομη περιγραφή</span></li></ul></li><li><span class=\"toc-h1\">Complete sigma and pi bonding</span><ul><li><span class=\"toc-h2\">Reading the views</span><li><span class=\"toc-h2\">Σύντομη περιγραφή</span></li></ul></li><li><span class=\"toc-h1\">Contents</span><ul><li><span class=\"toc-h2\">Landmarks</span><li><span class=\"toc-h2\">Text alternatives to 3D</span></li></ul></li></ul>",
+    "html": "<ol><li></li></ol>"
+  },
+  "data": {
+    "images": [
+      {
+        "src": "OEBPS/images/cover.svg",
+        "alt": "Cover diagram showing a linear H-C-C-H molecule with sigma and pi orbital layers.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" class=\"cover\" src=\"../images/cover.svg\" alt=\"Cover diagram showing a linear H-C-C-H molecule with sigma and pi orbital layers.\" />",
+        "location": "chapters/00-title.xhtml#epubcfi(/4/8)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-linear.svg",
+        "alt": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-linear.svg\" alt=\"Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.\" />",
+        "figcaption": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "location": "chapters/02-ethyne-structure-3d-fallback.xhtml#epubcfi(/4/2/12/2)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-pi.svg",
+        "alt": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-pi.svg\" alt=\"End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.\" />",
+        "figcaption": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "location": "chapters/02-ethyne-structure-3d-fallback.xhtml#epubcfi(/4/2/14/2)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-linear.svg",
+        "alt": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-linear.svg\" alt=\"Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.\" />",
+        "figcaption": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "location": "chapters/04-sp-orbital-viewer-fallback.xhtml#epubcfi(/4/2/12/2)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-pi.svg",
+        "alt": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-pi.svg\" alt=\"End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.\" />",
+        "figcaption": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "location": "chapters/04-sp-orbital-viewer-fallback.xhtml#epubcfi(/4/2/14/2)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-linear.svg",
+        "alt": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-linear.svg\" alt=\"Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.\" />",
+        "figcaption": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "location": "chapters/06-axes-pi-symmetry-fallback.xhtml#epubcfi(/4/2/12/2)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-pi.svg",
+        "alt": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-pi.svg\" alt=\"End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.\" />",
+        "figcaption": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "location": "chapters/06-axes-pi-symmetry-fallback.xhtml#epubcfi(/4/2/14/2)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-linear.svg",
+        "alt": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-linear.svg\" alt=\"Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.\" />",
+        "figcaption": "Side schematic: H–C≡C–H in a straight line, with a 180 degree H–C–C angle.",
+        "location": "chapters/07-complete-sigma-pi-explorer-fallback.xhtml#epubcfi(/4/2/12/2)"
+      },
+      {
+        "src": "OEBPS/images/ethyne-pi.svg",
+        "alt": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "role": null,
+        "html": "<img xmlns=\"http://www.w3.org/1999/xhtml\" src=\"../images/ethyne-pi.svg\" alt=\"End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.\" />",
+        "figcaption": "End-on schematic: two perpendicular pi orbital planes cross at the carbon–carbon axis; the nuclei overlap in this projection.",
+        "location": "chapters/07-complete-sigma-pi-explorer-fallback.xhtml#epubcfi(/4/2/14/2)"
+      }
+    ],
+    "videos": [
+      {
+        "controls": true,
+        "html": "<video xmlns=\"http://www.w3.org/1999/xhtml\" controls=\"controls\" preload=\"metadata\" aria-label=\"sp hybridization overview\" aria-describedby=\"video-description-0\">\n    <source src=\"../media/sp-overview.mp4\" type=\"video/mp4\" />\n    Your reader does not support embedded MP4 video.\n  </video>",
+        "tracks": [],
+        "src": [
+          {
+            "src": "OEBPS/media/sp-overview.mp4",
+            "type": "video/mp4",
+            "path": "%USERPROFILE%\\AppData\\Local\\Temp\\tmp-3504-6B86a0J5E6Dc\\OEBPS\\media\\sp-overview.mp4"
+          }
+        ],
+        "location": "chapters/04-videos.xhtml#epubcfi(/4/8/4)"
+      },
+      {
+        "controls": true,
+        "html": "<video xmlns=\"http://www.w3.org/1999/xhtml\" controls=\"controls\" preload=\"metadata\" aria-label=\"Energy and orbital character\" aria-describedby=\"video-description-1\">\n    <source src=\"../media/sp-energy.mp4\" type=\"video/mp4\" />\n    Your reader does not support embedded MP4 video.\n  </video>",
+        "tracks": [],
+        "src": [
+          {
+            "src": "OEBPS/media/sp-energy.mp4",
+            "type": "video/mp4",
+            "path": "%USERPROFILE%\\AppData\\Local\\Temp\\tmp-3504-6B86a0J5E6Dc\\OEBPS\\media\\sp-energy.mp4"
+          }
+        ],
+        "location": "chapters/04-videos.xhtml#epubcfi(/4/10/4)"
+      }
+    ],
+    "scripts": [
+      {
+        "cfi": "/4/30",
+        "type": "text/javascript"
+      }
+    ]
+  },
+  "properties": {
+    "hasManifestFallbacks": true,
+    "hasBindings": false,
+    "hasSVGContentDocuments": false,
+    "hasFormElements": true,
+    "hasMathML": false,
+    "hasPageBreaks": false
+  },
+  "earl:testSubject": {
+    "url": "..\\..\\sp-hybridization\\dist\\demo-sp-hybridization-v1.1.0.epub",
+    "metadata": {
+      "dc:identifier": "urn:uuid:3f9488df-add6-5d43-81d0-62517446ed9b",
+      "dc:title": "sp Hybridization in Ethyne",
+      "dc:language": "en",
+      "dc:creator": "Georgios Korakakis",
+      "dc:rights": "CC BY-NC 4.0",
+      "dc:subject": [
+        "Chemistry education",
+        "sp hybridization",
+        "Ethyne"
+      ],
+      "dcterms:modified": "2026-12-05T00:00:00Z",
+      "schema:accessMode": [
+        "textual",
+        "visual",
+        "auditory"
+      ],
+      "schema:accessModeSufficient": "textual,visual,auditory",
+      "schema:accessibilityFeature": [
+        "structuralNavigation",
+        "tableOfContents",
+        "readingOrder",
+        "alternativeText",
+        "longDescription",
+        "displayTransformability"
+      ],
+      "schema:accessibilityHazard": [
+        "motionSimulation",
+        "unknownFlashingHazard",
+        "unknownSoundHazard"
+      ],
+      "schema:accessibilitySummary": "Version 1.1.0 adds keyboard-focused 3D controls, motion pause, reduced-motion support, long descriptions and schematic diagrams for all four models, landmarks and a beginner guide. Text alternatives explain 3D geometry. The two original videos have instructional descriptions, not verified transcripts or captions. Their audio and flashing hazards require review. Full textual sufficiency and WCAG/EPUB Accessibility conformance have not been attested. Third-party viewer dialogs and all media require manual assistive-technology testing."
+    },
+    "links": {},
+    "epubVersion": "3.0"
+  },
+  "a11y-metadata": {
+    "missing": [
+      "a11y:certifiedBy",
+      "a11y:certifierCredential",
+      "a11y:certifierReport",
+      "dcterms:conformsTo"
+    ],
+    "empty": [],
+    "present": [
+      "schema:accessMode",
+      "schema:accessibilityFeature",
+      "schema:accessibilityHazard",
+      "schema:accessibilitySummary",
+      "schema:accessModeSufficient"
+    ]
+  },
+  "assertions": [
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "fail"
+      },
+      "assertions": [
+        {
+          "@type": "earl:assertion",
+          "earl:result": {
+            "earl:outcome": "fail",
+            "dct:description": "TOC must match the publication reading order (interactive/02-ethyne-structure-3d.html [id!?])"
+          },
+          "earl:assertedBy": "Ace",
+          "earl:mode": "automatic",
+          "earl:test": {
+            "earl:impact": "serious",
+            "dct:title": "epub-toc-order",
+            "dct:description": "Ensures the publication TOC is ordered (interactive/02-ethyne-structure-3d.html [id!?])",
+            "help": {
+              "url": "http://kb.daisy.org/publishing/docs/navigation/toc.html",
+              "dct:title": "Table of Contents",
+              "dct:description": "Order the Table Of Contents items (interactive/02-ethyne-structure-3d.html [id!?])"
+            },
+            "rulesetTags": [
+              "EPUB"
+            ]
+          }
+        }
+      ],
+      "earl:testSubject": {
+        "url": "/OEBPS\\nav.xhtml"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "OEBPS\\package.opf",
+        "dct:title": "sp Hybridization in Ethyne"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/00-title.xhtml",
+        "dct:title": "sp Hybridization in Ethyne"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/00-how-to-use.xhtml",
+        "dct:title": "How to use this book"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/01-foundations.xhtml",
+        "dct:title": "Conceptual Foundations"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/02-sp-orbitals.xhtml",
+        "dct:title": "From Atomic Orbitals to sp Hybrids"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/04-videos.xhtml",
+        "dct:title": "Video Observations"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/03-ethyne-bonding.xhtml",
+        "dct:title": "Bonding in Ethyne"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/09-quiz.xhtml",
+        "dct:title": "Interactive Quiz"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/10-accessibility-references.xhtml",
+        "dct:title": "Accessibility and References"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/02-ethyne-structure-3d-fallback.xhtml",
+        "dct:title": "Linear ethyne structure"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/04-sp-orbital-viewer-fallback.xhtml",
+        "dct:title": "sp orbital geometry"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/06-axes-pi-symmetry-fallback.xhtml",
+        "dct:title": "Axes and pi symmetry"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "chapters/07-complete-sigma-pi-explorer-fallback.xhtml",
+        "dct:title": "Complete sigma and pi bonding"
+      }
+    },
+    {
+      "@type": "earl:assertion",
+      "earl:result": {
+        "earl:outcome": "pass"
+      },
+      "assertions": [],
+      "earl:testSubject": {
+        "url": "nav.xhtml",
+        "dct:title": "Navigation"
+      }
+    }
+  ],
+  "earl:result": {
+    "earl:outcome": "fail"
+  }
+}

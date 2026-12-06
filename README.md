@@ -1,21 +1,29 @@
 # Edu EPUB Toolchain
 
-**Creator** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21322782.svg)](https://doi.org/10.5281/zenodo.21322782) · **Reader** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21322911.svg)](https://doi.org/10.5281/zenodo.21322911) · **Demo** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21322985.svg)](https://doi.org/10.5281/zenodo.21322985) · **GLB Lab** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24002735.svg)](https://doi.org/10.5281/zenodo.24002735)
+**Creator** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21322781.svg)](https://doi.org/10.5281/zenodo.21322781) · **Reader** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21322911.svg)](https://doi.org/10.5281/zenodo.21322911) · **Demo** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21322984.svg)](https://doi.org/10.5281/zenodo.21322984) · **GLB Lab** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24002734.svg)](https://doi.org/10.5281/zenodo.24002734)
 
 A local-first, DRM-free EPUB 3 toolchain for authoring and reading interactive,
 accessible educational publications with embedded WebGL/Babylon.js 3D content.
 
-| Component | Folder | Version | License | What it is |
-|---|---|---|---|---|
-| Edu EPUB Creator | [`creator/`](creator/) | 0.5.4 | MIT | Browser-based authoring tool: visual/XHTML/preview editing, reusable learning blocks, Word/Markdown/EPUB/HTML import, and structured EPUB 3 export with navigation and accessibility metadata |
-| Edu Ebook Reader | [`reader/`](reader/) | 1.1.2 | MIT | Installable PWA reader for EPUB 3 with scripting/WebGL support, plus PDF, TXT, MD, HTML, CBZ, DOCX, ODT and FB2 display; accessible interface (skip link, live announcements, focus management, accessibility-metadata panel); refuses DRM-protected files and respects PDF permission flags |
-| Demo module | [`demo/`](demo/) | 1.0.2 | CC BY-NC 4.0 | Interactive chemistry EPUB 3 on sp hybridization in ethyne: 3D molecular/orbital viewers, video and self-check quiz |
-| GLB Lab | [`glb-lab/`](glb-lab/) | 0.2.0 | MIT | Offline browser check of 3D glTF/GLB models: software-generated part names, text modelled as geometry, part descriptions, contrast of role colours, and colour differences under simulated colour vision deficiency, with a self-test against published reference data |
+The badges above are **concept DOIs**: each one always leads to the latest version on Zenodo.
 
-The applications use no app accounts, analytics, or book-upload service; local files remain in the browser. The hosting provider may retain ordinary server logs. PWA
-installation requires HTTPS, or localhost during development; opening the apps from
-`file://` does not install them. The Reader does not remove or bypass DRM and is
-intended for original, open or otherwise permitted educational materials.
+| Component | Folder | Version | Version DOI | License | What it is |
+|---|---|---|---|---|---|
+| Edu EPUB Creator | [`creator/`](creator/) | 0.6.0 | [10.5281/zenodo.24889397](https://doi.org/10.5281/zenodo.24889397) | MIT | Browser-based authoring tool for accessible, interactive EPUB 3: beginner guide, visual/XHTML/preview editing, reusable learning blocks, Word/Markdown/EPUB/HTML import, accessibility settings and metadata, pre-export check, optional AI suggestions with the user's own key |
+| Edu Ebook Reader | [`reader/`](reader/) | 1.2.0 | [10.5281/zenodo.24889426](https://doi.org/10.5281/zenodo.24889426) | MIT | Reader for EPUB 3 with scripting/WebGL support, plus PDF, DOCX, ODT, FB2, CBZ, Markdown, HTML and TXT; beginner guide, full keyboard operation, accessibility settings, read-aloud, optional AI reading help with the user's own key; refuses DRM-protected files and respects PDF permission flags |
+| Demo module | [`demo/`](demo/) | 1.1.0 | [10.5281/zenodo.24889427](https://doi.org/10.5281/zenodo.24889427) | CC BY-NC 4.0 | Interactive chemistry EPUB 3 on sp hybridization in ethyne: four 3D molecular/orbital viewers, videos, self-check quiz and text alternatives |
+| GLB Lab | [`glb-lab/`](glb-lab/) | 0.2.0 | [10.5281/zenodo.24002735](https://doi.org/10.5281/zenodo.24002735) | MIT | Offline browser check of 3D glTF/GLB models: software-generated part names, text modelled as geometry, part descriptions, contrast of role colours, and colour differences under simulated colour vision deficiency, with a self-test against published reference data |
+
+## Using the applications
+
+- **Online, no installation:** [Reader](https://gk1966.github.io/edu-epub-toolchain/reader/) · [Creator](https://gk1966.github.io/edu-epub-toolchain/creator/). From these HTTPS pages the applications can also be installed as apps.
+- **On your own computer:** download the ZIP from Zenodo (version DOIs above), extract the whole folder and double-click `index.html`. No Node.js, server or build step is needed. Node.js 22 or newer is needed only for the optional local server (`start-windows.cmd`) and for development.
+
+Books and documents are opened locally in the browser; the applications have no accounts, analytics or book-upload service. Text leaves the device only if the user approves an optional AI request (the previewed passage and the user's own key go to the chosen provider) or chooses an online read-aloud voice. The hosting provider of the online pages may retain ordinary server logs. The Reader does not remove or bypass DRM: EPUB files with DRM markers (Adobe ADEPT, Readium LCP, Apple FairPlay, encrypted content) and password-protected PDFs are refused, and PDF permission flags are respected. It is intended for original, open or otherwise permitted educational materials.
+
+## Development and tests
+
+[`development/`](development/) is the development workspace from which the three releases were built: the application sources, the shared modules, the automated tests, the build and packaging tools, the article-support texts and the validation records ([`development/RELEASE_VALIDATION.md`](development/RELEASE_VALIDATION.md)). See [`development/README.md`](development/README.md) for the commands. Local file paths in the validation records were replaced with `<workspace>` and `%USERPROFILE%`.
 
 ## Supplementary material of the accessibility article
 
@@ -23,12 +31,7 @@ intended for original, open or otherwise permitted educational materials.
 
 ## Verification and conformance
 
-The Creator includes 57 static smoke checks and eight focused preview-security
-checks. The revised demonstration package contains an EPUB navigation document,
-an NCX fallback, Dublin Core rights information, schema.org accessibility metadata
-and scripted-item declarations. These checks support technical verification of the
-artifact; they are not evidence of learning effectiveness. Run the exported book
-through the official EPUBCheck tool before claiming formal EPUB conformance.
+The release workspace runs 179 automated tests (0 failures) and 37 DOM accessibility tests, double-click (`file://`) checks of both applications in a headless browser, and a secret scan of the archives; the results are recorded in [`development/RELEASE_VALIDATION.md`](development/RELEASE_VALIDATION.md). These checks support technical verification; they are not evidence of learning effectiveness and do not certify WCAG or EPUB accessibility conformance. Run exported books through the official EPUBCheck tool before claiming formal EPUB conformance.
 
 ## Author
 
@@ -39,9 +42,10 @@ ORCID: [0009-0005-0042-6348](https://orcid.org/0009-0005-0042-6348)
 ## Citation
 
 Each component carries its own `CITATION.cff` and an archived release with DOI on
-Zenodo. Please cite the component you use.
+Zenodo. Please cite the exact version you use (version DOI in the table above).
 
 ## License
 
 Application code is released under the MIT License (see each component's LICENSE).
 The demo module's educational content is CC BY-NC 4.0 (see `demo/LICENSE`).
+Third-party components keep their own licences (see each component's `THIRD_PARTY_LICENSES.md`).

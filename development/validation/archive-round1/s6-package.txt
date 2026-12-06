@@ -1,0 +1,20 @@
+[
+  {
+    "name": "epub-creator-v0.6.0.zip",
+    "sha256": "f6c3b244c480f1ba54dfb83317ce43e455b822d13e54d26d130e43ca632a1bfc",
+    "files": 78,
+    "size": 406636
+  },
+  {
+    "name": "ebook-reader-v1.2.0.zip",
+    "sha256": "a40e568740dd988dc1defb5d21afbf85e1d284c01477e941255534e45bd3ea94",
+    "files": 86,
+    "size": 9176561
+  },
+  {
+    "name": "sp-hybridization-v1.1.0.zip",
+    "sha256": "3b436999c549124d185714bdd472bd0fecf26d23833fc8a17fd2c696230c5a6a",
+    "files": 67,
+    "size": 8070900
+  }
+]

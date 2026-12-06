@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en" prefix="schema: http://schema.org/ a11y: http://www.idpf.org/epub/vocab/package/a11y/#">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="bookid">urn:uuid:3f9488df-add6-5d43-81d0-62517446ed9b</dc:identifier>
+    <dc:title>sp Hybridization in Ethyne</dc:title>
+    <dc:language>en</dc:language>
+    <dc:creator>Georgios Korakakis</dc:creator>
+    <dc:rights>CC BY-NC 4.0</dc:rights>
+    <dc:subject>Chemistry education</dc:subject>
+    <dc:subject>sp hybridization</dc:subject>
+    <dc:subject>Ethyne</dc:subject>
+    <meta property="dcterms:modified">2026-12-05T00:00:00Z</meta>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessMode">visual</meta>
+    <meta property="schema:accessMode">auditory</meta>
+    <meta property="schema:accessModeSufficient">textual,visual,auditory</meta>
+    <meta property="schema:accessibilityFeature">structuralNavigation</meta>
+    <meta property="schema:accessibilityFeature">tableOfContents</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityFeature">alternativeText</meta>
+    <meta property="schema:accessibilityFeature">longDescription</meta>
+    <meta property="schema:accessibilityFeature">displayTransformability</meta>
+    <meta property="schema:accessibilityFeature">ARIA</meta>
+    <meta property="schema:accessibilityHazard">motionSimulation</meta>
+    <meta property="schema:accessibilityHazard">unknownFlashingHazard</meta>
+    <meta property="schema:accessibilityHazard">unknownSoundHazard</meta>
+    <meta property="schema:accessibilitySummary">Version 1.1.0 adds keyboard-focused 3D controls, keyboard-operable orbital and symmetry toggles, named controls, motion pause, reduced-motion support, long descriptions and schematic diagrams for all four models, landmarks and a beginner guide. Text alternatives explain 3D geometry. The two original videos have instructional descriptions, not verified transcripts or captions. Their audio and flashing hazards require review. Full textual sufficiency and WCAG/EPUB Accessibility conformance have not been attested. Third-party viewer dialogs and all media require manual assistive-technology testing.</meta>
+  </metadata>
+  <manifest>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav" />
+    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml" />
+    <item id="style" href="styles/ebook.css" media-type="text/css" />
+    <item id="cover" href="images/cover.svg" media-type="image/svg+xml" properties="cover-image" />
+    <item id="babylon" href="scripts/babylon.js" media-type="text/javascript" />
+    <item id="babylon-loaders" href="scripts/babylonjs.loaders.min.js" media-type="text/javascript" />
+    <item id="babylon-license" href="licenses/BabylonJS-LICENSE.txt" media-type="text/plain" />
+    <item id="babylon-notice" href="licenses/BabylonJS-NOTICE.txt" media-type="text/plain" />
+    <item id="video-overview" href="media/sp-overview.mp4" media-type="video/mp4" />
+    <item id="video-energy" href="media/sp-energy.mp4" media-type="video/mp4" />
+    <item id="item00" href="chapters/00-title.xhtml" media-type="application/xhtml+xml" />
+    <item id="item01" href="chapters/01-foundations.xhtml" media-type="application/xhtml+xml" />
+    <item id="item02" href="interactive/02-ethyne-structure-3d.html" media-type="text/html" fallback="fallback02" />
+    <item id="fallback02" href="chapters/02-ethyne-structure-3d-fallback.xhtml" media-type="application/xhtml+xml" />
+    <item id="item03" href="chapters/02-sp-orbitals.xhtml" media-type="application/xhtml+xml" />
+    <item id="item04" href="interactive/04-sp-orbital-viewer.html" media-type="text/html" fallback="fallback04" />
+    <item id="fallback04" href="chapters/04-sp-orbital-viewer-fallback.xhtml" media-type="application/xhtml+xml" />
+    <item id="item05" href="chapters/04-videos.xhtml" media-type="application/xhtml+xml" />
+    <item id="item06" href="chapters/03-ethyne-bonding.xhtml" media-type="application/xhtml+xml" />
+    <item id="item07" href="interactive/06-axes-pi-symmetry.html" media-type="text/html" fallback="fallback07" />
+    <item id="fallback07" href="chapters/06-axes-pi-symmetry-fallback.xhtml" media-type="application/xhtml+xml" />
+    <item id="item08" href="interactive/07-complete-sigma-pi-explorer.html" media-type="text/html" fallback="fallback08" />
+    <item id="fallback08" href="chapters/07-complete-sigma-pi-explorer-fallback.xhtml" media-type="application/xhtml+xml" />
+    <item id="item09" href="chapters/09-quiz.xhtml" media-type="application/xhtml+xml" properties="scripted" />
+    <item id="item10" href="chapters/10-accessibility-references.xhtml" media-type="application/xhtml+xml" />
+  <item id="how-to" href="chapters/00-how-to-use.xhtml" media-type="application/xhtml+xml"/><item id="viewer-a11y" href="scripts/viewer-a11y.js" media-type="text/javascript"/><item id="viewer-css" href="styles/viewer-a11y.css" media-type="text/css"/><item id="diagram-0" href="images/ethyne-linear.svg" media-type="image/svg+xml"/><item id="diagram-1" href="images/ethyne-pi.svg" media-type="image/svg+xml"/></manifest>
+  <spine toc="ncx">
+    <itemref idref="item00" /><itemref idref="how-to" />
+    <itemref idref="item01" />
+    <itemref idref="item02" />
+    <itemref idref="item03" />
+    <itemref idref="item04" />
+    <itemref idref="item05" />
+    <itemref idref="item06" />
+    <itemref idref="item07" />
+    <itemref idref="item08" />
+    <itemref idref="item09" />
+    <itemref idref="item10" />
+  <itemref idref="fallback02" linear="no"/><itemref idref="fallback04" linear="no"/><itemref idref="fallback07" linear="no"/><itemref idref="fallback08" linear="no"/></spine>
+</package>

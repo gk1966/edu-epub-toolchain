@@ -1,0 +1,16 @@
+{
+  "name": "edu-epub-creator",
+  "version": "0.6.0",
+  "description": "A simple local-first educational EPUB creator for interactive learning books.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tools/static-smoke-test.cjs && node tools/preview-security-test.cjs"
+  },
+  "author": "Georgios Korakakis",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

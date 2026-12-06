@@ -1,7 +1,10 @@
 {
-  "title": "Edu Ebook Reader: A DRM-free progressive web app for interactive 3D educational EPUB content",
-  "version": "1.1.2",
+  "title": "Edu Ebook Reader: A DRM-free, accessible progressive web app for interactive 3D educational EPUB content",
+  "version": "1.2.0",
   "upload_type": "software",
+  "publication_date": "2026-12-06",
+  "language": "eng",
+  "access_right": "open",
   "license": "MIT",
   "creators": [
     {
@@ -10,6 +13,8 @@
       "affiliation": "University of West Attica"
     }
   ],
+  "description": "<p>Edu Ebook Reader is a local-first, DRM-free reading application (HTML/JavaScript) for EPUB 3 books with interactive WebGL content and for PDF, DOCX, ODT, FB2, CBZ, Markdown, HTML and TXT files. The interface is in Greek and English. As in version 1.1.2, it runs by unzipping the archive and double-clicking index.html (file://) in a current Edge, Chrome or Firefox, with no installation, no Node.js and no server: the page loads one classic JavaScript bundle with embedded translations, provider settings and fonts. An optional loopback Node.js server (start-windows.cmd, Node.js 22 or newer) is needed only to install the Reader as a PWA and to reach Groq, Mistral or a local Ollama model through its proxy; in double-click mode these features show a short English and Greek message instead, and the optional AI providers that need no local proxy (Google Gemini, OpenRouter) are contacted directly from the browser.</p><p>Version 1.2.0 adds: a four-step beginner guide; keyboard-operable file opening and documented Alt-key shortcuts (the only single-character shortcut can be disabled); accessibility settings applied inside the book (high-contrast and dark themes, text size up to 200%, letter, word, line and paragraph spacing, the OpenDyslexic dyslexia reading font (SIL OFL 1.1) with Greek and Latin letters, an optional Atkinson Hyperlegible 'Latin readability' font, reduced motion), with the reading position kept when a setting changes; a beginner guide that closes as soon as a file is chosen; an optional local server with script-src-attr 'none' in its Content Security Policy and automatic port selection (4173-4182); sanitizing with the bundled DOMPurify 3.5.1; complete Web Speech read-aloud with sentence highlighting, voice and speed; erasure of keys and local data; and optional, consent-based AI reading help (explain, summarize, simplify a selected passage) through Google Gemini, OpenRouter free models, Groq, Mistral AI or a local Ollama model, using the user's own key. It bundles the sp-hybridization 1.1.0 demonstration EPUB.</p><p>Privacy: the authors operate no server and collect no data; books are rendered locally and are not copied into browser storage; notes, settings and keys are kept on the device. Text leaves the device only when the user approves an AI request (the previewed passage and the key go to the chosen provider) or chooses an online read-aloud voice. DRM-protected files are refused and PDF permission flags are respected. Automated tests (axe-core/jsdom, keyboard, formats, AI consent, server, and file:// checks in headless Chrome, Edge and Firefox) are available in the development workspace; AI providers are tested with mocked responses only; manual assistive-technology evaluation and live provider checks are pending, so full WCAG 2.2 AA conformance is not claimed.</p>",
+  "notes": "AI disclaimer: AI reading help is optional, may be inaccurate and is not professional or educational advice; answers never modify the book. Cloud providers process submitted text under their own terms (Gemini, OpenRouter and Groq require users aged 18+). Use local Ollama for classrooms and minors. Provider facts and default model IDs verified on 2026-12-05. Unknown DOI relationships are omitted. Use New version on the existing Zenodo record; add verified related DOIs when available.",
   "keywords": [
     "EPUB 3",
     "open educational resources",
@@ -18,7 +23,32 @@
     "3D visualization",
     "chemistry education",
     "accessibility",
-    "DRM-free"
+    "WCAG 2.2",
+    "read aloud",
+    "dyslexia",
+    "DRM-free",
+    "generative AI",
+    "bring your own key",
+    "privacy by design"
   ],
-  "description": "A local-first educational reading application for permitted DRM-free materials. Version 1.1 adds interface accessibility features (skip link, live section announcements, focus management, visible focus, contrast fixes, an accessibility-metadata panel) and improves EPUB 3 rendering (language and theme passed to content, full-width 3D pages, text-version fallbacks). DRM scope and sandbox are unchanged. The bundled demonstration EPUB includes a keyboard correction of its 3D viewer (5 November 2026). Version 1.1.1 respects PDF permission flags: page text is shown, searched or read aloud only when the PDF allows copying or extraction for accessibility. Version 1.1.2 keeps the attributes of each chapter's body element in the displayed document, so that publication scripts and style rules that depend on them work."
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24354140",
+      "relation": "isNewVersionOf",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/gk1966/edu-epub-toolchain",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24889427",
+      "relation": "hasPart",
+      "resource_type": "lesson",
+      "scheme": "doi"
+    }
+  ]
 }

@@ -1,0 +1,24 @@
+{
+  "tool": "Ace by DAISY",
+  "version": "1.4.6",
+  "validationDate": "2026-12-05",
+  "outcome": "fail",
+  "epubSha256": "f55567506b05992fc089f73c025e32febc999bcee710367deef8699372bdebab",
+  "rawReportSha256": "ddbe1d59480834ee54572cfe52d3011e50dc096d2dee8057a2de392375a61b06",
+  "subjectAssertions": {
+    "total": 15,
+    "passed": 14,
+    "failed": 1
+  },
+  "xhtmlDocumentsChecked": 13,
+  "violations": [
+    {
+      "subject": "/OEBPS\\nav.xhtml",
+      "outcome": "fail",
+      "rule": "epub-toc-order",
+      "impact": "serious",
+      "description": "TOC must match the publication reading order (interactive/02-ethyne-structure-3d.html [id!?])"
+    }
+  ],
+  "limitation": "Ace omits the four text/html viewer documents from its parsed reading order. The independent EPUB tests compare all primary spine targets with the TOC and NCX. This is a failing Ace run, not a conformance claim."
+}
