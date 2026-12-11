@@ -156,7 +156,11 @@ await write('OEBPS/chapters/00-how-to-use.xhtml',xhtml('How to use this book',`<
  code=must(code,"isCorrect ? 'Correct.' : 'Not quite. Read the explanation and try the model again.'",()=>"isCorrect ? q('correct') : q('retry')",'quiz: feedback');
  code=must(code,'    updateScore();\n  });',()=>'    updateScore();\n    score.textContent += " — " + q("reset"); // Quiz reset announcement\n  });','quiz: reset');
  script.textContent=code;
- await write('OEBPS/chapters/09-quiz.xhtml',new dom.window.XMLSerializer().serializeToString(d));dom.window.close();
+ // XMLSerializer writes '>' in the script as '&gt;'. Reading systems that parse the chapter as HTML
+ // (including Edu Ebook Reader) then see '=&gt;' and the whole quiz script fails. A raw '>' is valid XML.
+ const quizXml=new dom.window.XMLSerializer().serializeToString(d).replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/g,(all,open,body,close)=>{
+  const raw=body.replace(/&gt;/g,'>');if(/[<&]/.test(raw))throw new Error('build-sp-epub: quiz script needs escaping that HTML parsing cannot undo');return open+raw+close;});
+ await write('OEBPS/chapters/09-quiz.xhtml',quizXml);dom.window.close();
 }
 // Preserve the two videos and supply clearly labelled descriptions, not invented captions.
 {

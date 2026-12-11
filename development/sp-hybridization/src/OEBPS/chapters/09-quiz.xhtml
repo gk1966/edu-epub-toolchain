@@ -186,21 +186,21 @@
 </section>
 <button type="button" class="reset-quiz">Reset quiz</button>
 <script>
-(() =&gt; {
+(() => {
   let language='en';
   const words={en:{score:'Score',choose:'Choose an answer first.',correct:'Correct.',retry:'Not quite. Read the explanation and try the model again.',reset:'Quiz reset.',check:'Check answer',restart:'Reset quiz'},el:{score:'Βαθμολογία',choose:'Επιλέξτε πρώτα απάντηση.',correct:'Σωστά.',retry:'Δεν είναι σωστό. Διαβάστε την εξήγηση και δοκιμάστε ξανά.',reset:'Το κουίζ επαναφέρθηκε.',check:'Έλεγχος απάντησης',restart:'Επαναφορά κουίζ'}};
-  const q=id=&gt;words[language][id];
-  document.getElementById('quiz-language').addEventListener('change',event=&gt;{language=event.target.value;document.querySelectorAll('.check-answer').forEach(b=&gt;{b.textContent=q('check');b.lang=language;});document.querySelector('.reset-quiz').textContent=q('restart');document.querySelector('.reset-quiz').lang=language;score.lang=language;updateScore();document.querySelectorAll('.quiz-feedback').forEach(p=&gt;{p.textContent='';p.lang=language;});});
+  const q=id=>words[language][id];
+  document.getElementById('quiz-language').addEventListener('change',event=>{language=event.target.value;document.querySelectorAll('.check-answer').forEach(b=>{b.textContent=q('check');b.lang=language;});document.querySelector('.reset-quiz').textContent=q('restart');document.querySelector('.reset-quiz').lang=language;score.lang=language;updateScore();document.querySelectorAll('.quiz-feedback').forEach(p=>{p.textContent='';p.lang=language;});});
   const cards = Array.from(document.querySelectorAll('.quiz-card'));
   const score = document.getElementById('quiz-score');
   function updateScore() {
-    const correct = cards.filter((card) =&gt; card.classList.contains('correct')).length;
+    const correct = cards.filter((card) => card.classList.contains('correct')).length;
     score.textContent = `${q('score')}: ${correct} / ${cards.length}`;
   }
-  cards.forEach((card) =&gt; {
+  cards.forEach((card) => {
     const button = card.querySelector('.check-answer');
     const feedback = card.querySelector('.quiz-feedback');
-    button.addEventListener('click', () =&gt; {
+    button.addEventListener('click', () => {
       const selected = card.querySelector('input[type="radio"]:checked');
       card.classList.remove('correct', 'incorrect');
       if (!selected) {
@@ -213,10 +213,10 @@
       updateScore();
     });
   });
-  document.querySelector('.reset-quiz').addEventListener('click', () =&gt; {
-    cards.forEach((card) =&gt; {
+  document.querySelector('.reset-quiz').addEventListener('click', () => {
+    cards.forEach((card) => {
       card.classList.remove('correct', 'incorrect');
-      card.querySelectorAll('input[type="radio"]').forEach((input) =&gt; { input.checked = false; });
+      card.querySelectorAll('input[type="radio"]').forEach((input) => { input.checked = false; });
       card.querySelector('.quiz-feedback').textContent = '';
     });
     updateScore();
