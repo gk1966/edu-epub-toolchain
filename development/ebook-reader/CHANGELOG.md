@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 Beginner usability, accessibility, legal safety and optional AI. Previous version: 1.1.2 (Zenodo DOI: 10.5281/zenodo.24354140).
 
+### Corrected (11 December 2026)
+- The bundled `demo-sp-hybridization-v1.1.0.epub` is replaced by the corrected build of the same version: its title page and cover now show the author's department, school and university instead of bracketed placeholders left over from the anonymous review copy. No other content of the book changed.
+- Offline cache renamed `edu-ebook-reader-v29-1.2.0`, so installed copies fetch the corrected book. No other application file changed.
+- The files of the 1.2.0 Zenodo record were replaced within Zenodo's 30-day correction period; the DOI is unchanged. Checksums quoted in `RELEASE_VALIDATION.md` and in `validation/` refer to the build before this correction.
+
 ### Added
 - Four-step first-run **Beginner guide** (open a book, accessibility settings, read aloud, optional AI), bilingual, reopenable.
 - **Keyboard shortcuts** dialog (`?` or button): Alt+O open, Alt+T contents, Alt+F search, Alt+B bookmark, Alt+M bookmarks, Alt+←/→ previous/next; option to disable the single-character `?` shortcut; shortcuts work while focus is inside the book.

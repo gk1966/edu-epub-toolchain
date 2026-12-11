@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 Accessibility modernisation of the Babylon.js edition. Previous version: 1.0.2 (Zenodo DOI: 10.5281/zenodo.21442977).
 
+### Corrected (11 December 2026)
+- Title page and cover: the author's department, school and university (Department of Graphic Design and Visual Communication, School of Applied Arts and Culture, University of West Attica) replace bracketed placeholders left over from the anonymous review copy. The build script `tools/build-sp-epub.mjs` now applies this correction. No other content changed.
+- The files of the 1.1.0 Zenodo record were replaced within Zenodo's 30-day correction period; the DOI is unchanged. Checksums quoted in `RELEASE_VALIDATION.md` and in `validation/` refer to the build before this correction. The archived `legacy/demo-sp-hybridization-v1.0.2.epub` is kept byte-identical to the 1.0.2 release and still contains the placeholders.
+
 ### Added
 - Chapter **How to use this book** after the title page.
 - Landmarks navigation (`epub:type="landmarks"`) and links to the text versions.
