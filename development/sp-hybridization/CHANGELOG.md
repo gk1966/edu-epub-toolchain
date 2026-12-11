@@ -13,6 +13,7 @@ Accessibility modernisation of the Babylon.js edition. Previous version: 1.0.2 (
 ### Corrected (11 December 2026)
 - Title page: the author's department, school and university (Department of Graphic Design and Visual Communication, School of Applied Arts and Culture, University of West Attica) replace bracketed placeholders left over from the anonymous review copy. Cover: the placeholder line is removed, so the cover shows the title and the author's name only (the module is not a university publication). The build script `tools/build-sp-epub.mjs` now applies this correction. No other content changed.
 - The files of the 1.1.0 Zenodo record were replaced within Zenodo's 30-day correction period; the DOI is unchanged. Checksums quoted in `RELEASE_VALIDATION.md` and in `validation/` refer to the build before this correction. The archived `legacy/demo-sp-hybridization-v1.0.2.epub` is kept byte-identical to the 1.0.2 release and still contains the placeholders.
+- Quiz: **Check answer** and **Reset quiz** did nothing in reading systems that read the chapter as HTML, including Edu Ebook Reader. When the 1.1.0 build rewrote the quiz page it wrote `>` in the quiz script as `&gt;`, which such reading systems do not decode, so the script stopped with a syntax error. The script now contains a plain `>` (valid XML); `tools/build-sp-epub.mjs` writes it this way. Questions, answers and all other pages are unchanged.
 
 ### Added
 - Chapter **How to use this book** after the title page.

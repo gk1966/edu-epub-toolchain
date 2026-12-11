@@ -12,7 +12,8 @@ Beginner usability, accessibility, legal safety and optional AI. Previous versio
 
 ### Corrected (11 December 2026)
 - The bundled `demo-sp-hybridization-v1.1.0.epub` is replaced by the corrected build of the same version: its title page now shows the author's department, school and university instead of bracketed placeholders left over from the anonymous review copy, and the placeholder line is removed from its cover. No other content of the book changed.
-- Offline cache renamed `edu-ebook-reader-v29-1.2.0`, so installed copies fetch the corrected book. No other application file changed.
+- The bundled book's quiz works again: **Check answer** and **Reset quiz** did nothing because the quiz script in the 1.1.0 build contained `&gt;` in place of `>`, which the Reader, reading chapters as HTML, does not decode. Only the quiz page of the book changed.
+- Offline cache renamed `edu-ebook-reader-v30-1.2.0` (was v28 at release, v29 after the title-page correction), so installed copies fetch the corrected book. No other application file changed.
 - The files of the 1.2.0 Zenodo record were replaced within Zenodo's 30-day correction period; the DOI is unchanged. Checksums quoted in `RELEASE_VALIDATION.md` and in `validation/` refer to the build before this correction.
 
 ### Added
