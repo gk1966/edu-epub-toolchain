@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edu-ebook-reader-v28-1.2.0';
+const CACHE_NAME = 'edu-ebook-reader-v29-1.2.0';
 const APP_SHELL = [
   "./",
   "./index.html",
