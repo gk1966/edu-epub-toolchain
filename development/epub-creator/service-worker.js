@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edu-epub-creator-v14-0.6.0';
+const CACHE_NAME = 'edu-epub-creator-v15-0.6.0';
 const APP_SHELL = [
   "./",
   "./index.html",

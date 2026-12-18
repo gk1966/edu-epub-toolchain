@@ -1,13 +1,13 @@
 # Accessibility statement — sp Hybridization in Ethyne, EPUB 1.1.0
 
-*Statement date: 5 December 2026. Applies to `dist/demo-sp-hybridization-v1.1.0.epub`.*
+*Statement date: 5 December 2026; updated 18 December 2026 (video subtitles and sound metadata). Applies to `dist/demo-sp-hybridization-v1.1.0.epub`.*
 
 ## Conformance status
 
 | Standard | Target | Status at release |
 |---|---|---|
 | EPUB Accessibility 1.1 | Conformance at WCAG 2.2 Level AA | **Not claimed.** Discovery metadata is complete; `dcterms:conformsTo` and `a11y:certifiedBy` are deliberately absent until the manual review below is finished. |
-| WCAG 2.2 Level A/AA (content documents) | Full conformance | **Not yet confirmed.** Known gaps: video captions/transcripts and the hazard review of the videos (see limitations). |
+| WCAG 2.2 Level A/AA (content documents) | Full conformance | **Not yet confirmed.** Known gaps: a formal flash test of the videos and the manual review (see limitations). |
 
 The book is honest about what is and is not verified: its own accessibility summary says so, and reading systems such as Edu Ebook Reader display it.
 
@@ -15,14 +15,14 @@ The book is honest about what is and is not verified: its own accessibility summ
 
 | Property | Value |
 |---|---|
-| `schema:accessMode` | textual, visual, auditory |
-| `schema:accessModeSufficient` | textual,visual,auditory |
+| `schema:accessMode` | textual, visual |
+| `schema:accessModeSufficient` | textual,visual |
 | `schema:accessibilityFeature` | structuralNavigation, tableOfContents, readingOrder, alternativeText, longDescription, displayTransformability |
-| `schema:accessibilityHazard` | motionSimulation, unknownFlashingHazard, unknownSoundHazard |
-| `schema:accessibilitySummary` | States the new features, that the video descriptions are not verified transcripts or captions, that audio and flashing hazards require review, and that full textual sufficiency and conformance have not been attested |
+| `schema:accessibilityHazard` | motionSimulation, unknownFlashingHazard, noSoundHazard |
+| `schema:accessibilitySummary` | States the new features, that the videos have no sound and have English and Greek subtitles and text descriptions, that a formal flash test has not been done, and that full textual sufficiency and conformance have not been attested |
 | `dcterms:conformsTo`, `a11y:certifiedBy` | Absent (no claim) |
 
-`accessModeSufficient` is intentionally conservative. A `textual` sufficient mode will be added only after the videos have verified transcripts or captions.
+`accessModeSufficient` is intentionally conservative: `textual,visual`. The two videos have no audio track, so `auditory` is not an access mode; their content is also given as text (nearby descriptions and subtitles), but the 3D models and diagrams are still primarily visual.
 
 ## Accessibility features
 
@@ -62,7 +62,7 @@ The book is honest about what is and is not verified: its own accessibility summ
 
 ## Known limitations
 
-1. **Videos:** it is not yet verified whether they contain audio; there are no captions (`<track>`) or verified transcripts. The descriptions are instructional summaries, not transcripts. Until this is checked, WCAG 1.2.1 (audio-only/video-only alternative) and 1.2.2 (captions, prerecorded) are **open**. Flashing has not been assessed, so WCAG 2.3.1 (three flashes or below threshold) is **open** (hence `unknownFlashingHazard`).
+1. **Videos:** the two videos have no audio track (checked with ffprobe, 18 December 2026), so they contain no speech or sound (`noSoundHazard`). Each has English and Greek WebVTT subtitles (`<track kind="subtitles">`, English by default) that describe what is shown on screen, and a nearby text description of the learning point. WCAG 1.2.2 (captions) therefore has no audio to caption; WCAG 1.2.1 (video-only alternative) is addressed by the descriptions and subtitles but has not been confirmed in a manual review. An automated frame-by-frame check found no flashing, but a formal flash test has not been done, so WCAG 2.3.1 (three flashes or below threshold) remains **open** (hence `unknownFlashingHazard`).
 2. **3D content** requires JavaScript and WebGL in the reading system. The keyboard controls of the four Babylon.js scenes are implemented but not yet verified with NVDA/Narrator; screen-reader users should use the text versions (XHTML fallbacks), which carry the same information.
 3. **Pre-existing viewer panels** from 1.0.2 (control menus, full screen, save image) have not all been re-tested with screen readers.
 3a. **Save image (PNG)** does not work in Edu Ebook Reader 1.2.0: the Reader's sandboxed book frame does not allow downloads (`sandbox allow-scripts` without `allow-downloads`), so the P key and the save-image control do nothing there and give no feedback. The keyboard help text inside the book (English and Greek) states that P may not work in reading systems that block downloads. Behaviour in other reading systems was not tested. A screenshot (Windows+Shift+S) is the workaround; a controlled export is future work.

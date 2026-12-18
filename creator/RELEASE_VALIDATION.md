@@ -1,5 +1,11 @@
 # Release validation - round 4 final checks
 
+## Correction (18 December 2026): video subtitles, Creator preview and display fixes
+
+- **Videos of the sp book:** both videos have no audio track (ffprobe). Each now has English and Greek WebVTT subtitles (`<track kind="subtitles">`, English by default) that describe what is shown on screen. The OPF metadata is `accessMode` textual, visual; `accessModeSufficient` textual,visual; hazards motionSimulation, unknownFlashingHazard, noSoundHazard. Statements below that the videos still need captions, transcripts or a sound review are superseded by this section. An automated frame-by-frame check found no flashing (at most about 3% of the frame changes by 10% luminance or more between frames; no saturated red), but a formal flash test has not been done, so WCAG 2.3.1 remains open.
+- **Fixes:** the Creator preview no longer freezes after a large EPUB is imported, the Creator logo is shown correctly, the author credit in the 3D viewers no longer covers the first label, and on phones the Reader title no longer runs under the buttons.
+- **Checks after the change:** `npm test` 179/179, `npm run lint:a11y` 37/37, `check:release` without failures, `scan:secrets` with no findings, EPUBCheck 5.1.0 0 errors / 0 warnings on the rebuilt EPUB, and a headless Chrome run of all 12 chapters (four WebGL scenes, both videos with subtitles, quiz) without errors.
+
 ## Correction after round 4 (6 December 2026): 3D models, install page, PDF message
 
 This section supersedes the statements below wherever they differ. It was written after a user-side check of the round-4 ZIPs: unzip, double-click `index.html`, open the demonstration books and their 3D sections, and compare with the earlier Zenodo versions (Reader 1.1.2, Creator 0.5.4).

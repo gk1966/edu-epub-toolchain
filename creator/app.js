@@ -1505,7 +1505,11 @@ function resolvePreviewAssetUrls(html, seenAssets = new Set()) {
   let output = html;
   state.assets.forEach((asset) => {
     const path = assetPath(asset);
-    const previewUrl = previewAssetDataUrl(asset, seenAssets);
+    // Build an asset's preview URL only if this HTML refers to it. Building it for every asset
+    // decoded every text asset (babylon.js included) recursively for each other one, so a book
+    // with many script/style assets froze the tab. Replacing with no match changed nothing,
+    // so the output is the same.
+    let previewUrl = null;
     const patterns = [
       `../assets/${path}`,
       `assets/${path}`,
@@ -1515,6 +1519,8 @@ function resolvePreviewAssetUrls(html, seenAssets = new Set()) {
       `./assets/${asset.safeName}`,
     ];
     patterns.forEach((pattern) => {
+      if (!output.includes(pattern)) return;
+      if (previewUrl === null) previewUrl = previewAssetDataUrl(asset, seenAssets);
       output = output.replace(new RegExp(escapeRegExp(pattern), "g"), () => previewUrl);
     });
   });

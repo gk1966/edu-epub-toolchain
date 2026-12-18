@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 Accessibility, beginner usability, legal safety and optional AI. Previous version: 0.5.4 (Zenodo DOI: 10.5281/zenodo.21442687).
 
+### Corrected (18 December 2026)
+- Preview no longer freezes after importing an EPUB with many script, style or SVG assets, such as the demonstration book. The preview built a data URL for every asset, decoding each text asset and, recursively, every other one, even when the chapter did not refer to it. It now builds an asset's URL only when the page refers to it; the preview output is unchanged. (`app.js`, regenerated `app.bundle.js`)
+- Header logo: the subtitle rule `.brand span` also matched the logo mark, which showed a small grey "E" in the corner; the mark is white and centred again. (`styles.css`)
+- Offline cache renamed `edu-epub-creator-v15-0.6.0`, so installed copies fetch the corrected files. No other application file changed.
+- The files of the 0.6.0 Zenodo record were replaced within Zenodo's 30-day correction period; the DOI is unchanged. Checksums quoted in `RELEASE_VALIDATION.md` and `validation/` refer to the build before this correction.
+
 ### Added
 - Six-step **Beginner guide** (metadata, chapters, images and alternatives, accessibility review, check, export), bilingual (English/Greek), keyboard- and screen-reader-operable, reopenable at any time.
 - **Reading and accessibility settings**: Default / High contrast / Dark themes, text size, line height, letter, word and paragraph spacing, a dyslexia reading font (OpenDyslexic, OFL-1.1, with Greek), reduced motion; support for Windows contrast themes (`forced-colors`) and `prefers-contrast`.
