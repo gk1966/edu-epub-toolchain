@@ -12,8 +12,7 @@
     <meta property="dcterms:modified">2026-12-05T00:00:00Z</meta>
     <meta property="schema:accessMode">textual</meta>
     <meta property="schema:accessMode">visual</meta>
-    <meta property="schema:accessMode">auditory</meta>
-    <meta property="schema:accessModeSufficient">textual,visual,auditory</meta>
+    <meta property="schema:accessModeSufficient">textual,visual</meta>
     <meta property="schema:accessibilityFeature">structuralNavigation</meta>
     <meta property="schema:accessibilityFeature">tableOfContents</meta>
     <meta property="schema:accessibilityFeature">readingOrder</meta>
@@ -23,8 +22,8 @@
     <meta property="schema:accessibilityFeature">ARIA</meta>
     <meta property="schema:accessibilityHazard">motionSimulation</meta>
     <meta property="schema:accessibilityHazard">unknownFlashingHazard</meta>
-    <meta property="schema:accessibilityHazard">unknownSoundHazard</meta>
-    <meta property="schema:accessibilitySummary">Version 1.1.0 adds keyboard-focused 3D controls, keyboard-operable orbital and symmetry toggles, named controls, motion pause, reduced-motion support, long descriptions and schematic diagrams for all four models, landmarks and a beginner guide. Text alternatives explain 3D geometry. The two original videos have instructional descriptions, not verified transcripts or captions. Their audio and flashing hazards require review. Full textual sufficiency and WCAG/EPUB Accessibility conformance have not been attested. Third-party viewer dialogs and all media require manual assistive-technology testing.</meta>
+    <meta property="schema:accessibilityHazard">noSoundHazard</meta>
+    <meta property="schema:accessibilitySummary">Version 1.1.0 adds keyboard-focused 3D controls, keyboard-operable orbital and symmetry toggles, named controls, motion pause, reduced-motion support, long descriptions and schematic diagrams for all four models, landmarks and a beginner guide. Text alternatives explain 3D geometry. The two original videos have no sound; English and Greek subtitles describe what is shown, and each video has a text description. An automated frame-by-frame check found no flashing; a formal flash test has not been done. Full textual sufficiency and WCAG/EPUB Accessibility conformance have not been attested. Third-party viewer dialogs and all media require manual assistive-technology testing.</meta>
   </metadata>
   <manifest>
     <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav" />
@@ -52,7 +51,7 @@
     <item id="fallback08" href="chapters/07-complete-sigma-pi-explorer-fallback.xhtml" media-type="application/xhtml+xml" />
     <item id="item09" href="chapters/09-quiz.xhtml" media-type="application/xhtml+xml" properties="scripted" />
     <item id="item10" href="chapters/10-accessibility-references.xhtml" media-type="application/xhtml+xml" />
-  <item id="how-to" href="chapters/00-how-to-use.xhtml" media-type="application/xhtml+xml"/><item id="viewer-a11y" href="scripts/viewer-a11y.js" media-type="text/javascript"/><item id="viewer-css" href="styles/viewer-a11y.css" media-type="text/css"/><item id="diagram-0" href="images/ethyne-linear.svg" media-type="image/svg+xml"/><item id="diagram-1" href="images/ethyne-pi.svg" media-type="image/svg+xml"/></manifest>
+  <item id="how-to" href="chapters/00-how-to-use.xhtml" media-type="application/xhtml+xml"/><item id="viewer-a11y" href="scripts/viewer-a11y.js" media-type="text/javascript"/><item id="viewer-css" href="styles/viewer-a11y.css" media-type="text/css"/><item id="diagram-0" href="images/ethyne-linear.svg" media-type="image/svg+xml"/><item id="diagram-1" href="images/ethyne-pi.svg" media-type="image/svg+xml"/><item id="subtitles-sp-overview-en" href="media/sp-overview.en.vtt" media-type="text/vtt"/><item id="subtitles-sp-overview-el" href="media/sp-overview.el.vtt" media-type="text/vtt"/><item id="subtitles-sp-energy-en" href="media/sp-energy.en.vtt" media-type="text/vtt"/><item id="subtitles-sp-energy-el" href="media/sp-energy.el.vtt" media-type="text/vtt"/></manifest>
   <spine toc="ncx">
     <itemref idref="item00" /><itemref idref="how-to" />
     <itemref idref="item01" />

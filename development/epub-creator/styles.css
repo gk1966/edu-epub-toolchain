@@ -1058,3 +1058,11 @@ button.primary { box-shadow: 0 2px 6px rgba(15,77,66,0.25); }
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .chapter-item>button{width:100%;text-align:left}
+
+/* Logo: ".brand span" (subtitle) also matched the logo mark and made it a small grey letter in the corner. */
+.brand .brand-mark {
+  display: grid;
+  color: #fff;
+  font-size: 1rem;
+  margin-top: 0;
+}

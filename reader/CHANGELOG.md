@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 Beginner usability, accessibility, legal safety and optional AI. Previous version: 1.1.2 (Zenodo DOI: 10.5281/zenodo.24354140).
 
+### Corrected (18 December 2026)
+- Phones (480 px wide or less): the top-bar title is cut with an ellipsis instead of running under the toolbar buttons, and the logo keeps its size. Only `reader-ui.css` changed.
+- The bundled book is the 18 December correction of version 1.1.0: its two videos have English and Greek subtitles (the Reader already supported `<track>`), and in its 3D viewers the author credit no longer covers the first label of the bottom bar.
+- Offline cache renamed `edu-ebook-reader-v32-1.2.0`, so installed copies fetch the corrected files. No other application file changed.
+
 ### Corrected (11 December 2026)
 - The bundled `demo-sp-hybridization-v1.1.0.epub` is replaced by the corrected build of the same version: its title page now shows the author's department, school and university instead of bracketed placeholders left over from the anonymous review copy, and the placeholder line is removed from its cover. No other content of the book changed.
 - The bundled book's quiz works again: **Check answer** and **Reset quiz** did nothing because the quiz script in the 1.1.0 build contained `&gt;` in place of `>`, which the Reader, reading chapters as HTML, does not decode. Only the quiz page of the book changed.
