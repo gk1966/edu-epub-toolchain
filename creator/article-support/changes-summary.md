@@ -115,7 +115,7 @@ The following were mentioned in earlier drafts or are natural next steps, but **
 | Book templates and cover selection in the Creator's Beginner guide | Not implemented. The guide has six steps without templates or cover selection; it only asks for the alt text of a cover that was already added. The cover is chosen in the book metadata area of the main window, and the ready-made blocks of the Code library (from 0.5.4), including static HTML quiz and self-check blocks, are in the main editor | Future work |
 | Editable consent preview | Not implemented. The preview is a read-only text area (`shared/consent.js`); the user edits the prompt/passage field before asking and can cancel | Future work (optional) |
 | Image upload to AI for alt text | Not implemented; only the author's verbal description is sent | Future work |
-| Captions, transcripts and flash assessment for the two sp videos (WCAG 1.2.1, 1.2.2, 2.3.1) | Open | Content author |
+| Formal flash test for the two sp videos (WCAG 2.3.1) and manual confirmation of their text alternative (WCAG 1.2.1). The videos have no sound; English and Greek subtitles were added on 18 December 2026 | Open | Content author |
 | Colour-contrast measurement in real browsers (1.4.3, 1.4.11) | Open | Manual evaluation |
 | Complete manual evaluation with NVDA/Narrator, keyboard only, zoom/reflow and forced colours | Open | `evaluation-plan.md` S2 |
 | Live end-to-end AI calls with real keys | Not performed; only mocked responses | Before submission |
