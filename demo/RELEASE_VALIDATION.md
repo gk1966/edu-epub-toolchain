@@ -1,5 +1,11 @@
 # Release validation - round 4 final checks
 
+## Correction (20 December 2026): sp book in Thorium Reader
+
+- **Problem:** in Thorium Reader 3.x the four 3D viewer pages of the sp book were broken (control panel over the model, page split into columns or cut off at the right), and in two-column view some boxes of the text chapters were split between columns. Thorium (Readium) applies its reflowable reading styles to every reflowable page; the viewer pages are full-screen pages.
+- **Change:** the four viewer spine items are marked `rendition:layout-pre-paginated`; `styles/viewer-a11y.css` lets such a page scroll inside its own box in Thorium; `styles/ebook.css` keeps boxes in one column (`break-inside: avoid`). Edu Ebook Reader ignores the spine property and shows the book as before. The Reader's offline cache is renamed `edu-ebook-reader-v33-1.2.0`.
+- **Checks after the change:** a copy of the book was opened in Thorium Reader 3.x on Windows, paginated and scrolled: all four viewers shown whole with their controls working, boxes not split, videos with subtitles, quiz working. `npm test` 179/179, `npm run lint:a11y` without failures, `check:release` without failures, `check-shared` and `check:bundle` passed, `scan:secrets` with no findings, EPUBCheck 5.1.0 0 errors / 0 warnings, and a headless Chrome run of all 12 chapters in Edu Ebook Reader (four WebGL scenes, both videos with subtitles, quiz) without errors. Not tested: Apple Books, Google Play Books, Kobo.
+
 ## Correction (18 December 2026): video subtitles, Creator preview and display fixes
 
 - **Videos of the sp book:** both videos have no audio track (ffprobe). Each now has English and Greek WebVTT subtitles (`<track kind="subtitles">`, English by default) that describe what is shown on screen. The OPF metadata is `accessMode` textual, visual; `accessModeSufficient` textual,visual; hazards motionSimulation, unknownFlashingHazard, noSoundHazard. Statements below that the videos still need captions, transcripts or a sound review are superseded by this section. An automated frame-by-frame check found no flashing (at most about 3% of the frame changes by 10% luminance or more between frames; no saturated red), but a formal flash test has not been done, so WCAG 2.3.1 remains open.

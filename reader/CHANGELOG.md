@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 
 Beginner usability, accessibility, legal safety and optional AI. Previous version: 1.1.2 (Zenodo DOI: 10.5281/zenodo.24354140).
 
+### Corrected (20 December 2026)
+- The bundled book is the 20 December correction of version 1.1.0, which displays correctly in Thorium Reader (its 3D viewer pages are marked as whole pages, and boxes are not split between columns). The Reader shows the book as before.
+- Offline cache renamed `edu-ebook-reader-v33-1.2.0`, so installed copies fetch the corrected book. No other application file changed.
+
 ### Corrected (18 December 2026)
 - Phones (480 px wide or less): the top-bar title is cut with an ellipsis instead of running under the toolbar buttons, and the logo keeps its size. Only `reader-ui.css` changed.
 - The bundled book is the 18 December correction of version 1.1.0: its two videos have English and Greek subtitles (the Reader already supported `<track>`), and in its 3D viewers the author credit no longer covers the first label of the bottom bar.

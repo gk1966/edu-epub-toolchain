@@ -55,13 +55,13 @@
   <spine toc="ncx">
     <itemref idref="item00" /><itemref idref="how-to" />
     <itemref idref="item01" />
-    <itemref idref="item02" />
+    <itemref idref="item02" properties="rendition:layout-pre-paginated rendition:page-spread-center" />
     <itemref idref="item03" />
-    <itemref idref="item04" />
+    <itemref idref="item04" properties="rendition:layout-pre-paginated rendition:page-spread-center" />
     <itemref idref="item05" />
     <itemref idref="item06" />
-    <itemref idref="item07" />
-    <itemref idref="item08" />
+    <itemref idref="item07" properties="rendition:layout-pre-paginated rendition:page-spread-center" />
+    <itemref idref="item08" properties="rendition:layout-pre-paginated rendition:page-spread-center" />
     <itemref idref="item09" />
     <itemref idref="item10" />
   <itemref idref="fallback02" linear="no"/><itemref idref="fallback04" linear="no"/><itemref idref="fallback07" linear="no"/><itemref idref="fallback08" linear="no"/></spine>
