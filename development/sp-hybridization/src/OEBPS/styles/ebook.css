@@ -115,3 +115,5 @@ video {
 }
 
 :focus-visible{outline:3px solid #005fcc;outline-offset:3px}img{max-width:100%;height:auto}button,input[type=radio]{min-width:24px;min-height:24px}fieldset{margin:1rem 0}legend{font-weight:bold}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Paginated readers: keep each box in one column. */
+.module-card,.concept-card,.quiz-card,.note-box,.bond-row,figure,table{break-inside:avoid;page-break-inside:avoid}
